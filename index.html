@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Portfolio</title>
+  <title>Shaik Saida Vali — Student Portfolio</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,7 +26,7 @@
   </script>
 
   <style>
-    /* Theme-aware transitions */
+    /* Smooth surface & text transitions */
     body,
     .glass-surface,
     .icon-slot,
@@ -64,10 +64,10 @@
       }
     }
 
-    /* Subtle active pill indicator for top utility buttons */
+    /* Subtle active pill indicator for floating sidebar button */
     .icon-slot.is-active {
-      background: rgba(255, 255, 255, 0.72);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
     }
 
     /* Jelly Breadcrumb Navigation Widget */
@@ -370,10 +370,10 @@
     <div class="ambient-blob-3 absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-emerald-200/25 blur-3xl transition-colors duration-500"></div>
   </div>
 
-  <!-- Standalone Floating Sidebar Toggle Button -->
+  <!-- Standalone Floating Top-Left Sidebar Toggle Button -->
   <div
     id="nav-sidebar-wrap"
-    class="icon-slot fixed top-4 left-4 z-50 glass-surface rounded-2xl border p-1 transition-colors duration-200 hover:bg-white/80 flex items-center justify-center"
+    class="glass-surface icon-slot fixed top-4 left-4 z-50 rounded-2xl border p-1 transition-colors duration-200 hover:bg-white/80 flex items-center justify-center"
     title="Toggle Sidebar"
   >
 <!--
@@ -627,12 +627,12 @@ SOFTWARE.
     </div>
 
     <div class="sidebar-divider px-2 pt-4 border-t border-slate-200/60">
-      <p class="text-xs text-slate-400 tracking-wide">Student Portfolio Starter</p>
+      <p class="text-xs text-slate-400 tracking-wide">Shaik Saida Vali</p>
     </div>
   </aside>
 
-  <!-- Minimal Empty-State Canvas + Bottom-Center Jelly Breadcrumb Navigation -->
-  <main class="min-h-screen flex flex-col items-center justify-center px-6 pb-28">
+  <!-- Minimal Portfolio Canvas + Bottom-Center Jelly Breadcrumb Navigation -->
+  <main class="min-h-screen flex flex-col items-center justify-center px-6 pt-20 pb-28">
     <!-- Jelly Breadcrumb Navigation Widget (Fixed Bottom-Center) -->
     <div class="juBreadcrumb" aria-label="Breadcrumb Navigation">
       <div id="jelly-face" class="jxFace">
@@ -1537,28 +1537,9 @@ SOFTWARE.
   const syncCuts = cut?.(svg);
   let pressure = 0, velocity = 0, down = !1, until = 0, clock = 0, position = 1, again = !1, rate = 1, travel = 0, latchV = 0, heldId = null, age = 1 / 0, contactTime = -1 / 0;
   const weight = {
-    Reply: 1,
-    Repost: .86,
-    Like: 1.08,
-    Views: .81,
-    Bookmark: 1,
-    Share: .94,
-    Bell: .92,
-    Camera: .86,
-    Mail: 1.04,
-    Lock: .92,
-    Music: 1,
-    Timer: .86,
-    Cloud: 1.16,
-    Sun: .95,
-    Moon: 1.03
+    Reply: 1, Repost: .86, Like: 1.08, Views: .81, Bookmark: 1, Share: .94, Bell: .92, Camera: .86, Mail: 1.04, Lock: .92, Music: 1, Timer: .86, Cloud: 1.16, Sun: .95, Moon: 1.03
   }.Attach ?? 1, fade = {
-    Bell: 700,
-    Camera: 650,
-    Mail: 900,
-    Lock: 850,
-    Music: 890,
-    Timer: 1880
+    Bell: 700, Camera: 650, Mail: 900, Lock: 850, Music: 890, Timer: 1880
   }.Attach ?? 767, material = [ .88, 3, 412, 7, 84 ];
   let tail = 0, tailV = 0, phase = 0, phaseV = 0, follow = 0, followV = 0, accent = 1;
   function advance(h, pushing) {
@@ -1638,9 +1619,7 @@ SOFTWARE.
   }
   for (const [key, f] of pairs) button.addEventListener(key, f);
   return reset(), {
-    play: trigger,
-    reset: reset,
-    toggle: !1,
+    play: trigger, reset: reset, toggle: !1,
     destroy() {
       cancelAnimationFrame(tick);
       for (const [key, f] of pairs) button.removeEventListener(key, f);
@@ -1758,28 +1737,9 @@ SOFTWARE.
   const syncCuts = cut?.(svg);
   let pressure = 0, velocity = 0, down = !1, until = 0, clock = 0, position = 1, again = !1, rate = 1, travel = 0, latchV = 0, heldId = null, age = 1 / 0, contactTime = -1 / 0;
   const weight = {
-    Reply: 1,
-    Repost: .86,
-    Like: 1.08,
-    Views: .81,
-    Bookmark: 1,
-    Share: .94,
-    Bell: .92,
-    Camera: .86,
-    Mail: 1.04,
-    Lock: .92,
-    Music: 1,
-    Timer: .86,
-    Cloud: 1.16,
-    Sun: .95,
-    Moon: 1.03
+    Reply: 1, Repost: .86, Like: 1.08, Views: .81, Bookmark: 1, Share: .94, Bell: .92, Camera: .86, Mail: 1.04, Lock: .92, Music: 1, Timer: .86, Cloud: 1.16, Sun: .95, Moon: 1.03
   }.Folder ?? 1, fade = {
-    Bell: 700,
-    Camera: 650,
-    Mail: 900,
-    Lock: 850,
-    Music: 890,
-    Timer: 1880
+    Bell: 700, Camera: 650, Mail: 900, Lock: 850, Music: 890, Timer: 1880
   }.Folder ?? 796.5, material = [ 1.04, -1.6 ];
   let tail = 0, tailV = 0, phase = 0, phaseV = 0, follow = 0, followV = 0, accent = 1;
   function advance(h, pushing) {
@@ -1859,9 +1819,7 @@ SOFTWARE.
   }
   for (const [key, f] of pairs) button.addEventListener(key, f);
   return reset(), {
-    play: trigger,
-    reset: reset,
-    toggle: !1,
+    play: trigger, reset: reset, toggle: !1,
     destroy() {
       cancelAnimationFrame(tick);
       for (const [key, f] of pairs) button.removeEventListener(key, f);
@@ -2766,28 +2724,9 @@ SOFTWARE.
   const syncCuts = cut?.(svg);
   let pressure = 0, velocity = 0, down = !1, until = 0, clock = 0, position = 1, again = !1, rate = 1, travel = 0, latchV = 0, heldId = null, age = 1 / 0, contactTime = -1 / 0;
   const weight = {
-    Reply: 1,
-    Repost: .86,
-    Like: 1.08,
-    Views: .81,
-    Bookmark: 1,
-    Share: .94,
-    Bell: .92,
-    Camera: .86,
-    Mail: 1.04,
-    Lock: .92,
-    Music: 1,
-    Timer: .86,
-    Cloud: 1.16,
-    Sun: .95,
-    Moon: 1.03
+    Reply: 1, Repost: .86, Like: 1.08, Views: .81, Bookmark: 1, Share: .94, Bell: .92, Camera: .86, Mail: 1.04, Lock: .92, Music: 1, Timer: .86, Cloud: 1.16, Sun: .95, Moon: 1.03
   }.Folder ?? 1, fade = {
-    Bell: 700,
-    Camera: 650,
-    Mail: 900,
-    Lock: 850,
-    Music: 890,
-    Timer: 1880
+    Bell: 700, Camera: 650, Mail: 900, Lock: 850, Music: 890, Timer: 1880
   }.Folder ?? 796.5, material = [ 1.04, -1.6 ];
   let tail = 0, tailV = 0, phase = 0, phaseV = 0, follow = 0, followV = 0, accent = 1;
   function advance(h, pushing) {
@@ -2867,9 +2806,7 @@ SOFTWARE.
   }
   for (const [key, f] of pairs) button.addEventListener(key, f);
   return reset(), {
-    play: trigger,
-    reset: reset,
-    toggle: !1,
+    play: trigger, reset: reset, toggle: !1,
     destroy() {
       cancelAnimationFrame(tick);
       for (const [key, f] of pairs) button.removeEventListener(key, f);
@@ -2884,10 +2821,25 @@ SOFTWARE.
       </div>
     </div>
 
-    <!-- Minimal Empty-State Portfolio Canvas -->
+    <!-- Home Section: Minimalist Horizontal Centered Name -->
+    <section
+      id="home-stage"
+      aria-label="Home"
+      class="w-full max-w-4xl mx-auto text-center my-auto px-4 transition-opacity duration-300 opacity-100"
+    >
+      <h1
+        class="flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-8 gap-y-2 uppercase font-light text-2xl sm:text-4xl md:text-5xl tracking-[0.24em] text-slate-800 select-none"
+      >
+        <span>SHAIK</span>
+        <span>SAIDA</span>
+        <span>VALI</span>
+      </h1>
+    </section>
+
+    <!-- Other Sections Empty-State Portfolio Canvas -->
     <section
       id="canvas-stage"
-      class="text-center max-w-md mx-auto transition-opacity duration-200 my-auto"
+      class="hidden text-center max-w-md mx-auto transition-opacity duration-200 my-auto opacity-0"
     >
       <p
         id="canvas-kicker"
@@ -2895,17 +2847,17 @@ SOFTWARE.
       >
         Student Portfolio
       </p>
-      <h1
+      <h2
         id="canvas-title"
         class="text-3xl sm:text-4xl font-light tracking-tight text-slate-800 mb-3"
       >
-        Home
-      </h1>
+        Profile
+      </h2>
       <p
         id="canvas-subtitle"
         class="text-sm sm:text-base text-slate-400 font-light"
       >
-        Ready for your content.
+        Ready for your student profile.
       </p>
     </section>
   </main>
@@ -2927,9 +2879,10 @@ SOFTWARE.
       const crumbIconButtons = Array.from(crumbIconSlot.querySelectorAll('.crumb-icon-btn'));
       const stepButtons = Array.from(jellyExpand.querySelectorAll('.step'));
 
+      const homeStage = document.getElementById('home-stage');
+      const canvasStage = document.getElementById('canvas-stage');
       const canvasTitle = document.getElementById('canvas-title');
       const canvasSubtitle = document.getElementById('canvas-subtitle');
-      const canvasStage = document.getElementById('canvas-stage');
 
       const sectionMeta = {
         home: { title: 'Home', subtitle: 'Ready for your content.' },
@@ -2942,6 +2895,8 @@ SOFTWARE.
 
       let sidebarOpen = false;
       let crumbOpen = false;
+      let activeSection = 'home';
+      let stageTimer = null;
 
       // Measure and smoothly animate .jxFace width to fit the collapsed trail
       function measureBreadcrumb() {
@@ -3013,14 +2968,32 @@ SOFTWARE.
 
       function setActiveSection(key) {
         const meta = sectionMeta[key] || sectionMeta.home;
+        activeSection = key;
 
-        // Subtle fade update on the empty canvas
-        canvasStage.classList.add('opacity-0');
-        setTimeout(() => {
-          canvasTitle.textContent = meta.title;
-          canvasSubtitle.textContent = meta.subtitle;
-          canvasStage.classList.remove('opacity-0');
-        }, 120);
+        if (stageTimer) clearTimeout(stageTimer);
+
+        if (key === 'home') {
+          canvasStage.classList.add('opacity-0');
+          stageTimer = setTimeout(() => {
+            canvasStage.classList.add('hidden');
+            homeStage.classList.remove('hidden');
+            requestAnimationFrame(() => {
+              homeStage.classList.remove('opacity-0');
+            });
+          }, 140);
+        } else {
+          homeStage.classList.add('opacity-0');
+          canvasStage.classList.add('opacity-0');
+          stageTimer = setTimeout(() => {
+            homeStage.classList.add('hidden');
+            canvasTitle.textContent = meta.title;
+            canvasSubtitle.textContent = meta.subtitle;
+            canvasStage.classList.remove('hidden');
+            requestAnimationFrame(() => {
+              canvasStage.classList.remove('opacity-0');
+            });
+          }, 140);
+        }
 
         // Update active state on breadcrumb steps & right-hand icon slot if matching
         const matchedStep = stepButtons.find((btn) => btn.dataset.step === key);
@@ -3110,7 +3083,7 @@ SOFTWARE.
 
       // Set initial active state for Home in sidebar
       sidebarLinks.forEach((link) => {
-        const active = link.dataset.sidebarLink === 'home';
+        const active = link.dataset.sidebarLink === activeSection;
         link.classList.toggle('is-sidebar-active', active);
         link.classList.toggle('bg-white/85', active);
         link.classList.toggle('text-slate-900', active);
