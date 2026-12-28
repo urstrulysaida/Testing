@@ -1,0 +1,3122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portfolio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Josefin Sans Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Josefin Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Theme-aware transitions */
+    body,
+    .glass-surface,
+    .icon-slot,
+    .sidebar-link,
+    #canvas-title,
+    #canvas-kicker,
+    #canvas-subtitle {
+      transition: background 0.35s ease, background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* Light Mode Base */
+    body {
+      background: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #eef2ff 100%);
+      color: #1e293b;
+    }
+
+    .glass-surface {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-color: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+    }
+
+    /* Gentle sizing for the animated SVG buttons without altering their inline attributes */
+    .icon-slot button svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    @media (min-width: 640px) {
+      .icon-slot button svg {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    /* Subtle active pill indicator for top utility buttons */
+    .icon-slot.is-active {
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Jelly Breadcrumb Navigation Widget */
+    .juBreadcrumb {
+      --milk: var(--jelly-fill, #ffffff);
+      --pulp: var(--jelly-ink, #1b1b20);
+      --softFill: #91919e16;
+      --give: cubic-bezier(0.2, 1.48, 0.33, 1);
+      font: inherit;
+      font-size: 14px;
+      line-height: 1.32;
+      font-weight: 560;
+      letter-spacing: -0.025em;
+      color: var(--pulp);
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      width: 100%;
+      max-width: 280px;
+      min-width: 0;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .juBreadcrumb,
+    .juBreadcrumb * {
+      box-sizing: border-box;
+    }
+
+    .juBreadcrumb button {
+      font: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      background: transparent;
+      border: none;
+      margin: 0;
+      min-width: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 99px;
+      transition: scale 0.4s var(--give), background 0.2s, color 0.2s;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .juBreadcrumb button:active:not(:disabled) {
+      scale: 0.93 0.86;
+      transition-duration: 0.1s;
+      transform: none;
+    }
+
+    .juBreadcrumb button:disabled {
+      cursor: default;
+      opacity: 0.56;
+    }
+
+    .juBreadcrumb button:focus-visible {
+      outline: 2px dashed currentColor;
+      outline-offset: 3px;
+    }
+
+    .juBreadcrumb button:hover:not(:disabled) {
+      background-color: var(--softFill);
+    }
+
+    .juBreadcrumb .jxFace {
+      display: flex;
+      flex-direction: column-reverse;
+      pointer-events: auto;
+      border-radius: 23px;
+      background: var(--milk);
+      box-shadow: 0 8px 24px #16162a12, 0 2px 6px #16162a0a, inset 0 0 0 1px #22222b08;
+      padding: 5px 9px;
+      max-width: 100%;
+      min-width: 0;
+      transition: width 0.49s cubic-bezier(0.2, 1.36, 0.32, 1), background 0.35s ease, box-shadow 0.35s ease, color 0.35s ease;
+    }
+
+    .juBreadcrumb .jxIn {
+      animation: BreadcrumbIn 0.46s both;
+    }
+
+    .juBreadcrumb .jxCut {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    @keyframes BreadcrumbIn {
+      0% {
+        opacity: 0;
+        filter: blur(3px);
+        transform: translateY(4px) scale(0.87, 0.72);
+      }
+      42% {
+        opacity: 1;
+        filter: none;
+        transform: translateY(-1px) scale(1.025, 1.06);
+      }
+      72% {
+        transform: scale(1, 0.98);
+      }
+      100% {
+        transform: none;
+      }
+    }
+
+    .juBreadcrumb .name {
+      display: block;
+      width: max-content;
+    }
+
+    .juBreadcrumb .trail {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .juBreadcrumb .trail button {
+      padding: 0 7px;
+    }
+
+    .juBreadcrumb .trail button:first-child,
+    .juBreadcrumb .trail button[aria-label="Show path"] {
+      width: 34px;
+      height: 34px;
+      flex: none;
+    }
+
+    .juBreadcrumb .trail #crumb-home-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .juBreadcrumb .trail .crumb-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      min-width: 34px;
+      min-height: 34px;
+    }
+
+    .juBreadcrumb .trail .crumb-icon-btn {
+      display: none;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: 99px;
+      transform-origin: center;
+    }
+
+    .juBreadcrumb .trail .crumb-icon-btn.is-current {
+      display: inline-flex;
+    }
+
+    .juBreadcrumb .trail .crumb-icon-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .juBreadcrumb .trail i {
+      font-style: normal;
+      opacity: 0.3;
+      font-size: 13px;
+      user-select: none;
+    }
+
+    .juBreadcrumb .trail [aria-expanded="true"] {
+      background: var(--softFill);
+    }
+
+    .juBreadcrumb .jxExpand {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.39s cubic-bezier(0.21, 0.91, 0.29, 1), opacity 0.21s;
+    }
+
+    .juBreadcrumb .jxExpand[data-open="true"] {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .juBreadcrumb .jxExpand > div {
+      overflow: auto;
+      min-height: 0;
+      max-height: 360px;
+      scrollbar-width: thin;
+    }
+
+    .juBreadcrumb .jxExpand[data-open="false"] > div {
+      visibility: hidden;
+      transition: visibility 0.3s;
+    }
+
+    .juBreadcrumb .step {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 99px;
+      font-size: 13px;
+      gap: 7px;
+      cursor: pointer;
+      user-select: none;
+      transition: scale 0.4s var(--give), background 0.2s, color 0.2s;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .juBreadcrumb .step:active {
+      scale: 0.96 0.9;
+      transition-duration: 0.1s;
+    }
+
+    .juBreadcrumb .step:focus-visible {
+      outline: 2px dashed currentColor;
+      outline-offset: 2px;
+    }
+
+    .juBreadcrumb .step button {
+      padding: 0 !important;
+      min-height: 24px;
+      width: 24px;
+      height: 24px;
+      flex: none;
+    }
+
+    .juBreadcrumb .step button:hover {
+      background-color: transparent;
+    }
+
+    .juBreadcrumb .step button svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .juBreadcrumb .step:last-child {
+      margin-bottom: 6px;
+    }
+
+    .juBreadcrumb .step[aria-current="page"] {
+      color: #399fff;
+      background: #399fff12;
+    }
+
+    .juBreadcrumb .step:hover:not(:disabled) {
+      background: #399fff17;
+    }
+
+    .juBreadcrumb [data-open="true"] .step {
+      animation: CrumbEnter 0.35s var(--give) backwards;
+    }
+
+    @keyframes CrumbEnter {
+      from {
+        opacity: 0;
+        transform: translateX(-7px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .juBreadcrumb,
+      .juBreadcrumb *,
+      .juBreadcrumb *::before,
+      .juBreadcrumb *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Smooth sidebar drawer transition */
+    .sidebar-drawer {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, background 0.35s ease, border-color 0.35s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-indigo-200 selection:text-indigo-900 overflow-x-hidden">
+
+  <!-- Soft ambient background accents for subtle glassmorphism depth -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+    <div class="ambient-blob-1 absolute -top-24 -left-24 w-96 h-96 rounded-full bg-sky-200/30 blur-3xl transition-colors duration-500"></div>
+    <div class="ambient-blob-2 absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-violet-200/30 blur-3xl transition-colors duration-500"></div>
+    <div class="ambient-blob-3 absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-emerald-200/25 blur-3xl transition-colors duration-500"></div>
+  </div>
+
+  <!-- Standalone Floating Sidebar Toggle Button -->
+  <div
+    id="nav-sidebar-wrap"
+    class="icon-slot fixed top-4 left-4 z-50 glass-surface rounded-2xl border p-1 transition-colors duration-200 hover:bg-white/80 flex items-center justify-center"
+    title="Toggle Sidebar"
+  >
+<!--
+MIT License
+
+Copyright (c) 2026 Minwook Shin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<button aria-label="Sidebar" type="button" style="display:inline-flex;background:none;border:0;padding:8px;cursor:pointer;touch-action:manipulation;color:inherit"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" data-color="#977AFF" viewBox="-12 -12 24 24" style="overflow:visible"><g xmlns="http://www.w3.org/2000/svg"><rect x="-11" y="-9.25" width="22" height="18.5" rx="5.1" fill="#977AFF"/><rect x="-8.4" y="-6.65" width="5" height="13.3" rx="2.2" fill="white"/><rect x="-1" y="-6.65" width="9.4" height="13.3" rx="2.35" fill="white"/></g></svg></button>
+<script>
+(function animate(slot, speed = 1, mode = "click", button = slot, cut, sound) {
+  const svg = slot.querySelector("svg"), root = svg.firstElementChild, ns = svg.namespaceURI, reduce = matchMedia("(prefers-reduced-motion:reduce)"), paths = [ ...root.children ];
+  let on = !1, tick = 0;
+  const box = svg.getAttribute("data-color") || "#339CFF", clamp = n => Math.min(1, Math.max(n, 0)), ease = n => (n = clamp(n)) * n * (3 - 2 * n), scale = (x, y = x) => "scale(" + x + " " + y + ")", move = (x, y) => "translate(" + x + " " + y + ")", rot = a => "rotate(" + a + ")", set = (node, v) => node.setAttribute("transform", v);
+  button.setAttribute("aria-pressed", "false");
+  const around = (x, y, tr) => move(x, y) + tr + move(-x, -y), colorMap = {}, original = {}, parts = [];
+  for (const node of [ root, ...root.querySelectorAll("[fill],[stroke]") ]) for (const key of [ "fill", "stroke" ]) node.getAttribute(key) === box && parts.push([ node, key ]);
+  [ 1, 3, 5 ].map(i => parseInt(box.slice(i, i + 2), 16)).map((c, k) => original.Sidebar === box ? parseInt(colorMap.Sidebar.slice(1 + 2 * k, 3 + 2 * k), 16) : Math.round(.91 * c));
+  let previous = "";
+  const restoreFrame = [];
+  function clearFrame() {
+    for (let i = restoreFrame.length - 1; i >= 0; i--) {
+      const [n, k, x] = restoreFrame[i];
+      null == x ? n.removeAttribute(k) : n.setAttribute(k, x);
+    }
+    restoreFrame.length = 0;
+  }
+  new Map;
+  let frameTime = 1, frameState = 0;
+  function paint(t, v) {
+    clearFrame(), function(t, v) {
+      (function(t, v) {
+        switch (clamp(v), clamp(follow), "Sidebar") {
+         case "Sidebar":
+          {
+            const f = clamp(.57 * v + .43 * follow), x = -1 - 7.4 * f, side = Math.max(.01, 5 - 7.4 * f);
+            paths[1].setAttribute("width", side), paths[1].setAttribute("rx", Math.min(2.2, .5 * side)), 
+            ((i, tr = "", alpha = 1) => {
+              var x;
+              set(paths[i], tr), x = alpha, paths[i].setAttribute("opacity", clamp(x));
+            })(1, "", 1 - ease((f - .45) / .22)), paths[2].setAttribute("x", x), paths[2].setAttribute("width", 8.4 - x), 
+            paths[2].setAttribute("rx", 2.35 + .15 * f);
+            break;
+          }
+        }
+      })(0, v);
+    }(0, v), frameTime = t, frameState = v;
+  }
+  function tint(amount) {
+    clearFrame(), function() {
+      const color = box;
+      if (previous !== color) for (const [node, key] of parts) node.setAttribute(key, color);
+      previous = color;
+    }();
+    const t = frameTime, v = frameState, B = (a, b, c) => ((t, a, b, c) => ((t, p = .4) => t < p ? ease(t / p) : 1 - ease((t - p) / (1 - p)))((t - a) / (c - a), (b - a) / (c - a)))(t, a, b, c);
+    B(.015, .33, .8), B(.16, .49, .87), B(.55, .71, .91), clamp(v);
+  }
+  const wrap = document.createElementNS(ns, "g");
+  svg.append(wrap), wrap.append(root);
+  const syncCuts = cut?.(svg);
+  let pressure = 0, velocity = 0, down = !1, until = 0, clock = 0, position = 0, again = !1, rate = 1, travel = 0, latchV = 0, heldId = null, age = 1 / 0, contactTime = -1 / 0;
+  const weight = {
+    Reply: 1, Repost: .86, Like: 1.08, Views: .81, Bookmark: 1, Share: .94, Bell: .92, Camera: .86, Mail: 1.04, Lock: .92, Music: 1, Timer: .86, Cloud: 1.16, Sun: .95, Moon: 1.03
+  }.Sidebar ?? 1, fade = {
+    Bell: 700, Camera: 650, Mail: 900, Lock: 850, Music: 890, Timer: 1880
+  }.Sidebar ?? 525.1, material = [ .93, -1, 470, 7.4, 81 ];
+  let tail = 0, tailV = 0, phase = 0, phaseV = 0, follow = 0, followV = 0, accent = 1;
+  function advance(h, pushing) {
+    if (!material) return;
+    tailV += (720 * (pressure - tail) - 37 * tailV) * h, tail += h * tailV;
+    const k = 119 * (on ? 1 : 1.12), dt = h * speed;
+    phaseV += ((Number(on) - phase) * k - 1.54 * Math.sqrt(k) * phaseV) * dt, phase += dt * phaseV, 
+    followV += (575 * (phase - follow) - 41 * followV) * dt, follow += dt * followV;
+  }
+  function renderContact() {
+    if (!material) {
+      const p = pressure * weight;
+      return void set(wrap, move(0, 1.12 * p) + rot(-2.2 * p) + scale(1 - .048 * p, 1 - .159 * p));
+    }
+    const p = material[0] * pressure, lag = material[0] * (pressure - tail);
+    if (material[2]) {
+      const spread = .066 * p - .041 * lag;
+      return void set(wrap, around(0, material[3], rot(material[1] * (pressure - .56 * lag)) + scale(1 + spread, 1 - .173 * p + .034 * lag)));
+    }
+    set(wrap, around(0, 7.7, rot(material[1] * (pressure - .44 * lag)) + scale(1 + .044 * p - .044 * lag, 1 - .161 * p + .027 * lag)));
+  }
+  function rest() {
+    pressure = velocity = latchV = travel = 0, age = 1 / 0, again = !1, phase = follow = Number(on), 
+    accent = 1, tail = tailV = phaseV = followV = 0, position = Number(on), renderContact(), 
+    paint(material ? 1 : position, Number(on)), tint(Number(on)), syncCuts?.();
+  }
+  function step(time) {
+    tick = 0;
+    const dt = Math.min(.05, Math.max(1e-4, 1e-9 * Math.round(1e6 * (time - clock))));
+    if (clock = time, reduce.matches) return void rest();
+    age += 1e3 * dt * speed, again && (age = Math.min(age, fade));
+    const pushing = down || time < until, target = pushing ? 1 : 0;
+    for (let k = 0; k < 8; k++) {
+      const h = dt / 8;
+      if (material && material[2]) {
+        const stiffness = pushing ? 846 : material[2];
+        velocity += ((target - pressure) * stiffness - velocity * (pushing ? 48 : 1.13 * Math.sqrt(stiffness))) * h;
+      } else velocity += material ? ((target - pressure) * (pushing ? 1300 : 448) - velocity * (pushing ? 60 : 23.5)) * h : ((target - pressure) * (pushing ? 1700 : 690) - velocity * (pushing ? 69 : 26)) * h;
+      pressure += velocity * h, advance(h);
+    }
+    if (Math.abs(pressure - target) + Math.abs(velocity) < .007 && (pressure = target, 
+    velocity = 0), Math.abs(tail - target) + Math.abs(tailV) < .004 && pressure === target && (tail = target, 
+    tailV = 0), renderContact(), material) accent = clamp(accent + 1e3 * dt * speed / 890), 
+    Math.abs(phase - Number(on)) + Math.abs(phaseV) + Math.abs(follow - Number(on)) + Math.abs(followV) < .001 && (phase = follow = Number(on), 
+    phaseV = followV = 0), position = phase, paint(accent, phase), tint(ease(phase)); else {
+      position = clamp(position + 1e3 * dt * speed * (on ? 1 / 890 : -1 / 540));
+      const v = ease(position / .335);
+      paint(position, v), tint();
+    }
+    syncCuts?.(), (material && (tailV || tail !== target || phaseV || followV || accent < 1) || velocity || pressure !== target || !down && pushing || position !== Number(on) || latchV) && (tick = requestAnimationFrame(step));
+  }
+  function start() {
+    tick || (clock = performance.now(), tick = requestAnimationFrame(step));
+  }
+  function release(e) {
+    !down || null != e.pointerId && e.pointerId !== heldId || (heldId = null, down = !1, 
+    start());
+  }
+  function trigger(event) {
+    if (on = !on, material && on && 1 === accent && (accent = 0), button.setAttribute("aria-pressed", String(on)), 
+    "hover" !== mode && sound?.(), event?.isTrusted && 0 === event.detail) return cancelAnimationFrame(tick), 
+    tick = 0, void rest();
+    reduce.matches ? rest() : start();
+  }
+  function reset() {
+    cancelAnimationFrame(tick), tick = 0, on = down = !1, heldId = null, rate = 1, until = 0, 
+    button.setAttribute("aria-pressed", "false"), rest();
+  }
+  const pairs = "manual" === mode ? [] : [ [ "pointerdown", function(e) {
+    0 === e.button && !1 !== e.isPrimary && null === heldId && (heldId = e.pointerId, 
+    down = !0, contactTime = performance.now(), until = contactTime + (material ? material[4] || 78 : 68), 
+    reduce.matches || start());
+  } ], ...[ "pointercancel", "pointerleave", "pointerup", "blur", "lostpointercapture" ].map(event => [ event, release ]) ];
+  if ("click" === mode && pairs.push([ "click", trigger ]), "hover" === mode) {
+    let inside = !1;
+    const enter = e => {
+      "touch" === e.pointerType || inside || e.buttons || (inside = !0, on || trigger());
+    }, leave = () => {
+      inside && on && trigger(), inside = !1;
+    };
+    pairs.push([ "pointerenter", enter ], [ "pointerleave", leave ], [ "pointercancel", leave ], [ "blur", leave ], [ "click", e => {
+      inside || trigger(e);
+    } ]);
+  }
+  for (const [key, f] of pairs) button.addEventListener(key, f);
+  return reset(), {
+    play: trigger, reset: reset, toggle: !0,
+    destroy() {
+      cancelAnimationFrame(tick);
+      for (const [key, f] of pairs) button.removeEventListener(key, f);
+    }
+  };
+})(document.currentScript.previousElementSibling, 1, "click");
+</script>
+  </div>
+
+  <!-- Collapsible Glassmorphic Sidebar Backdrop -->
+  <div
+    id="sidebar-backdrop"
+    class="fixed inset-0 z-30 bg-slate-900/10 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300"
+  ></div>
+
+  <!-- Collapsible Glassmorphic Sidebar Drawer -->
+  <aside
+    id="sidebar-drawer"
+    aria-label="Sidebar Navigation"
+    class="glass-surface sidebar-drawer fixed top-20 left-4 bottom-4 z-40 w-64 max-w-[80vw] rounded-2xl border p-5 flex flex-col justify-between -translate-x-[120%] opacity-0"
+  >
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400 mb-4 px-2">
+        Navigation
+      </p>
+      <ul class="space-y-1.5">
+        <li>
+          <button
+            type="button"
+            data-sidebar-link="home"
+            class="sidebar-link w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-white/80 transition-colors"
+          >
+            Home
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            data-sidebar-link="profile"
+            class="sidebar-link w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-white/80 transition-colors"
+          >
+            Profile
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            data-sidebar-link="email"
+            class="sidebar-link w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-white/80 transition-colors"
+          >
+            Email
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            data-sidebar-link="tag"
+            class="sidebar-link w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-white/80 transition-colors"
+          >
+            Tag
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            data-sidebar-link="links"
+            class="sidebar-link w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-white/80 transition-colors"
+          >
+            Links
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            data-sidebar-link="folder"
+            class="sidebar-link w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-white/80 transition-colors"
+          >
+            Folder
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-divider px-2 pt-4 border-t border-slate-200/60">
+      <p class="text-xs text-slate-400 tracking-wide">Student Portfolio Starter</p>
+    </div>
+  </aside>
+
+  <!-- Minimal Empty-State Canvas + Bottom-Center Jelly Breadcrumb Navigation -->
+  <main class="min-h-screen flex flex-col items-center justify-center px-6 pb-28">
+    <!-- Jelly Breadcrumb Navigation Widget (Fixed Bottom-Center) -->
+    <div class="juBreadcrumb" aria-label="Breadcrumb Navigation">
+      <div id="jelly-face" class="jxFace">
+        <div class="trail">
+          <!-- 1. Home Button -->
+<!--
+MIT License
+
+Copyright (c) 2026 Minwook Shin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<button id="crumb-home-btn" aria-label="Home" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" data-color="#339CFF" viewBox="-12 -12 24 24" style="overflow:visible"><g xmlns="http://www.w3.org/2000/svg"><path fill="#339CFF" d="M-10-1.12C-10-4.18-8.76-5.17-6.44-6.97L-3.77-9Q0-11.92 3.77-9L6.44-6.97C8.76-5.17 10-4.18 10-1.12V3.53Q10 9.64 4.2 9.64H-4.2Q-10 9.64-10 3.53Z"/><path fill="white" d="M-3.42 10V5.54C-3.42.8 3.42.8 3.42 5.54V10Z"/><g opacity="0"><path d="M-2.64-.83v1.52M2.64-.83v1.52" fill="none" stroke="#31223C" stroke-width="1.74" stroke-linecap="round" stroke-linejoin="round"/></g><g opacity="0"><path fill="#FF4769" d="M0 2.56C-5-.45-1.94-3.8 0-1.68C1.94-3.8 5-.45 0 2.56"/></g></g></svg></button>
+<script>
+(function animate(slot, speed = 1, mode = "click", button = slot, cut, sound) {
+  const svg = slot.querySelector("svg"), root = svg.firstElementChild, ns = svg.namespaceURI, reduce = matchMedia("(prefers-reduced-motion:reduce)"), paths = [ ...root.children ];
+  let on = !1, tick = 0;
+  const box = svg.getAttribute("data-color") || "#339CFF", clamp = n => Math.min(1, Math.max(n, 0)), ease = n => (n = clamp(n)) * n * (3 - 2 * n), scale = (x, y = x) => "scale(" + x + " " + y + ")", move = (x, y) => "translate(" + x + " " + y + ")", rot = a => "rotate(" + a + ")", set = (node, v) => node.setAttribute("transform", v), around = (x, y, tr) => move(x, y) + tr + move(-x, -y), beat = (t, a, b, c) => ((t, p = .4) => t < p ? ease(t / p) : 1 - ease((t - p) / (1 - p)))((t - a) / (c - a), (b - a) / (c - a)), colorMap = {}, original = {}, parts = [];
+  for (const node of [ root, ...root.querySelectorAll("[fill],[stroke]") ]) for (const key of [ "fill", "stroke" ]) node.getAttribute(key) === box && parts.push([ node, key ]);
+  const from = [ 1, 3, 5 ].map(i => parseInt(box.slice(i, i + 2), 16)), to = from.map((c, k) => original.Home === box ? parseInt(colorMap.Home.slice(1 + 2 * k, 3 + 2 * k), 16) : Math.round(.91 * c));
+  let previous = "";
+  const restoreFrame = [], pigments = new Map;
+  function clearFrame() {
+    for (let i = restoreFrame.length - 1; i >= 0; i--) {
+      const [n, k, x] = restoreFrame[i];
+      null == x ? n.removeAttribute(k) : n.setAttribute(k, x);
+    }
+    restoreFrame.length = 0;
+  }
+  let frameTime = 1, frameState = 0;
+  function paint(t, v) {
+    clearFrame(), function(t, v) {
+      !function(t, v) {
+        const B = (a, b, c) => beat(t, a, b, c), E = (a, b) => ease((t - a) / (b - a)), S = (i, tr = "", alpha = 1) => {
+          var x;
+          set(paths[i], tr), x = alpha, paths[i].setAttribute("opacity", clamp(x));
+        };
+        switch (clamp(v), clamp(follow), "Home") {
+         case "Home":
+          {
+            const y = function(...k) {
+              const end = k.length - 2, slope = i => (k[i + 3] - k[i + 1]) / (k[i + 2] - k[i]), speed = i => {
+                if (!i || i === end) return 0;
+                const l = slope(i - 2), r = slope(i);
+                return l * r > 0 ? 2 * l * r / (l + r) : 0;
+              };
+              if (t <= k[0]) return k[1];
+              if (t >= k[end]) return k[end + 1];
+              let i = 0;
+              for (;k[i + 2] < t; ) i += 2;
+              const d = k[i + 2] - k[i], u = (t - k[i]) / d;
+              return k[i + 1] + (k[i + 3] - k[i + 1]) * ease(u) + d * u * (1 - u) * ((1 - u) * speed(i) - u * speed(i + 2));
+            }(0, 0, .27, -2.65, .42, -1.83, .56, .83, .7, -.43, .83, .12, 1, 0), peek = E(.12, .34) - E(.63, .88), heart = E(.26, .52) - E(.63, .93);
+            ((y = 0, r = 0, x = 0, s = 0) => {
+              set(root, move(x, y) + rot(r) + scale(1 - .66 * s, 1 + s));
+            })(y, -6 * B(0, .27, .57) + 2.6 * B(.48, .61, .84), .48 * peek, .062 * B(0, .17, .41) - .1 * B(.44, .565, .68) + .036 * B(.62, .71, .86)), 
+            S(1, around(0, 9.68, scale(1 + .19 * peek, 1 + .16 * peek))), S(2, move(.56 * B(.35, .52, .78), -2.47) + scale(peek, peek * (1 - .86 * B(.51, .56, .63))), peek), 
+            ((i, x, y, p, r = 0) => {
+              S(i, move(x, y) + rot(r) + scale(Math.max(.001, p)), 4 * p);
+            })(3, 1.8 + 1.9 * E(.29, .84), -8.4 - 7.43 * E(.23, .9), heart + .12 * B(.4, .49, .61), 22 * E(.26, .8) - 9);
+            break;
+          }
+        }
+      }(t, v);
+    }(t, v), frameTime = t, frameState = v;
+  }
+  function tint(amount) {
+    clearFrame(), function(amount) {
+      const color = amount <= 0 ? box : "#" + from.map((c, k) => Math.round(c + (to[k] - c) * amount).toString(16).padStart(2, "0")).join("");
+      if (previous !== color) for (const [node, key] of parts) node.setAttribute(key, color);
+      previous = color;
+    }(amount);
+    const t = frameTime, v = frameState, B = (a, b, c) => beat(t, a, b, c), hit = (B(.015, .33, .8), 
+    B(.16, .49, .87), B(.55, .71, .91)), purple = (clamp(v), "#977AFF"), change = (el, key, value) => {
+      restoreFrame.push([ el, key, el.getAttribute(key) ]), el.setAttribute(key, value);
+    };
+    switch ("Home") {
+     case "Home":
+      {
+        const h = B(.06, .3, .72);
+        ((i, x, y, r = 0, sx = 1, sy = sx, cx = 0, cy = 0) => {
+          if (!x && !y && !r && 1 === sx && 1 === sy) return;
+          const el = i < 0 ? root : paths[i];
+          change(el, "transform", move(x, y) + around(cx, cy, rot(r) + scale(sx, sy)) + (el.getAttribute("transform") || ""));
+        })(-1, 0, -1.3 * h + .7 * hit, -3 * h, 1 + .07 * hit, 1 - .085 * hit), ((i, c, k) => {
+          if (k <= 0) return;
+          const el = paths[0];
+          let nodes = pigments.get(el);
+          nodes || (nodes = [ el, ...el.querySelectorAll("[fill],[stroke]") ], pigments.set(el, nodes));
+          for (const node of nodes) for (const key of [ "fill", "stroke" ]) {
+            const raw = node.getAttribute(key) || (void 0 === key && node === el ? box : "");
+            if (!/^#[a-f0-9]{6}$/i.test(raw) || "#ffffff" === raw.toLowerCase()) continue;
+            const mid = void 0, src = mid > 1 ? void 0 : raw, dst = mid && mid <= 1 ? void 0 : c, f = mid ? mid > 1 ? mid - 1 : mid : clamp(k), value = "#" + [ 1, 3, 5 ].map(j => {
+              const h = parseInt(src.slice(j, j + 2), 16), l = parseInt(dst.slice(j, j + 2), 16);
+              return Math.round(h + (l - h) * f).toString(16).padStart(2, "0");
+            }).join("");
+            change(node, key, value);
+          }
+        })(0, purple, h);
+        break;
+      }
+    }
+  }
+  const wrap = document.createElementNS(ns, "g");
+  svg.append(wrap), wrap.append(root);
+  const syncCuts = cut?.(svg);
+  let pressure = 0, velocity = 0, down = !1, until = 0, clock = 0, position = 1, again = !1, rate = 1, travel = 0, latchV = 0, heldId = null, age = 1 / 0, contactTime = -1 / 0;
+  const weight = {
+    Reply: 1, Repost: .86, Like: 1.08, Views: .81, Bookmark: 1, Share: .94, Bell: .92, Camera: .86, Mail: 1.04, Lock: .92, Music: 1, Timer: .86, Cloud: 1.16, Sun: .95, Moon: 1.03
+  }.Home ?? 1, fade = {
+    Bell: 700, Camera: 650, Mail: 900, Lock: 850, Music: 890, Timer: 1880
+  }.Home ?? 749.3, material = [ 1.06, -1.9 ];
+  let tail = 0, tailV = 0, phase = 0, phaseV = 0, follow = 0, followV = 0, accent = 1;
+  function advance(h, pushing) {
+    material && (tailV += (720 * (pressure - tail) - 37 * tailV) * h, tail += h * tailV);
+  }
+  function renderContact() {
+    if (!material) {
+      const p = pressure * weight;
+      return void set(wrap, move(0, 1.12 * p) + rot(-2.2 * p) + scale(1 - .048 * p, 1 - .159 * p));
+    }
+    const p = material[0] * pressure, lag = material[0] * (pressure - tail);
+    if (material[2]) {
+      const spread = .066 * p - .041 * lag;
+      return void set(wrap, around(0, material[3], rot(material[1] * (pressure - .56 * lag)) + scale(1 + spread, 1 - .173 * p + .034 * lag)));
+    }
+    set(wrap, around(0, 7.7, rot(material[1] * (pressure - .44 * lag)) + scale(1 + .044 * p - .044 * lag, 1 - .161 * p + .027 * lag)));
+  }
+  function rest() {
+    pressure = velocity = latchV = travel = 0, age = 1 / 0, again = !1, phase = follow = Number(on), 
+    accent = 1, tail = tailV = phaseV = followV = 0, position = 1, renderContact(), 
+    paint(position, Number(on)), tint(Number(on)), syncCuts?.();
+  }
+  function step(time) {
+    tick = 0;
+    const dt = Math.min(.05, Math.max(1e-4, 1e-9 * Math.round(1e6 * (time - clock))));
+    if (clock = time, reduce.matches) return void rest();
+    age += 1e3 * dt * speed, again && (age = Math.min(age, fade));
+    const pushing = down || time < until, target = pushing ? 1 : 0;
+    for (let k = 0; k < 8; k++) {
+      const h = dt / 8;
+      if (material && material[2]) {
+        const stiffness = pushing ? 846 : material[2];
+        velocity += ((target - pressure) * stiffness - velocity * (pushing ? 48 : 1.13 * Math.sqrt(stiffness))) * h;
+      } else velocity += material ? ((target - pressure) * (pushing ? 1300 : 448) - velocity * (pushing ? 60 : 23.5)) * h : ((target - pressure) * (pushing ? 1700 : 690) - velocity * (pushing ? 69 : 26)) * h;
+      pressure += velocity * h, advance(h);
+    }
+    Math.abs(pressure - target) + Math.abs(velocity) < .007 && (pressure = target, velocity = 0), 
+    Math.abs(tail - target) + Math.abs(tailV) < .004 && pressure === target && (tail = target, 
+    tailV = 0), renderContact(), position < 1 && (rate += ((again ? material ? 1.29 : 1.36 : 1) - rate) * (1 - Math.exp(18 * -dt)), 
+    position = clamp(position + 1e3 * dt * speed * rate / 1270), paint(position, 0), 
+    1 === position && again && (position = 0, again = !1, rate = 1, age = Math.min(age, fade)));
+    const t = age;
+    tint(ease(t / 255) * (1 - ease((t - fade) / 510))), syncCuts?.(), (material && (tailV || tail !== target) || velocity || pressure !== target || !down && pushing || position < 1 || age < fade + 510 || latchV) && (tick = requestAnimationFrame(step));
+  }
+  function start() {
+    tick || (clock = performance.now(), tick = requestAnimationFrame(step));
+  }
+  function release(e) {
+    !down || null != e.pointerId && e.pointerId !== heldId || (heldId = null, down = !1, 
+    start());
+  }
+  function trigger(event) {
+    if ("hover" !== mode && sound?.(), event?.isTrusted && 0 === event.detail) return cancelAnimationFrame(tick), 
+    tick = 0, void rest();
+    reduce.matches ? rest() : (1 === position ? (position = 0, rate = 1, age = 0) : position > .1 && (again = !0, 
+    age > fade && (age = 255 * (1 - clamp((age - fade) / 510)))), start());
+  }
+  function reset() {
+    cancelAnimationFrame(tick), tick = 0, on = down = !1, heldId = null, rate = 1, until = 0, 
+    rest();
+  }
+  const pairs = "manual" === mode ? [] : [ [ "pointerdown", function(e) {
+    0 === e.button && !1 !== e.isPrimary && null === heldId && (heldId = e.pointerId, 
+    down = !0, contactTime = performance.now(), until = contactTime + (material ? material[4] || 78 : 68), 
+    reduce.matches || start());
+  } ], ...[ "pointercancel", "pointerleave", "pointerup", "blur", "lostpointercapture" ].map(event => [ event, release ]) ];
+  if ("click" === mode && pairs.push([ "click", trigger ]), "hover" === mode) {
+    let inside = !1;
+    const enter = e => {
+      "touch" === e.pointerType || inside || e.buttons || (inside = !0, trigger());
+    }, leave = () => {
+      inside = !1;
+    };
+    pairs.push([ "pointerenter", enter ], [ "pointerleave", leave ], [ "pointercancel", leave ], [ "blur", leave ], [ "click", e => {
+      inside || trigger(e);
+    } ]);
+  }
+  for (const [key, f] of pairs) button.addEventListener(key, f);
+  return reset(), {
+    play: trigger, reset: reset, toggle: !1,
+    destroy() {
+      cancelAnimationFrame(tick);
+      for (const [key, f] of pairs) button.removeEventListener(key, f);
+    }
+  };
+})(document.currentScript.previousElementSibling, 1, "click");
+</script>
+          <i>/</i>
+          <!-- 2. More (...) Button -->
+          <button id="crumb-more-btn" type="button" aria-label="Show path" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="#339CFF" aria-hidden="true">
+              <circle cx="5.5" cy="12" r="2.2" />
+              <circle cx="12" cy="12" r="2.2" />
+              <circle cx="18.5" cy="12" r="2.2" />
+            </svg>
+          </button>
+          <i>/</i>
+          <!-- 3. Active View Icon Slot (Pre-mounted animated Profile, Email, Tag, Links, and Folder icons) -->
+          <div id="crumb-icon-slot" class="crumb-slot">
+            <!-- Active Icon: Profile (User) -->
+<!--
+MIT License
+
+Copyright (c) 2026 Minwook Shin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<button aria-label="Profile" type="button" class="crumb-icon-btn is-current jxIn" data-crumb-icon="profile" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" data-color="#977AFF" viewBox="-12 -12 24 24" style="overflow:visible"><g xmlns="http://www.w3.org/2000/svg"><circle cx="0" cy="-5.69" r="5.22" fill="#977AFF"/><path fill="#977AFF" d="M-9.56 7.33C-9.56 2.98-4.69 1.19 0 1.19S9.56 2.98 9.56 7.33Q9.56 10.37 5.84 10.37H-5.84Q-9.56 10.37-9.56 7.33Z"/><g opacity="0"><path d="M-1.88-5.65V-5.12M1.88-5.65V-5.12" stroke="#302058" stroke-width="1.39" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g></svg></button>
+<script>
+(function animate(slot, speed = 1, mode = "click", button = slot, cut, sound) {
+  const svg = slot.querySelector("svg"), root = svg.firstElementChild, ns = svg.namespaceURI, reduce = matchMedia("(prefers-reduced-motion:reduce)"), paths = [ ...root.children ];
+  let on = !1, tick = 0;
+  const box = svg.getAttribute("data-color") || "#339CFF", clamp = n => Math.min(1, Math.max(n, 0)), ease = n => (n = clamp(n)) * n * (3 - 2 * n), scale = (x, y = x) => "scale(" + x + " " + y + ")", move = (x, y) => "translate(" + x + " " + y + ")", rot = a => "rotate(" + a + ")", set = (node, v) => node.setAttribute("transform", v), opacity = (node, x) => node.setAttribute("opacity", clamp(x)), around = (x, y, tr) => move(x, y) + tr + move(-x, -y), beat = (t, a, b, c) => ((t, p = .4) => t < p ? ease(t / p) : 1 - ease((t - p) / (1 - p)))((t - a) / (c - a), (b - a) / (c - a)), colorMap = {}, original = {}, parts = [];
+  for (const node of [ root, ...root.querySelectorAll("[fill],[stroke]") ]) for (const key of [ "fill", "stroke" ]) node.getAttribute(key) === box && parts.push([ node, key ]);
+  const from = [ 1, 3, 5 ].map(i => parseInt(box.slice(i, i + 2), 16)), to = from.map((c, k) => original.User === box ? parseInt(colorMap.User.slice(1 + 2 * k, 3 + 2 * k), 16) : Math.round(.91 * c));
+  let previous = "";
+  const marks = [], restoreFrame = [];
+  function clearFrame() {
+    for (let i = restoreFrame.length - 1; i >= 0; i--) {
+      const [n, k, x] = restoreFrame[i];
+      null == x ? n.removeAttribute(k) : n.setAttribute(k, x);
+    }
+    restoreFrame.length = 0;
+  }
+  new Map, marks.push(function(tag, attrs, parent = root) {
+    const n = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attrs)) n.setAttribute(key, value);
+    return parent.append(n), n;
+  }("path", {
+    fill: "#FF4769",
+    d: "M0-1.8C-3.4-5.4-6.1-.9-.6 3.1Q0 3.5.6 3.1C6.1-.9 3.4-5.4 0-1.8Z",
+    opacity: 0
+  }));
+  let frameTime = 1, frameState = 0;
+  function paint(t, v) {
+    clearFrame(), function(t, v) {
+      !function(t, v) {
+        const E = (a, b) => ease((t - a) / (b - a)), S = (i, tr = "", alpha = 1) => {
+          set(paths[i], tr), opacity(paths[i], alpha);
+        };
+        switch (clamp(v), clamp(follow), "User") {
+         case "User":
+          {
+            const nod = function(...k) {
+              const end = k.length - 2, slope = i => (k[i + 3] - k[i + 1]) / (k[i + 2] - k[i]), speed = i => {
+                if (!i || i === end) return 0;
+                const l = slope(i - 2), r = slope(i);
+                return l * r > 0 ? 2 * l * r / (l + r) : 0;
+              };
+              if (t <= k[0]) return k[1];
+              if (t >= k[end]) return k[end + 1];
+              let i = 0;
+              for (;k[i + 2] < t; ) i += 2;
+              const d = k[i + 2] - k[i], u = (t - k[i]) / d;
+              return k[i + 1] + (k[i + 3] - k[i + 1]) * ease(u) + d * u * (1 - u) * ((1 - u) * speed(i) - u * speed(i + 2));
+            }(0, 0, .165, -1.14, .37, 1.11, .56, -.45, .745, .18, .94, 0, 1, 0), eyes = E(.096, .264) - E(.68, .91), shy = beat(t, .43, .5, .569);
+            S(0, move(0, nod) + around(0, -5.69, scale(1 + .047 * nod, 1 - .064 * nod))), S(1, around(0, 10, scale(1 + .04 * nod, 1 - .087 * nod))), 
+            S(2, move(.64 * eyes, 1.29 * nod) + around(0, -5.5, scale(1, 1 - .83 * shy)), eyes);
+            break;
+          }
+        }
+      }(t, v);
+    }(t, v), frameTime = t, frameState = v;
+  }
+  function tint(amount) {
+    clearFrame(), function(amount) {
+      const color = amount <= 0 ? box : "#" + from.map((c, k) => Math.round(c + (to[k] - c) * amount).toString(16).padStart(2, "0")).join("");
+      if (previous !== color) for (const [node, key] of parts) node.setAttribute(key, color);
+      previous = color;
+    }(amount);
+    const t = frameTime, v = frameState, B = (a, b, c) => beat(t, a, b, c), change = (B(.015, .33, .8), 
+    B(.16, .49, .87), B(.55, .71, .91), clamp(v), (el, key, value) => {
+      restoreFrame.push([ el, key, el.getAttribute(key) ]), el.setAttribute(key, value);
+    });
+    switch ("User") {
+     case "User":
+      {
+        const h = B(.17, .44, .78);
+        ((i, x, y, r = 0, sx = 1, sy = sx, cx = 0, cy = 0) => {
+          if (!x && !y && !r && 1 === sx && 1 === sy) return;
+          const el = i < 0 ? root : paths[i];
+          change(el, "transform", move(x, y) + around(cx, cy, rot(r) + scale(sx, sy)) + (el.getAttribute("transform") || ""));
+        })(-1, -1.11 * h, -1.05 * h, -6 * h), ((i, x, y, h, r = 0, z = 1) => {
+          const n = marks[i];
+          opacity(n, h), set(n, move(x, y) + rot(r) + scale(Math.max(.01, z * (.38 + .62 * h))));
+        })(0, 7 + 2 * h, -4 - 5 * ease((t - .16) / .64), h, 9 * h, .93);
+        break;
+      }
+    }
+  }
+  const wrap = document.createElementNS(ns, "g");
+  svg.append(wrap), wrap.append(root);
+  const syncCuts = cut?.(svg);
+  let pressure = 0, velocity = 0, down = !1, until = 0, clock = 0, position = 1, again = !1, rate = 1, travel = 0, latchV = 0, heldId = null, age = 1 / 0, contactTime = -1 / 0;
+  const weight = {
+    Reply: 1, Repost: .86, Like: 1.08, Views: .81, Bookmark: 1, Share: .94, Bell: .92, Camera: .86, Mail: 1.04, Lock: .92, Music: 1, Timer: .86, Cloud: 1.16, Sun: .95, Moon: 1.03
+  }.User ?? 1, fade = {
+    Bell: 700, Camera: 650, Mail: 900, Lock: 850, Music: 890, Timer: 1880
+  }.User ?? 802.4, material = [ 1.045, -2, 387, 8, 93 ];
+  let tail = 0, tailV = 0, phase = 0, phaseV = 0, follow = 0, followV = 0, accent = 1;
+  function advance(h, pushing) {
+    material && (tailV += (720 * (pressure - tail) - 37 * tailV) * h, tail += h * tailV);
+  }
+  function renderContact() {
+    if (!material) {
+      const p = pressure * weight;
+      return void set(wrap, move(0, 1.12 * p) + rot(-2.2 * p) + scale(1 - .048 * p, 1 - .159 * p));
+    }
+    const p = material[0] * pressure, lag = material[0] * (pressure - tail);
+    if (material[2]) {
+      const spread = .066 * p - .041 * lag;
+      return void set(wrap, around(0, material[3], rot(material[1] * (pressure - .56 * lag)) + scale(1 + spread, 1 - .173 * p + .034 * lag)));
+    }
+    set(wrap, around(0, 7.7, rot(material[1] * (pressure - .44 * lag)) + scale(1 + .044 * p - .044 * lag, 1 - .161 * p + .027 * lag)));
+  }
+  function rest() {
+    pressure = velocity = latchV = travel = 0, age = 1 / 0, again = !1, phase = follow = Number(on), 
+    accent = 1, tail = tailV = phaseV = followV = 0, position = 1, renderContact(), 
+    paint(position, Number(on)), tint(Number(on)), syncCuts?.();
+  }
+  function step(time) {
+    tick = 0;
+    const dt = Math.min(.05, Math.max(1e-4, 1e-9 * Math.round(1e6 * (time - clock))));
+    if (clock = time, reduce.matches) return void rest();
+    age += 1e3 * dt * speed, again && (age = Math.min(age, fade));
+    const pushing = down || time < until, target = pushing ? 1 : 0;
+    for (let k = 0; k < 8; k++) {
+      const h = dt / 8;
+      if (material && material[2]) {
+        const stiffness = pushing ? 846 : material[2];
+        velocity += ((target - pressure) * stiffness - velocity * (pushing ? 48 : 1.13 * Math.sqrt(stiffness))) * h;
+      } else velocity += material ? ((target - pressure) * (pushing ? 1300 : 448) - velocity * (pushing ? 60 : 23.5)) * h : ((target - pressure) * (pushing ? 1700 : 690) - velocity * (pushing ? 69 : 26)) * h;
+      pressure += velocity * h, advance(h);
+    }
+    Math.abs(pressure - target) + Math.abs(velocity) < .007 && (pressure = target, velocity = 0), 
+    Math.abs(tail - target) + Math.abs(tailV) < .004 && pressure === target && (tail = target, 
+    tailV = 0), renderContact(), position < 1 && (rate += ((again ? material ? 1.29 : 1.36 : 1) - rate) * (1 - Math.exp(18 * -dt)), 
+    position = clamp(position + 1e3 * dt * speed * rate / 1360), paint(position, 0), 
+    1 === position && again && (position = 0, again = !1, rate = 1, age = Math.min(age, fade)));
+    const t = age;
+    tint(ease(t / 255) * (1 - ease((t - fade) / 510))), syncCuts?.(), (material && (tailV || tail !== target) || velocity || pressure !== target || !down && pushing || position < 1 || age < fade + 510 || latchV) && (tick = requestAnimationFrame(step));
+  }
+  function start() {
+    tick || (clock = performance.now(), tick = requestAnimationFrame(step));
+  }
+  function release(e) {
+    !down || null != e.pointerId && e.pointerId !== heldId || (heldId = null, down = !1, 
+    start());
+  }
+  function trigger(event) {
+    if ("hover" !== mode && sound?.(), event?.isTrusted && 0 === event.detail) return cancelAnimationFrame(tick), 
+    tick = 0, void rest();
+    reduce.matches ? rest() : (1 === position ? (position = 0, rate = 1, age = 0) : position > .1 && (again = !0, 
+    age > fade && (age = 255 * (1 - clamp((age - fade) / 510)))), start());
+  }
+  function reset() {
+    cancelAnimationFrame(tick), tick = 0, on = down = !1, heldId = null, rate = 1, until = 0, 
+    rest();
+  }
+  const pairs = "manual" === mode ? [] : [ [ "pointerdown", function(e) {
+    0 === e.button && !1 !== e.isPrimary && null === heldId && (heldId = e.pointerId, 
+    down = !0, contactTime = performance.now(), until = contactTime + (material ? material[4] || 78 : 68), 
+    reduce.matches || start());
+  } ], ...[ "pointercancel", "pointerleave", "pointerup", "blur", "lostpointercapture" ].map(event => [ event, release ]) ];
+  if ("click" === mode && pairs.push([ "click", trigger ]), "hover" === mode) {
+    let inside = !1;
+    const enter = e => {
+      "touch" === e.pointerType || inside || e.buttons || (inside = !0, trigger());
+    }, leave = () => {
+      inside = !1;
+    };
+    pairs.push([ "pointerenter", enter ], [ "pointerleave", leave ], [ "pointercancel", leave ], [ "blur", leave ], [ "click", e => {
+      inside || trigger(e);
+    } ]);
+  }
+  for (const [key, f] of pairs) button.addEventListener(key, f);
+  return reset(), {
+    play: trigger, reset: reset, toggle: !1,
+    destroy() {
+      cancelAnimationFrame(tick);
+      for (const [key, f] of pairs) button.removeEventListener(key, f);
+    }
+  };
+})(document.currentScript.previousElementSibling, 1, "click");
+</script>
+
+            <!-- Active Icon: Email (Mail) -->
+<!--
+MIT License
+
+Copyright (c) 2026 Minwook Shin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<button aria-label="Mail" type="button" class="crumb-icon-btn" data-crumb-icon="email" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" data-color="#22CA91" viewBox="-12 -12 24 24" style="overflow:visible"><g xmlns="http://www.w3.org/2000/svg" fill="#22CA91">
+<path d="M0-8.38C9.39-8.38 10.98-7.42 10.98 0S9.39 8.38 0 8.38S-10.98 7.42-10.98 0S-9.39-8.38 0-8.38Z"/>
+<path d="M-7-3.55C-1.18 1.69 1.18 1.69 7-3.55" stroke="white" stroke-width="2.08" stroke-linecap="round" fill="none"/></g></svg></button>
+<script>
+(function animate(slot, speed = 1, mode = "click", button = slot, cut, sound) {
+  const svg = slot.querySelector("svg"), root = svg.firstElementChild, ns = svg.namespaceURI, reduce = matchMedia("(prefers-reduced-motion:reduce)"), paths = [ ...root.children ];
+  function add(tag, attrs, parent = root) {
+    const n = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attrs)) n.setAttribute(key, value);
+    return parent.append(n), n;
+  }
+  let joy, trail = [], on = !1, tick = 0;
+  const box = svg.getAttribute("data-color") || "#339CFF", clamp = n => Math.min(1, Math.max(n, 0)), ease = n => (n = clamp(n)) * n * (3 - 2 * n), scale = (x, y = x) => "scale(" + x + " " + y + ")", move = (x, y) => "translate(" + x + " " + y + ")", rot = a => "rotate(" + a + ")", set = (node, v) => node.setAttribute("transform", v), opacity = (node, x) => node.setAttribute("opacity", clamp(x)), around = (x, y, tr) => move(x, y) + tr + move(-x, -y), windowed = (t, start, end, ramp = .14) => ease((t - start) / ramp) * ease((end - t) / ramp), beat = (t, a, b, c) => ((t, p = .4) => t < p ? ease(t / p) : 1 - ease((t - p) / (1 - p)))((t - a) / (c - a), (b - a) / (c - a));
+  {
+    const flap = add("path", {
+      fill: box,
+      d: "M-10.1-4.3C-10.1-6.9-8.3-7.61-4.45-10.47Q0-13.97 4.45-10.47C8.3-7.61 10.1-6.9 10.1-4.3Z"
+    });
+    root.insertBefore(flap, paths[0]), trail.push(flap), joy = add("path", {
+      fill: "#FF4769",
+      d: "M0-2.32C-2.12-5.04-5.02-3.38-5.02-.84C-5.02 1.1-3.14 2.93-1.02 4.05Q0 4.64 1.02 4.05C3.14 2.93 5.02 1.1 5.02-.84C5.02-3.38 2.12-5.04 0-2.32Z"
+    }), root.insertBefore(joy, paths[0]);
+  }
+  const colorMap = {
+    Mail: "#05B780"
+  }, parts = [];
+  for (const node of [ root, ...root.querySelectorAll("[fill],[stroke]") ]) for (const key of [ "fill", "stroke" ]) node.getAttribute(key) === box && parts.push([ node, key ]);
+  const from = [ 1, 3, 5 ].map(i => parseInt(box.slice(i, i + 2), 16)), to = from.map((c, k) => "#22CA91" === box ? parseInt(colorMap.Mail.slice(1 + 2 * k, 3 + 2 * k), 16) : Math.round(.91 * c));
+  let previous = "";
+  const restoreFrame = [];
+  function clearFrame() {
+    for (let i = restoreFrame.length - 1; i >= 0; i--) {
+      const [n, k, x] = restoreFrame[i];
+      null == x ? n.removeAttribute(k) : n.setAttribute(k, x);
+    }
+    restoreFrame.length = 0;
+  }
+  new Map;
+  let frameTime = 1, frameState = 0;
+  function paint(t, v) {
+    clearFrame(), function(t) {
+      {
+        const open = windowed(t, .015, .965, .207), lift = ease((t - .14) / .238) - ease((t - .57) / .25), flutter = beat(t, .36, .49, .65), land = beat(t, .735, .836, .98);
+        set(root, move(0, 2.6 * open + .88 * land) + rot(4 * open - 6 * lift + 2 * land) + scale(1 + .04 * land, 1 - .09 * land));
+        for (const el of trail) set(el, around(0, -6, scale(1, .16 + .84 * open)));
+        opacity(trail[0], ease(open / .23));
+        const y = .83 * open - 3.55, c = 1.69 - 8.55 * open;
+        paths[1].setAttribute("d", "M-7 " + y + "C-1.18 " + c + " 1.18 " + c + " 7 " + y), 
+        opacity(paths[1], 1 - .28 * open), set(joy, move(1.2 * flutter, -17.65 * lift + 1.08 * flutter) + rot(-11 * lift + 20 * flutter) + scale(.88 + .24 * lift + .13 * beat(t, .25, .38, .52))), 
+        opacity(joy, windowed(t, .14, .825, .045));
+      }
+      beat(t, 0, .193, .46), beat(t, .407, .557, .765);
+    }(t), frameTime = t, frameState = v;
+  }
+  function tint(amount) {
+    clearFrame(), function(amount) {
+      const color = amount <= 0 ? box : "#" + from.map((c, k) => Math.round(c + (to[k] - c) * amount).toString(16).padStart(2, "0")).join("");
+      if (previous !== color) for (const [node, key] of parts) node.setAttribute(key, color);
+      previous = color;
+    }(amount);
+    const t = frameTime, v = frameState, B = (a, b, c) => beat(t, a, b, c), change = (B(.015, .33, .8), 
+    B(.16, .49, .87), B(.55, .71, .91), clamp(v), (el, key, value) => {
+      restoreFrame.push([ el, key, el.getAttribute(key) ]), el.setAttribute(key, value);
+    });
+    switch ("Mail") {
+     case "Mail":
+      {
+        const h = B(.21, .44, .72);
+        ((i, x, y, r = 0, sx = 1, sy = sx, cx = 0, cy = 0) => {
+          if (!x && !y && !r && 1 === sx && 1 === sy) return;
+          const el = i < 0 ? root : paths[i];
+          change(el, "transform", move(x, y) + around(cx, cy, rot(r) + scale(sx, sy)) + (el.getAttribute("transform") || ""));
+        })(-1, 0, .55 * h, -2.8 * h);
+        break;
+      }
+    }
+  }
+  const wrap = document.createElementNS(ns, "g");
+  svg.append(wrap), wrap.append(root);
+  const syncCuts = cut?.(svg);
+  let pressure = 0, velocity = 0, down = !1, until = 0, clock = 0, position = 1, again = !1, rate = 1, travel = 0, latchV = 0, heldId = null, age = 1 / 0, contactTime = -1 / 0, tail = 0, tailV = 0, phase = 0, phaseV = 0, follow = 0, followV = 0, accent = 1;
+  function advance(h, pushing) {}
+  function renderContact() {
+    {
+      const p = 1.04 * pressure;
+      return void set(wrap, move(0, 1.12 * p) + rot(-2.2 * p) + scale(1 - .048 * p, 1 - .159 * p));
+    }
+  }
+  function rest() {
+    pressure = velocity = latchV = travel = 0, age = 1 / 0, again = !1, phase = follow = Number(on), 
+    accent = 1, tail = tailV = phaseV = followV = 0, position = 1, renderContact(), 
+    paint(position, Number(on)), tint(Number(on)), syncCuts?.();
+  }
+  function step(time) {
+    tick = 0;
+    const dt = Math.min(.05, Math.max(1e-4, 1e-9 * Math.round(1e6 * (time - clock))));
+    if (clock = time, reduce.matches) return void rest();
+    age += 1e3 * dt * speed, again && (age = Math.min(age, 900));
+    const pushing = down || time < until, target = pushing ? 1 : 0;
+    for (let k = 0; k < 8; k++) {
+      const h = dt / 8;
+      velocity += ((target - pressure) * (pushing ? 1700 : 690) - velocity * (pushing ? 69 : 26)) * h, 
+      pressure += velocity * h, advance();
+    }
+    Math.abs(pressure - target) + Math.abs(velocity) < .007 && (pressure = target, velocity = 0), 
+    Math.abs(tail - target) + Math.abs(tailV) < .004 && pressure === target && (tail = target, 
+    tailV = 0), renderContact(), position < 1 && (rate += ((again ? 1.36 : 1) - rate) * (1 - Math.exp(18 * -dt)), 
+    position = clamp(position + 1e3 * dt * speed * rate / 1380), paint(position, 0), 
+    1 === position && again && (position = 0, again = !1, rate = 1, age = Math.min(age, 900)));
+    const t = age;
+    tint(ease(t / 255) * (1 - ease((t - 900) / 510))), syncCuts?.(), (velocity || pressure !== target || !down && pushing || position < 1 || age < 1410 || latchV) && (tick = requestAnimationFrame(step));
+  }
+  function start() {
+    tick || (clock = performance.now(), tick = requestAnimationFrame(step));
+  }
+  function release(e) {
+    !down || null != e.pointerId && e.pointerId !== heldId || (heldId = null, down = !1, 
+    start());
+  }
+  function trigger(event) {
+    if ("hover" !== mode && sound?.(), event?.isTrusted && 0 === event.detail) return cancelAnimationFrame(tick), 
+    tick = 0, void rest();
+    reduce.matches ? rest() : (1 === position ? (position = 0, rate = 1, age = 0) : position > .1 && (again = !0, 
+    age > 900 && (age = 255 * (1 - clamp((age - 900) / 510)))), start());
+  }
+  function reset() {
+    cancelAnimationFrame(tick), tick = 0, on = down = !1, heldId = null, rate = 1, until = 0, 
+    rest();
+  }
+  const pairs = "manual" === mode ? [] : [ [ "pointerdown", function(e) {
+    0 === e.button && !1 !== e.isPrimary && null === heldId && (heldId = e.pointerId, 
+    down = !0, contactTime = performance.now(), until = contactTime + 68, reduce.matches || start());
+  } ], ...[ "pointercancel", "pointerleave", "pointerup", "blur", "lostpointercapture" ].map(event => [ event, release ]) ];
+  if ("click" === mode && pairs.push([ "click", trigger ]), "hover" === mode) {
+    let inside = !1;
+    const enter = e => {
+      "touch" === e.pointerType || inside || e.buttons || (inside = !0, trigger());
+    }, leave = () => {
+      inside = !1;
+    };
+    pairs.push([ "pointerenter", enter ], [ "pointerleave", leave ], [ "pointercancel", leave ], [ "blur", leave ], [ "click", e => {
+      inside || trigger(e);
+    } ]);
+  }
+  for (const [key, f] of pairs) button.addEventListener(key, f);
+  return reset(), {
+    play: trigger, reset: reset, toggle: !1,
+    destroy() {
+      cancelAnimationFrame(tick);
+      for (const [key, f] of pairs) button.removeEventListener(key, f);
+    }
+  };
+})(document.currentScript.previousElementSibling, 1, "click");
+</script>
+
+            <!-- Active Icon: Tag -->
+<!--
+MIT License
+
+Copyright (c) 2026 Minwook Shin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<button aria-label="Tag" type="button" class="crumb-icon-btn" data-crumb-icon="tag" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" data-color="#FF602D" viewBox="-12 -12 24 24" style="overflow:visible"><g xmlns="http://www.w3.org/2000/svg"><g opacity="1"><path fill="#FF602D" d="M-10-5Q-10-10-5-10H-.82Q1-10 2.4-8.6L9.25-1.74Q11.68.68 9.08 3.28L3.28 9.08Q.68 11.68-1.74 9.25L-8.6 2.4Q-10 1-10-.82Z"/><circle cx="-4.37" cy="-4.37" r="2.24" fill="white"/></g></g></svg></button>
+<script>
+(function animate(slot, speed = 1, mode = "click", button = slot, cut, sound) {
+  const svg = slot.querySelector("svg"), root = svg.firstElementChild, ns = svg.namespaceURI, reduce = matchMedia("(prefers-reduced-motion:reduce)"), paths = [ ...root.children ];
+  let on = !1, tick = 0;
+  const box = svg.getAttribute("data-color") || "#339CFF", clamp = n => Math.min(1, Math.max(n, 0)), ease = n => (n = clamp(n)) * n * (3 - 2 * n), scale = (x, y = x) => "scale(" + x + " " + y + ")", move = (x, y) => "translate(" + x + " " + y + ")", rot = a => "rotate(" + a + ")", set = (node, v) => node.setAttribute("transform", v), around = (x, y, tr) => move(x, y) + tr + move(-x, -y), colorMap = {}, original = {}, parts = [];
+  for (const node of [ root, ...root.querySelectorAll("[fill],[stroke]") ]) for (const key of [ "fill", "stroke" ]) node.getAttribute(key) === box && parts.push([ node, key ]);
+  const from = [ 1, 3, 5 ].map(i => parseInt(box.slice(i, i + 2), 16)), to = from.map((c, k) => original.Tag === box ? parseInt(colorMap.Tag.slice(1 + 2 * k, 3 + 2 * k), 16) : Math.round(.91 * c));
+  let previous = "";
+  const restoreFrame = [];
+  function clearFrame() {
+    for (let i = restoreFrame.length - 1; i >= 0; i--) {
+      const [n, k, x] = restoreFrame[i];
+      null == x ? n.removeAttribute(k) : n.setAttribute(k, x);
+    }
+    restoreFrame.length = 0;
+  }
+  new Map;
+  let frameTime = 1, frameState = 0;
+  function paint(t, v) {
+    clearFrame(), function(t, v) {
+      !function(t, v) {
+        clamp(v), clamp(follow), set(root, around(-4.37, -4.37, rot(function(...k) {
+          const end = k.length - 2, slope = i => (k[i + 3] - k[i + 1]) / (k[i + 2] - k[i]), speed = i => {
+            if (!i || i === end) return 0;
+            const l = slope(i - 2), r = slope(i);
+            return l * r > 0 ? 2 * l * r / (l + r) : 0;
+          };
+          if (t <= k[0]) return k[1];
+          if (t >= k[end]) return k[end + 1];
+          let i = 0;
+          for (;k[i + 2] < t; ) i += 2;
+          const d = k[i + 2] - k[i], u = (t - k[i]) / d;
+          return k[i + 1] + (k[i + 3] - k[i + 1]) * ease(u) + d * u * (1 - u) * ((1 - u) * speed(i) - u * speed(i + 2));
+        }(0, 0, .18, -17, .43, 12, .62, -5, .81, 1.61, 1, 0))));
+      }(t, v);
+    }(t, v), frameTime = t, frameState = v;
+  }
+  function tint(amount) {
+    clearFrame(), function(amount) {
+      const color = amount <= 0 ? box : "#" + from.map((c, k) => Math.round(c + (to[k] - c) * amount).toString(16).padStart(2, "0")).join("");
+      if (previous !== color) for (const [node, key] of parts) node.setAttribute(key, color);
+      previous = color;
+    }(amount);
+    const t = frameTime, v = frameState, B = (a, b, c) => ((t, a, b, c) => ((t, p = .4) => t < p ? ease(t / p) : 1 - ease((t - p) / (1 - p)))((t - a) / (c - a), (b - a) / (c - a)))(t, a, b, c), change = (B(.015, .33, .8), 
+    B(.16, .49, .87), B(.55, .71, .91), clamp(v), (el, key, value) => {
+      restoreFrame.push([ el, key, el.getAttribute(key) ]), el.setAttribute(key, value);
+    });
+    switch ("Tag") {
+     case "Tag":
+      {
+        const h = B(.13, .41, .73);
+        ((i, x, y, r = 0, sx = 1, sy = sx, cx = 0, cy = 0) => {
+          if (!x && !y && !r && 1 === sx && 1 === sy) return;
+          const el = i < 0 ? root : paths[i];
+          change(el, "transform", move(x, y) + around(cx, cy, rot(r) + scale(sx, sy)) + (el.getAttribute("transform") || ""));
+        })(-1, 0, -1.3 * h, 6 * h, 1 + .06 * h);
+        break;
+      }
+    }
+  }
+  const wrap = document.createElementNS(ns, "g");
+  svg.append(wrap), wrap.append(root);
+  const syncCuts = cut?.(svg);
+  let pressure = 0, velocity = 0, down = !1, until = 0, clock = 0, position = 1, again = !1, rate = 1, travel = 0, latchV = 0, heldId = null, age = 1 / 0, contactTime = -1 / 0;
+  const weight = {
+    Reply: 1, Repost: .86, Like: 1.08, Views: .81, Bookmark: 1, Share: .94, Bell: .92, Camera: .86, Mail: 1.04, Lock: .92, Music: 1, Timer: .86, Cloud: 1.16, Sun: .95, Moon: 1.03
+  }.Tag ?? 1, fade = {
+    Bell: 700, Camera: 650, Mail: 900, Lock: 850, Music: 890, Timer: 1880
+  }.Tag ?? 743.4, material = [ .97, 3, 460, 7, 83 ];
+  let tail = 0, tailV = 0, phase = 0, phaseV = 0, follow = 0, followV = 0, accent = 1;
+  function advance(h, pushing) {
+    material && (tailV += (720 * (pressure - tail) - 37 * tailV) * h, tail += h * tailV);
+  }
+  function renderContact() {
+    if (!material) {
+      const p = pressure * weight;
+      return void set(wrap, move(0, 1.12 * p) + rot(-2.2 * p) + scale(1 - .048 * p, 1 - .159 * p));
+    }
+    const p = material[0] * pressure, lag = material[0] * (pressure - tail);
+    if (material[2]) {
+      const spread = .066 * p - .041 * lag;
+      return void set(wrap, around(0, material[3], rot(material[1] * (pressure - .56 * lag)) + scale(1 + spread, 1 - .173 * p + .034 * lag)));
+    }
+    set(wrap, around(0, 7.7, rot(material[1] * (pressure - .44 * lag)) + scale(1 + .044 * p - .044 * lag, 1 - .161 * p + .027 * lag)));
+  }
+  function rest() {
+    pressure = velocity = latchV = travel = 0, age = 1 / 0, again = !1, phase = follow = Number(on), 
+    accent = 1, tail = tailV = phaseV = followV = 0, position = 1, renderContact(), 
+    paint(position, Number(on)), tint(Number(on)), syncCuts?.();
+  }
+  function step(time) {
+    tick = 0;
+    const dt = Math.min(.05, Math.max(1e-4, 1e-9 * Math.round(1e6 * (time - clock))));
+    if (clock = time, reduce.matches) return void rest();
+    age += 1e3 * dt * speed, again && (age = Math.min(age, fade));
+    const pushing = down || time < until, target = pushing ? 1 : 0;
+    for (let k = 0; k < 8; k++) {
+      const h = dt / 8;
+      if (material && material[2]) {
+        const stiffness = pushing ? 846 : material[2];
+        velocity += ((target - pressure) * stiffness - velocity * (pushing ? 48 : 1.13 * Math.sqrt(stiffness))) * h;
+      } else velocity += material ? ((target - pressure) * (pushing ? 1300 : 448) - velocity * (pushing ? 60 : 23.5)) * h : ((target - pressure) * (pushing ? 1700 : 690) - velocity * (pushing ? 69 : 26)) * h;
+      pressure += velocity * h, advance(h);
+    }
+    Math.abs(pressure - target) + Math.abs(velocity) < .007 && (pressure = target, velocity = 0), 
+    Math.abs(tail - target) + Math.abs(tailV) < .004 && pressure === target && (tail = target, 
+    tailV = 0), renderContact(), position < 1 && (rate += ((again ? material ? 1.29 : 1.36 : 1) - rate) * (1 - Math.exp(18 * -dt)), 
+    position = clamp(position + 1e3 * dt * speed * rate / 1260), paint(position, 0), 
+    1 === position && again && (position = 0, again = !1, rate = 1, age = Math.min(age, fade)));
+    const t = age;
+    tint(ease(t / 255) * (1 - ease((t - fade) / 510))), syncCuts?.(), (material && (tailV || tail !== target) || velocity || pressure !== target || !down && pushing || position < 1 || age < fade + 510 || latchV) && (tick = requestAnimationFrame(step));
+  }
+  function start() {
+    tick || (clock = performance.now(), tick = requestAnimationFrame(step));
+  }
+  function release(e) {
+    !down || null != e.pointerId && e.pointerId !== heldId || (heldId = null, down = !1, 
+    start());
+  }
+  function trigger(event) {
+    if ("hover" !== mode && sound?.(), event?.isTrusted && 0 === event.detail) return cancelAnimationFrame(tick), 
+    tick = 0, void rest();
+    reduce.matches ? rest() : (1 === position ? (position = 0, rate = 1, age = 0) : position > .1 && (again = !0, 
+    age > fade && (age = 255 * (1 - clamp((age - fade) / 510)))), start());
+  }
+  function reset() {
+    cancelAnimationFrame(tick), tick = 0, on = down = !1, heldId = null, rate = 1, until = 0, 
+    rest();
+  }
+  const pairs = "manual" === mode ? [] : [ [ "pointerdown", function(e) {
+    0 === e.button && !1 !== e.isPrimary && null === heldId && (heldId = e.pointerId, 
+    down = !0, contactTime = performance.now(), until = contactTime + (material ? material[4] || 78 : 68), 
+    reduce.matches || start());
+  } ], ...[ "pointercancel", "pointerleave", "pointerup", "blur", "lostpointercapture" ].map(event => [ event, release ]) ];
+  if ("click" === mode && pairs.push([ "click", trigger ]), "hover" === mode) {
+    let inside = !1;
+    const enter = e => {
+      "touch" === e.pointerType || inside || e.buttons || (inside = !0, trigger());
+    }, leave = () => {
+      inside = !1;
+    };
+    pairs.push([ "pointerenter", enter ], [ "pointerleave", leave ], [ "pointercancel", leave ], [ "blur", leave ], [ "click", e => {
+      inside || trigger(e);
+    } ]);
+  }
+  for (const [key, f] of pairs) button.addEventListener(key, f);
+  return reset(), {
+    play: trigger, reset: reset, toggle: !1,
+    destroy() {
+      cancelAnimationFrame(tick);
+      for (const [key, f] of pairs) button.removeEventListener(key, f);
+    }
+  };
+})(document.currentScript.previousElementSibling, 1, "click");
+</script>
+
+            <!-- Active Icon: Links (Attach) -->
+<!--
+MIT License
+
+Copyright (c) 2026 Minwook Shin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<button aria-label="Attach" type="button" class="crumb-icon-btn" data-crumb-icon="links" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" data-color="#48B5FF" viewBox="-12 -12 24 24" style="overflow:visible"><g xmlns="http://www.w3.org/2000/svg"><g transform="rotate(41)"><path d="M-6.12 3.05V-4.41A6.12 6.12 0 0 1 6.12-4.41V5.89A4.5 4.5 0 0 1-2.88 5.89V-4.56A2.85 2.85 0 0 1 2.82-4.56V4.44" stroke="#48B5FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g></svg></button>
+<script>
+(function animate(slot, speed = 1, mode = "click", button = slot, cut, sound) {
+  const svg = slot.querySelector("svg"), root = svg.firstElementChild, ns = svg.namespaceURI, reduce = matchMedia("(prefers-reduced-motion:reduce)"), paths = [ ...root.children ];
+  let on = !1, tick = 0;
+  const box = svg.getAttribute("data-color") || "#339CFF", clamp = n => Math.min(1, Math.max(n, 0)), ease = n => (n = clamp(n)) * n * (3 - 2 * n), scale = (x, y = x) => "scale(" + x + " " + y + ")", move = (x, y) => "translate(" + x + " " + y + ")", rot = a => "rotate(" + a + ")", set = (node, v) => node.setAttribute("transform", v), around = (x, y, tr) => move(x, y) + tr + move(-x, -y), beat = (t, a, b, c) => ((t, p = .4) => t < p ? ease(t / p) : 1 - ease((t - p) / (1 - p)))((t - a) / (c - a), (b - a) / (c - a)), colorMap = {}, original = {}, parts = [];
+  for (const node of [ root, ...root.querySelectorAll("[fill],[stroke]") ]) for (const key of [ "fill", "stroke" ]) node.getAttribute(key) === box && parts.push([ node, key ]);
+  const from = [ 1, 3, 5 ].map(i => parseInt(box.slice(i, i + 2), 16)), to = from.map((c, k) => original.Attach === box ? parseInt(colorMap.Attach.slice(1 + 2 * k, 3 + 2 * k), 16) : Math.round(.91 * c));
+  let previous = "";
+  const marks = [], restoreFrame = [];
+  function clearFrame() {
+    for (let i = restoreFrame.length - 1; i >= 0; i--) {
+      const [n, k, x] = restoreFrame[i];
+      null == x ? n.removeAttribute(k) : n.setAttribute(k, x);
+    }
+    restoreFrame.length = 0;
+  }
+  new Map, marks.push(function(tag, attrs, parent = root) {
+    const n = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attrs)) n.setAttribute(key, value);
+    return parent.append(n), n;
+  }("path", {
+    fill: "none",
+    stroke: "#22CA91",
+    d: "M-3 0L-1 2.1 3.3-2.4",
+    "stroke-width": 2.3,
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    opacity: 0
+  }));
+  let frameTime = 1, frameState = 0;
+  function paint(t, v) {
+    clearFrame(), function(t, v) {
+      !function(t, v) {
+        const B = (a, b, c) => beat(t, a, b, c);
+        switch (clamp(v), clamp(follow), "Attach") {
+         case "Attach":
+          {
+            const hook = function(...k) {
+              const end = k.length - 2, slope = i => (k[i + 3] - k[i + 1]) / (k[i + 2] - k[i]), speed = i => {
+                if (!i || i === end) return 0;
+                const l = slope(i - 2), r = slope(i);
+                return l * r > 0 ? 2 * l * r / (l + r) : 0;
+              };
+              if (t <= k[0]) return k[1];
+              if (t >= k[end]) return k[end + 1];
+              let i = 0;
+              for (;k[i + 2] < t; ) i += 2;
+              const d = k[i + 2] - k[i], u = (t - k[i]) / d;
+              return k[i + 1] + (k[i + 3] - k[i + 1]) * ease(u) + d * u * (1 - u) * ((1 - u) * speed(i) - u * speed(i + 2));
+            }(0, 0, .245, -7, .514, 12, .724, -3, .84, .94, 1, 0), lift = B(.015, .31, .68);
+            set(root, move(-.62 * lift, -1.54 * lift + .32 * B(.52, .66, .91)) + around(-2, 3, rot(hook)) + rot(41) + scale(1 - .055 * lift, 1 + .087 * lift - .046 * B(.46, .61, .82)) + rot(-41));
+            break;
+          }
+        }
+      }(t, v);
+    }(t, v), frameTime = t, frameState = v;
+  }
+  function tint(amount) {
+    clearFrame(), function(amount) {
+      const color = amount <= 0 ? box : "#" + from.map((c, k) => Math.round(c + (to[k] - c) * amount).toString(16).padStart(2, "0")).join("");
+      if (previous !== color) for (const [node, key] of parts) node.setAttribute(key, color);
+      previous = color;
+    }(amount);
+    const t = frameTime, v = frameState, B = (a, b, c) => beat(t, a, b, c), p = B(.015, .33, .8), q = B(.16, .49, .87), change = (B(.55, .71, .91), 
+    clamp(v), (el, key, value) => {
+      restoreFrame.push([ el, key, el.getAttribute(key) ]), el.setAttribute(key, value);
+    });
+    switch ("Attach") {
+     case "Attach":
+      {
+        const h = B(.06, .33, .74);
+        ((i, x, y, r = 0, sx = 1, sy = sx, cx = 0, cy = 0) => {
+          if (!x && !y && !r && 1 === sx && 1 === sy) return;
+          const el = i < 0 ? root : paths[i];
+          change(el, "transform", move(x, y) + around(cx, cy, rot(r) + scale(sx, sy)) + (el.getAttribute("transform") || ""));
+        })(-1, 1.23 * q, -1.4 * p, 9 * q - 8 * p), ((i, x, y, h, r = 0, z = 1) => {
+          const n = marks[0];
+          ((node, x) => {
+            node.setAttribute("opacity", clamp(x));
+          })(n, h), set(n, move(x, y) + rot(r) + scale(Math.max(.01, z * (.38 + .62 * h))));
+        })(0, -8 - 2 * h, -4 - 3 * h, h, -18 * h);
+        break;
+      }
+    }
+  }
+  const wrap = document.createElementNS(ns, "g");
+  svg.append(wrap), wrap.append(root);
+  const syncCuts = cut?.(svg);
+  let pressure = 0, velocity = 0, down = !1, until = 0, clock = 0, position = 1, again = !1, rate = 1, travel = 0, latchV = 0, heldId = null, age = 1 / 0, contactTime = -1 / 0;
+  const weight = {
+    Reply: 1,
+    Repost: .86,
+    Like: 1.08,
+    Views: .81,
+    Bookmark: 1,
+    Share: .94,
+    Bell: .92,
+    Camera: .86,
+    Mail: 1.04,
+    Lock: .92,
+    Music: 1,
+    Timer: .86,
+    Cloud: 1.16,
+    Sun: .95,
+    Moon: 1.03
+  }.Attach ?? 1, fade = {
+    Bell: 700,
+    Camera: 650,
+    Mail: 900,
+    Lock: 850,
+    Music: 890,
+    Timer: 1880
+  }.Attach ?? 767, material = [ .88, 3, 412, 7, 84 ];
+  let tail = 0, tailV = 0, phase = 0, phaseV = 0, follow = 0, followV = 0, accent = 1;
+  function advance(h, pushing) {
+    material && (tailV += (720 * (pressure - tail) - 37 * tailV) * h, tail += h * tailV);
+  }
+  function renderContact() {
+    if (!material) {
+      const p = pressure * weight;
+      return void set(wrap, move(0, 1.12 * p) + rot(-2.2 * p) + scale(1 - .048 * p, 1 - .159 * p));
+    }
+    const p = material[0] * pressure, lag = material[0] * (pressure - tail);
+    if (material[2]) {
+      const spread = .066 * p - .041 * lag;
+      return void set(wrap, around(0, material[3], rot(material[1] * (pressure - .56 * lag)) + scale(1 + spread, 1 - .173 * p + .034 * lag)));
+    }
+    set(wrap, around(0, 7.7, rot(material[1] * (pressure - .44 * lag)) + scale(1 + .044 * p - .044 * lag, 1 - .161 * p + .027 * lag)));
+  }
+  function rest() {
+    pressure = velocity = latchV = travel = 0, age = 1 / 0, again = !1, phase = follow = Number(on), 
+    accent = 1, tail = tailV = phaseV = followV = 0, position = 1, renderContact(), 
+    paint(position, Number(on)), tint(Number(on)), syncCuts?.();
+  }
+  function step(time) {
+    tick = 0;
+    const dt = Math.min(.05, Math.max(1e-4, 1e-9 * Math.round(1e6 * (time - clock))));
+    if (clock = time, reduce.matches) return void rest();
+    age += 1e3 * dt * speed, again && (age = Math.min(age, fade));
+    const pushing = down || time < until, target = pushing ? 1 : 0;
+    for (let k = 0; k < 8; k++) {
+      const h = dt / 8;
+      if (material && material[2]) {
+        const stiffness = pushing ? 846 : material[2];
+        velocity += ((target - pressure) * stiffness - velocity * (pushing ? 48 : 1.13 * Math.sqrt(stiffness))) * h;
+      } else velocity += material ? ((target - pressure) * (pushing ? 1300 : 448) - velocity * (pushing ? 60 : 23.5)) * h : ((target - pressure) * (pushing ? 1700 : 690) - velocity * (pushing ? 69 : 26)) * h;
+      pressure += velocity * h, advance(h);
+    }
+    Math.abs(pressure - target) + Math.abs(velocity) < .007 && (pressure = target, velocity = 0), 
+    Math.abs(tail - target) + Math.abs(tailV) < .004 && pressure === target && (tail = target, 
+    tailV = 0), renderContact(), position < 1 && (rate += ((again ? material ? 1.29 : 1.36 : 1) - rate) * (1 - Math.exp(18 * -dt)), 
+    position = clamp(position + 1e3 * dt * speed * rate / 1300), paint(position, 0), 
+    1 === position && again && (position = 0, again = !1, rate = 1, age = Math.min(age, fade)));
+    const t = age;
+    tint(ease(t / 255) * (1 - ease((t - fade) / 510))), syncCuts?.(), (material && (tailV || tail !== target) || velocity || pressure !== target || !down && pushing || position < 1 || age < fade + 510 || latchV) && (tick = requestAnimationFrame(step));
+  }
+  function start() {
+    tick || (clock = performance.now(), tick = requestAnimationFrame(step));
+  }
+  function release(e) {
+    !down || null != e.pointerId && e.pointerId !== heldId || (heldId = null, down = !1, 
+    start());
+  }
+  function trigger(event) {
+    if ("hover" !== mode && sound?.(), event?.isTrusted && 0 === event.detail) return cancelAnimationFrame(tick), 
+    tick = 0, void rest();
+    reduce.matches ? rest() : (1 === position ? (position = 0, rate = 1, age = 0) : position > .1 && (again = !0, 
+    age > fade && (age = 255 * (1 - clamp((age - fade) / 510)))), start());
+  }
+  function reset() {
+    cancelAnimationFrame(tick), tick = 0, on = down = !1, heldId = null, rate = 1, until = 0, 
+    rest();
+  }
+  const pairs = "manual" === mode ? [] : [ [ "pointerdown", function(e) {
+    0 === e.button && !1 !== e.isPrimary && null === heldId && (heldId = e.pointerId, 
+    down = !0, contactTime = performance.now(), until = contactTime + (material ? material[4] || 78 : 68), 
+    reduce.matches || start());
+  } ], ...[ "pointercancel", "pointerleave", "pointerup", "blur", "lostpointercapture" ].map(event => [ event, release ]) ];
+  if ("click" === mode && pairs.push([ "click", trigger ]), "hover" === mode) {
+    let inside = !1;
+    const enter = e => {
+      "touch" === e.pointerType || inside || e.buttons || (inside = !0, trigger());
+    }, leave = () => {
+      inside = !1;
+    };
+    pairs.push([ "pointerenter", enter ], [ "pointerleave", leave ], [ "pointercancel", leave ], [ "blur", leave ], [ "click", e => {
+      inside || trigger(e);
+    } ]);
+  }
+  for (const [key, f] of pairs) button.addEventListener(key, f);
+  return reset(), {
+    play: trigger,
+    reset: reset,
+    toggle: !1,
+    destroy() {
+      cancelAnimationFrame(tick);
+      for (const [key, f] of pairs) button.removeEventListener(key, f);
+    }
+  };
+})(document.currentScript.previousElementSibling, 1, "click");
+</script>
+
+            <!-- Active Icon: Folder -->
+<!--
+MIT License
+
+Copyright (c) 2026 Minwook Shin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<button aria-label="Folder" type="button" class="crumb-icon-btn" data-crumb-icon="folder" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" data-color="#FFC544" viewBox="-12 -12 24 24" style="overflow:visible"><g xmlns="http://www.w3.org/2000/svg"><path fill="#FFC544" d="M-10.43 5V-5.64Q-10.43-9-7.05-9H-3.8Q-2.15-9-.9-7.52L.22-6.35H6.9Q10.43-6.35 10.43-2.9V5Q10.43 8.75 6.6 8.75H-6.6Q-10.43 8.75-10.43 5"/><g><rect x="-8.68" y="-4.83" width="17.36" height="11.4" rx="2.41" fill="#FFFFFF"/><path d="M-5.3-1.4H3.3M-5.3 1.4H-.7" fill="none" stroke="#FFC544" stroke-width="1.27" stroke-linecap="round" stroke-linejoin="round"/></g><path fill="#FFC544" d="M-10.76 0Q-10.94-2.86-7.46-2.86H7.46Q10.94-2.86 10.76 0L10.39 5.02Q10.13 8.9 6.3 8.9H-6.3Q-10.13 8.9-10.39 5.02Z"/><g opacity=".48"><path d="M-7.7-1.5H7.7" fill="none" stroke="white" stroke-width="1.39" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></button>
+<script>
+(function animate(slot, speed = 1, mode = "click", button = slot, cut, sound) {
+  const svg = slot.querySelector("svg"), root = svg.firstElementChild, ns = svg.namespaceURI, reduce = matchMedia("(prefers-reduced-motion:reduce)"), paths = [ ...root.children ];
+  let on = !1, tick = 0;
+  const box = svg.getAttribute("data-color") || "#339CFF", clamp = n => Math.min(1, Math.max(n, 0)), ease = n => (n = clamp(n)) * n * (3 - 2 * n), scale = (x, y = x) => "scale(" + x + " " + y + ")", move = (x, y) => "translate(" + x + " " + y + ")", rot = a => "rotate(" + a + ")", set = (node, v) => node.setAttribute("transform", v), around = (x, y, tr) => move(x, y) + tr + move(-x, -y), beat = (t, a, b, c) => ((t, p = .4) => t < p ? ease(t / p) : 1 - ease((t - p) / (1 - p)))((t - a) / (c - a), (b - a) / (c - a)), colorMap = {
+    Folder: "#FFB42C"
+  }, parts = [];
+  for (const node of [ root, ...root.querySelectorAll("[fill],[stroke]") ]) for (const key of [ "fill", "stroke" ]) node.getAttribute(key) === box && parts.push([ node, key ]);
+  [ 1, 3, 5 ].map(i => parseInt(box.slice(i, i + 2), 16)).map((c, k) => "#FFC544" === box ? parseInt(colorMap.Folder.slice(1 + 2 * k, 3 + 2 * k), 16) : Math.round(.91 * c));
+  let previous = "";
+  const restoreFrame = [];
+  function clearFrame() {
+    for (let i = restoreFrame.length - 1; i >= 0; i--) {
+      const [n, k, x] = restoreFrame[i];
+      null == x ? n.removeAttribute(k) : n.setAttribute(k, x);
+    }
+    restoreFrame.length = 0;
+  }
+  new Map;
+  let frameTime = 1, frameState = 0;
+  function paint(t, v) {
+    clearFrame(), function(t, v) {
+      !function(t, v) {
+        const B = (a, b, c) => beat(t, a, b, c);
+        function curve(...k) {
+          const end = k.length - 2, slope = i => (k[i + 3] - k[i + 1]) / (k[i + 2] - k[i]), speed = i => {
+            if (!i || i === end) return 0;
+            const l = slope(i - 2), r = slope(i);
+            return l * r > 0 ? 2 * l * r / (l + r) : 0;
+          };
+          if (t <= k[0]) return k[1];
+          if (t >= k[end]) return k[end + 1];
+          let i = 0;
+          for (;k[i + 2] < t; ) i += 2;
+          const d = k[i + 2] - k[i], u = (t - k[i]) / d;
+          return k[i + 1] + (k[i + 3] - k[i + 1]) * ease(u) + d * u * (1 - u) * ((1 - u) * speed(i) - u * speed(i + 2));
+        }
+        const S = (i, tr = "", alpha = 1) => {
+          var x;
+          set(paths[i], tr), x = alpha, paths[i].setAttribute("opacity", clamp(x));
+        };
+        switch (clamp(v), clamp(follow), "Folder") {
+         case "Folder":
+          {
+            const open = curve(0, 0, .245, 1.05, .44, .97, .59, 1, .855, -.07, 1, 0), paper = curve(.046, 0, .36, 1, .5, .957, .6, .89, .822, -.055, .93, .015, 1, 0);
+            ((y = 0, r = 0, x = 0, s = 0) => {
+              set(root, move(x, y) + rot(r) + scale(1 - .66 * s, 1 + s));
+            })(.5 * open, -4 * open + 1.6 * B(.74, .84, .97), 0, -.053 * B(.74, .837, .94)), 
+            S(1, move(.65 * paper, -6.43 * paper) + rot(6.5 * paper - 2 * B(.5, .63, .83)));
+            for (const i of [ 2, 3 ]) S(i, around(0, 8.9, scale(1 + .074 * open, 1 - .305 * open)), 3 === i ? .52 : 1);
+            break;
+          }
+        }
+      }(t, v);
+    }(t, v), frameTime = t, frameState = v;
+  }
+  function tint(amount) {
+    clearFrame(), function() {
+      const color = box;
+      if (previous !== color) for (const [node, key] of parts) node.setAttribute(key, color);
+      previous = color;
+    }();
+    const t = frameTime, v = frameState, B = (a, b, c) => beat(t, a, b, c), hit = (B(.015, .33, .8), 
+    B(.16, .49, .87), B(.55, .71, .91)), change = (clamp(v), (el, key, value) => {
+      restoreFrame.push([ el, key, el.getAttribute(key) ]), el.setAttribute(key, value);
+    }), shift = (i, x, y, r = 0, sx = 1, sy = sx, cx = 0, cy = 0) => {
+      if (!x && !y && !r && 1 === sx && 1 === sy) return;
+      const el = i < 0 ? root : paths[i];
+      change(el, "transform", move(x, y) + around(cx, cy, rot(r) + scale(sx, sy)) + (el.getAttribute("transform") || ""));
+    };
+    switch ("Folder") {
+     case "Folder":
+      {
+        const h = B(.08, .37, .83);
+        shift(1, .68 * h, -1.64 * h, 3 * h), shift(-1, 0, .6 * hit, -1.7 * h);
+        break;
+      }
+    }
+  }
+  const wrap = document.createElementNS(ns, "g");
+  svg.append(wrap), wrap.append(root);
+  const syncCuts = cut?.(svg);
+  let pressure = 0, velocity = 0, down = !1, until = 0, clock = 0, position = 1, again = !1, rate = 1, travel = 0, latchV = 0, heldId = null, age = 1 / 0, contactTime = -1 / 0;
+  const weight = {
+    Reply: 1,
+    Repost: .86,
+    Like: 1.08,
+    Views: .81,
+    Bookmark: 1,
+    Share: .94,
+    Bell: .92,
+    Camera: .86,
+    Mail: 1.04,
+    Lock: .92,
+    Music: 1,
+    Timer: .86,
+    Cloud: 1.16,
+    Sun: .95,
+    Moon: 1.03
+  }.Folder ?? 1, fade = {
+    Bell: 700,
+    Camera: 650,
+    Mail: 900,
+    Lock: 850,
+    Music: 890,
+    Timer: 1880
+  }.Folder ?? 796.5, material = [ 1.04, -1.6 ];
+  let tail = 0, tailV = 0, phase = 0, phaseV = 0, follow = 0, followV = 0, accent = 1;
+  function advance(h, pushing) {
+    material && (tailV += (720 * (pressure - tail) - 37 * tailV) * h, tail += h * tailV);
+  }
+  function renderContact() {
+    if (!material) {
+      const p = pressure * weight;
+      return void set(wrap, move(0, 1.12 * p) + rot(-2.2 * p) + scale(1 - .048 * p, 1 - .159 * p));
+    }
+    const p = material[0] * pressure, lag = material[0] * (pressure - tail);
+    if (material[2]) {
+      const spread = .066 * p - .041 * lag;
+      return void set(wrap, around(0, material[3], rot(material[1] * (pressure - .56 * lag)) + scale(1 + spread, 1 - .173 * p + .034 * lag)));
+    }
+    set(wrap, around(0, 7.7, rot(material[1] * (pressure - .44 * lag)) + scale(1 + .044 * p - .044 * lag, 1 - .161 * p + .027 * lag)));
+  }
+  function rest() {
+    pressure = velocity = latchV = travel = 0, age = 1 / 0, again = !1, phase = follow = Number(on), 
+    accent = 1, tail = tailV = phaseV = followV = 0, position = 1, renderContact(), 
+    paint(position, Number(on)), tint(Number(on)), syncCuts?.();
+  }
+  function step(time) {
+    tick = 0;
+    const dt = Math.min(.05, Math.max(1e-4, 1e-9 * Math.round(1e6 * (time - clock))));
+    if (clock = time, reduce.matches) return void rest();
+    age += 1e3 * dt * speed, again && (age = Math.min(age, fade));
+    const pushing = down || time < until, target = pushing ? 1 : 0;
+    for (let k = 0; k < 8; k++) {
+      const h = dt / 8;
+      if (material && material[2]) {
+        const stiffness = pushing ? 846 : material[2];
+        velocity += ((target - pressure) * stiffness - velocity * (pushing ? 48 : 1.13 * Math.sqrt(stiffness))) * h;
+      } else velocity += material ? ((target - pressure) * (pushing ? 1300 : 448) - velocity * (pushing ? 60 : 23.5)) * h : ((target - pressure) * (pushing ? 1700 : 690) - velocity * (pushing ? 69 : 26)) * h;
+      pressure += velocity * h, advance(h);
+    }
+    Math.abs(pressure - target) + Math.abs(velocity) < .007 && (pressure = target, velocity = 0), 
+    Math.abs(tail - target) + Math.abs(tailV) < .004 && pressure === target && (tail = target, 
+    tailV = 0), renderContact(), position < 1 && (rate += ((again ? material ? 1.29 : 1.36 : 1) - rate) * (1 - Math.exp(18 * -dt)), 
+    position = clamp(position + 1e3 * dt * speed * rate / 1350), paint(position, 0), 
+    1 === position && again && (position = 0, again = !1, rate = 1, age = Math.min(age, fade)));
+    const t = age;
+    tint((ease(t / 255), ease((t - fade) / 510))), syncCuts?.(), (material && (tailV || tail !== target) || velocity || pressure !== target || !down && pushing || position < 1 || age < fade + 510 || latchV) && (tick = requestAnimationFrame(step));
+  }
+  function start() {
+    tick || (clock = performance.now(), tick = requestAnimationFrame(step));
+  }
+  function release(e) {
+    !down || null != e.pointerId && e.pointerId !== heldId || (heldId = null, down = !1, 
+    start());
+  }
+  function trigger(event) {
+    if ("hover" !== mode && sound?.(), event?.isTrusted && 0 === event.detail) return cancelAnimationFrame(tick), 
+    tick = 0, void rest();
+    reduce.matches ? rest() : (1 === position ? (position = 0, rate = 1, age = 0) : position > .1 && (again = !0, 
+    age > fade && (age = 255 * (1 - clamp((age - fade) / 510)))), start());
+  }
+  function reset() {
+    cancelAnimationFrame(tick), tick = 0, on = down = !1, heldId = null, rate = 1, until = 0, 
+    rest();
+  }
+  const pairs = "manual" === mode ? [] : [ [ "pointerdown", function(e) {
+    0 === e.button && !1 !== e.isPrimary && null === heldId && (heldId = e.pointerId, 
+    down = !0, contactTime = performance.now(), until = contactTime + (material ? material[4] || 78 : 68), 
+    reduce.matches || start());
+  } ], ...[ "pointercancel", "pointerleave", "pointerup", "blur", "lostpointercapture" ].map(event => [ event, release ]) ];
+  if ("click" === mode && pairs.push([ "click", trigger ]), "hover" === mode) {
+    let inside = !1;
+    const enter = e => {
+      "touch" === e.pointerType || inside || e.buttons || (inside = !0, trigger());
+    }, leave = () => {
+      inside = !1;
+    };
+    pairs.push([ "pointerenter", enter ], [ "pointerleave", leave ], [ "pointercancel", leave ], [ "blur", leave ], [ "click", e => {
+      inside || trigger(e);
+    } ]);
+  }
+  for (const [key, f] of pairs) button.addEventListener(key, f);
+  return reset(), {
+    play: trigger,
+    reset: reset,
+    toggle: !1,
+    destroy() {
+      cancelAnimationFrame(tick);
+      for (const [key, f] of pairs) button.removeEventListener(key, f);
+    }
+  };
+})(document.currentScript.previousElementSibling, 1, "click");
+</script>
+          </div>
+        </div>
+
+        <!-- Expandable Staggered Dropdown (Profile, Email, Tag, Links, Folder) -->
+        <div id="jelly-expand" class="jxExpand" data-open="false" aria-hidden="true">
+          <div>
+            <!-- Step 0: Profile (User) -->
+            <div role="button" class="step" data-step="profile" data-label="Profile" tabindex="-1" style="padding-left:8px;animation-delay:0ms" aria-current="page">
+<!--
+MIT License
+
+Copyright (c) 2026 Minwook Shin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<button aria-label="User" type="button" tabindex="-1" style="display:inline-flex;background:none;border:0;padding:8px;cursor:pointer;touch-action:manipulation;color:inherit"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" data-color="#977AFF" viewBox="-12 -12 24 24" style="overflow:visible"><g xmlns="http://www.w3.org/2000/svg"><circle cx="0" cy="-5.69" r="5.22" fill="#977AFF"/><path fill="#977AFF" d="M-9.56 7.33C-9.56 2.98-4.69 1.19 0 1.19S9.56 2.98 9.56 7.33Q9.56 10.37 5.84 10.37H-5.84Q-9.56 10.37-9.56 7.33Z"/><g opacity="0"><path d="M-1.88-5.65V-5.12M1.88-5.65V-5.12" stroke="#302058" stroke-width="1.39" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g></svg></button>
+<script>
+(function animate(slot, speed = 1, mode = "click", button = slot, cut, sound) {
+  const svg = slot.querySelector("svg"), root = svg.firstElementChild, ns = svg.namespaceURI, reduce = matchMedia("(prefers-reduced-motion:reduce)"), paths = [ ...root.children ];
+  let on = !1, tick = 0;
+  const box = svg.getAttribute("data-color") || "#339CFF", clamp = n => Math.min(1, Math.max(n, 0)), ease = n => (n = clamp(n)) * n * (3 - 2 * n), scale = (x, y = x) => "scale(" + x + " " + y + ")", move = (x, y) => "translate(" + x + " " + y + ")", rot = a => "rotate(" + a + ")", set = (node, v) => node.setAttribute("transform", v), opacity = (node, x) => node.setAttribute("opacity", clamp(x)), around = (x, y, tr) => move(x, y) + tr + move(-x, -y), beat = (t, a, b, c) => ((t, p = .4) => t < p ? ease(t / p) : 1 - ease((t - p) / (1 - p)))((t - a) / (c - a), (b - a) / (c - a)), colorMap = {}, original = {}, parts = [];
+  for (const node of [ root, ...root.querySelectorAll("[fill],[stroke]") ]) for (const key of [ "fill", "stroke" ]) node.getAttribute(key) === box && parts.push([ node, key ]);
+  const from = [ 1, 3, 5 ].map(i => parseInt(box.slice(i, i + 2), 16)), to = from.map((c, k) => original.User === box ? parseInt(colorMap.User.slice(1 + 2 * k, 3 + 2 * k), 16) : Math.round(.91 * c));
+  let previous = "";
+  const marks = [], restoreFrame = [];
+  function clearFrame() {
+    for (let i = restoreFrame.length - 1; i >= 0; i--) {
+      const [n, k, x] = restoreFrame[i];
+      null == x ? n.removeAttribute(k) : n.setAttribute(k, x);
+    }
+    restoreFrame.length = 0;
+  }
+  new Map, marks.push(function(tag, attrs, parent = root) {
+    const n = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attrs)) n.setAttribute(key, value);
+    return parent.append(n), n;
+  }("path", {
+    fill: "#FF4769",
+    d: "M0-1.8C-3.4-5.4-6.1-.9-.6 3.1Q0 3.5.6 3.1C6.1-.9 3.4-5.4 0-1.8Z",
+    opacity: 0
+  }));
+  let frameTime = 1, frameState = 0;
+  function paint(t, v) {
+    clearFrame(), function(t, v) {
+      !function(t, v) {
+        const E = (a, b) => ease((t - a) / (b - a)), S = (i, tr = "", alpha = 1) => {
+          set(paths[i], tr), opacity(paths[i], alpha);
+        };
+        switch (clamp(v), clamp(follow), "User") {
+         case "User":
+          {
+            const nod = function(...k) {
+              const end = k.length - 2, slope = i => (k[i + 3] - k[i + 1]) / (k[i + 2] - k[i]), speed = i => {
+                if (!i || i === end) return 0;
+                const l = slope(i - 2), r = slope(i);
+                return l * r > 0 ? 2 * l * r / (l + r) : 0;
+              };
+              if (t <= k[0]) return k[1];
+              if (t >= k[end]) return k[end + 1];
+              let i = 0;
+              for (;k[i + 2] < t; ) i += 2;
+              const d = k[i + 2] - k[i], u = (t - k[i]) / d;
+              return k[i + 1] + (k[i + 3] - k[i + 1]) * ease(u) + d * u * (1 - u) * ((1 - u) * speed(i) - u * speed(i + 2));
+            }(0, 0, .165, -1.14, .37, 1.11, .56, -.45, .745, .18, .94, 0, 1, 0), eyes = E(.096, .264) - E(.68, .91), shy = beat(t, .43, .5, .569);
+            S(0, move(0, nod) + around(0, -5.69, scale(1 + .047 * nod, 1 - .064 * nod))), S(1, around(0, 10, scale(1 + .04 * nod, 1 - .087 * nod))), 
+            S(2, move(.64 * eyes, 1.29 * nod) + around(0, -5.5, scale(1, 1 - .83 * shy)), eyes);
+            break;
+          }
+        }
+      }(t, v);
+    }(t, v), frameTime = t, frameState = v;
+  }
+  function tint(amount) {
+    clearFrame(), function(amount) {
+      const color = amount <= 0 ? box : "#" + from.map((c, k) => Math.round(c + (to[k] - c) * amount).toString(16).padStart(2, "0")).join("");
+      if (previous !== color) for (const [node, key] of parts) node.setAttribute(key, color);
+      previous = color;
+    }(amount);
+    const t = frameTime, v = frameState, B = (a, b, c) => beat(t, a, b, c), change = (B(.015, .33, .8), 
+    B(.16, .49, .87), B(.55, .71, .91), clamp(v), (el, key, value) => {
+      restoreFrame.push([ el, key, el.getAttribute(key) ]), el.setAttribute(key, value);
+    });
+    switch ("User") {
+     case "User":
+      {
+        const h = B(.17, .44, .78);
+        ((i, x, y, r = 0, sx = 1, sy = sx, cx = 0, cy = 0) => {
+          if (!x && !y && !r && 1 === sx && 1 === sy) return;
+          const el = i < 0 ? root : paths[i];
+          change(el, "transform", move(x, y) + around(cx, cy, rot(r) + scale(sx, sy)) + (el.getAttribute("transform") || ""));
+        })(-1, -1.11 * h, -1.05 * h, -6 * h), ((i, x, y, h, r = 0, z = 1) => {
+          const n = marks[i];
+          opacity(n, h), set(n, move(x, y) + rot(r) + scale(Math.max(.01, z * (.38 + .62 * h))));
+        })(0, 7 + 2 * h, -4 - 5 * ease((t - .16) / .64), h, 9 * h, .93);
+        break;
+      }
+    }
+  }
+  const wrap = document.createElementNS(ns, "g");
+  svg.append(wrap), wrap.append(root);
+  const syncCuts = cut?.(svg);
+  let pressure = 0, velocity = 0, down = !1, until = 0, clock = 0, position = 1, again = !1, rate = 1, travel = 0, latchV = 0, heldId = null, age = 1 / 0, contactTime = -1 / 0;
+  const weight = {
+    Reply: 1, Repost: .86, Like: 1.08, Views: .81, Bookmark: 1, Share: .94, Bell: .92, Camera: .86, Mail: 1.04, Lock: .92, Music: 1, Timer: .86, Cloud: 1.16, Sun: .95, Moon: 1.03
+  }.User ?? 1, fade = {
+    Bell: 700, Camera: 650, Mail: 900, Lock: 850, Music: 890, Timer: 1880
+  }.User ?? 802.4, material = [ 1.045, -2, 387, 8, 93 ];
+  let tail = 0, tailV = 0, phase = 0, phaseV = 0, follow = 0, followV = 0, accent = 1;
+  function advance(h, pushing) {
+    material && (tailV += (720 * (pressure - tail) - 37 * tailV) * h, tail += h * tailV);
+  }
+  function renderContact() {
+    if (!material) {
+      const p = pressure * weight;
+      return void set(wrap, move(0, 1.12 * p) + rot(-2.2 * p) + scale(1 - .048 * p, 1 - .159 * p));
+    }
+    const p = material[0] * pressure, lag = material[0] * (pressure - tail);
+    if (material[2]) {
+      const spread = .066 * p - .041 * lag;
+      return void set(wrap, around(0, material[3], rot(material[1] * (pressure - .56 * lag)) + scale(1 + spread, 1 - .173 * p + .034 * lag)));
+    }
+    set(wrap, around(0, 7.7, rot(material[1] * (pressure - .44 * lag)) + scale(1 + .044 * p - .044 * lag, 1 - .161 * p + .027 * lag)));
+  }
+  function rest() {
+    pressure = velocity = latchV = travel = 0, age = 1 / 0, again = !1, phase = follow = Number(on), 
+    accent = 1, tail = tailV = phaseV = followV = 0, position = 1, renderContact(), 
+    paint(position, Number(on)), tint(Number(on)), syncCuts?.();
+  }
+  function step(time) {
+    tick = 0;
+    const dt = Math.min(.05, Math.max(1e-4, 1e-9 * Math.round(1e6 * (time - clock))));
+    if (clock = time, reduce.matches) return void rest();
+    age += 1e3 * dt * speed, again && (age = Math.min(age, fade));
+    const pushing = down || time < until, target = pushing ? 1 : 0;
+    for (let k = 0; k < 8; k++) {
+      const h = dt / 8;
+      if (material && material[2]) {
+        const stiffness = pushing ? 846 : material[2];
+        velocity += ((target - pressure) * stiffness - velocity * (pushing ? 48 : 1.13 * Math.sqrt(stiffness))) * h;
+      } else velocity += material ? ((target - pressure) * (pushing ? 1300 : 448) - velocity * (pushing ? 60 : 23.5)) * h : ((target - pressure) * (pushing ? 1700 : 690) - velocity * (pushing ? 69 : 26)) * h;
+      pressure += velocity * h, advance(h);
+    }
+    Math.abs(pressure - target) + Math.abs(velocity) < .007 && (pressure = target, velocity = 0), 
+    Math.abs(tail - target) + Math.abs(tailV) < .004 && pressure === target && (tail = target, 
+    tailV = 0), renderContact(), position < 1 && (rate += ((again ? material ? 1.29 : 1.36 : 1) - rate) * (1 - Math.exp(18 * -dt)), 
+    position = clamp(position + 1e3 * dt * speed * rate / 1360), paint(position, 0), 
+    1 === position && again && (position = 0, again = !1, rate = 1, age = Math.min(age, fade)));
+    const t = age;
+    tint(ease(t / 255) * (1 - ease((t - fade) / 510))), syncCuts?.(), (material && (tailV || tail !== target) || velocity || pressure !== target || !down && pushing || position < 1 || age < fade + 510 || latchV) && (tick = requestAnimationFrame(step));
+  }
+  function start() {
+    tick || (clock = performance.now(), tick = requestAnimationFrame(step));
+  }
+  function release(e) {
+    !down || null != e.pointerId && e.pointerId !== heldId || (heldId = null, down = !1, 
+    start());
+  }
+  function trigger(event) {
+    if ("hover" !== mode && sound?.(), event?.isTrusted && 0 === event.detail) return cancelAnimationFrame(tick), 
+    tick = 0, void rest();
+    reduce.matches ? rest() : (1 === position ? (position = 0, rate = 1, age = 0) : position > .1 && (again = !0, 
+    age > fade && (age = 255 * (1 - clamp((age - fade) / 510)))), start());
+  }
+  function reset() {
+    cancelAnimationFrame(tick), tick = 0, on = down = !1, heldId = null, rate = 1, until = 0, 
+    rest();
+  }
+  const pairs = "manual" === mode ? [] : [ [ "pointerdown", function(e) {
+    0 === e.button && !1 !== e.isPrimary && null === heldId && (heldId = e.pointerId, 
+    down = !0, contactTime = performance.now(), until = contactTime + (material ? material[4] || 78 : 68), 
+    reduce.matches || start());
+  } ], ...[ "pointercancel", "pointerleave", "pointerup", "blur", "lostpointercapture" ].map(event => [ event, release ]) ];
+  if ("click" === mode && pairs.push([ "click", trigger ]), "hover" === mode) {
+    let inside = !1;
+    const enter = e => {
+      "touch" === e.pointerType || inside || e.buttons || (inside = !0, trigger());
+    }, leave = () => {
+      inside = !1;
+    };
+    pairs.push([ "pointerenter", enter ], [ "pointerleave", leave ], [ "pointercancel", leave ], [ "blur", leave ], [ "click", e => {
+      inside || trigger(e);
+    } ]);
+  }
+  for (const [key, f] of pairs) button.addEventListener(key, f);
+  return reset(), {
+    play: trigger, reset: reset, toggle: !1,
+    destroy() {
+      cancelAnimationFrame(tick);
+      for (const [key, f] of pairs) button.removeEventListener(key, f);
+    }
+  };
+})(document.currentScript.previousElementSibling, 1, "click");
+</script>
+              <span class="jxCut">Profile</span>
+            </div>
+
+            <!-- Step 1: Email (Mail) -->
+            <div role="button" class="step" data-step="email" data-label="Email" tabindex="-1" style="padding-left:19px;animation-delay:42ms">
+<!--
+MIT License
+
+Copyright (c) 2026 Minwook Shin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<button aria-label="Mail" type="button" tabindex="-1" style="display:inline-flex;background:none;border:0;padding:8px;cursor:pointer;touch-action:manipulation;color:inherit"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" data-color="#22CA91" viewBox="-12 -12 24 24" style="overflow:visible"><g xmlns="http://www.w3.org/2000/svg" fill="#22CA91">
+<path d="M0-8.38C9.39-8.38 10.98-7.42 10.98 0S9.39 8.38 0 8.38S-10.98 7.42-10.98 0S-9.39-8.38 0-8.38Z"/>
+<path d="M-7-3.55C-1.18 1.69 1.18 1.69 7-3.55" stroke="white" stroke-width="2.08" stroke-linecap="round" fill="none"/></g></svg></button>
+<script>
+(function animate(slot, speed = 1, mode = "click", button = slot, cut, sound) {
+  const svg = slot.querySelector("svg"), root = svg.firstElementChild, ns = svg.namespaceURI, reduce = matchMedia("(prefers-reduced-motion:reduce)"), paths = [ ...root.children ];
+  function add(tag, attrs, parent = root) {
+    const n = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attrs)) n.setAttribute(key, value);
+    return parent.append(n), n;
+  }
+  let joy, trail = [], on = !1, tick = 0;
+  const box = svg.getAttribute("data-color") || "#339CFF", clamp = n => Math.min(1, Math.max(n, 0)), ease = n => (n = clamp(n)) * n * (3 - 2 * n), scale = (x, y = x) => "scale(" + x + " " + y + ")", move = (x, y) => "translate(" + x + " " + y + ")", rot = a => "rotate(" + a + ")", set = (node, v) => node.setAttribute("transform", v), opacity = (node, x) => node.setAttribute("opacity", clamp(x)), around = (x, y, tr) => move(x, y) + tr + move(-x, -y), windowed = (t, start, end, ramp = .14) => ease((t - start) / ramp) * ease((end - t) / ramp), beat = (t, a, b, c) => ((t, p = .4) => t < p ? ease(t / p) : 1 - ease((t - p) / (1 - p)))((t - a) / (c - a), (b - a) / (c - a));
+  {
+    const flap = add("path", {
+      fill: box,
+      d: "M-10.1-4.3C-10.1-6.9-8.3-7.61-4.45-10.47Q0-13.97 4.45-10.47C8.3-7.61 10.1-6.9 10.1-4.3Z"
+    });
+    root.insertBefore(flap, paths[0]), trail.push(flap), joy = add("path", {
+      fill: "#FF4769",
+      d: "M0-2.32C-2.12-5.04-5.02-3.38-5.02-.84C-5.02 1.1-3.14 2.93-1.02 4.05Q0 4.64 1.02 4.05C3.14 2.93 5.02 1.1 5.02-.84C5.02-3.38 2.12-5.04 0-2.32Z"
+    }), root.insertBefore(joy, paths[0]);
+  }
+  const colorMap = {
+    Mail: "#05B780"
+  }, parts = [];
+  for (const node of [ root, ...root.querySelectorAll("[fill],[stroke]") ]) for (const key of [ "fill", "stroke" ]) node.getAttribute(key) === box && parts.push([ node, key ]);
+  const from = [ 1, 3, 5 ].map(i => parseInt(box.slice(i, i + 2), 16)), to = from.map((c, k) => "#22CA91" === box ? parseInt(colorMap.Mail.slice(1 + 2 * k, 3 + 2 * k), 16) : Math.round(.91 * c));
+  let previous = "";
+  const restoreFrame = [];
+  function clearFrame() {
+    for (let i = restoreFrame.length - 1; i >= 0; i--) {
+      const [n, k, x] = restoreFrame[i];
+      null == x ? n.removeAttribute(k) : n.setAttribute(k, x);
+    }
+    restoreFrame.length = 0;
+  }
+  new Map;
+  let frameTime = 1, frameState = 0;
+  function paint(t, v) {
+    clearFrame(), function(t) {
+      {
+        const open = windowed(t, .015, .965, .207), lift = ease((t - .14) / .238) - ease((t - .57) / .25), flutter = beat(t, .36, .49, .65), land = beat(t, .735, .836, .98);
+        set(root, move(0, 2.6 * open + .88 * land) + rot(4 * open - 6 * lift + 2 * land) + scale(1 + .04 * land, 1 - .09 * land));
+        for (const el of trail) set(el, around(0, -6, scale(1, .16 + .84 * open)));
+        opacity(trail[0], ease(open / .23));
+        const y = .83 * open - 3.55, c = 1.69 - 8.55 * open;
+        paths[1].setAttribute("d", "M-7 " + y + "C-1.18 " + c + " 1.18 " + c + " 7 " + y), 
+        opacity(paths[1], 1 - .28 * open), set(joy, move(1.2 * flutter, -17.65 * lift + 1.08 * flutter) + rot(-11 * lift + 20 * flutter) + scale(.88 + .24 * lift + .13 * beat(t, .25, .38, .52))), 
+        opacity(joy, windowed(t, .14, .825, .045));
+      }
+      beat(t, 0, .193, .46), beat(t, .407, .557, .765);
+    }(t), frameTime = t, frameState = v;
+  }
+  function tint(amount) {
+    clearFrame(), function(amount) {
+      const color = amount <= 0 ? box : "#" + from.map((c, k) => Math.round(c + (to[k] - c) * amount).toString(16).padStart(2, "0")).join("");
+      if (previous !== color) for (const [node, key] of parts) node.setAttribute(key, color);
+      previous = color;
+    }(amount);
+    const t = frameTime, v = frameState, B = (a, b, c) => beat(t, a, b, c), change = (B(.015, .33, .8), 
+    B(.16, .49, .87), B(.55, .71, .91), clamp(v), (el, key, value) => {
+      restoreFrame.push([ el, key, el.getAttribute(key) ]), el.setAttribute(key, value);
+    });
+    switch ("Mail") {
+     case "Mail":
+      {
+        const h = B(.21, .44, .72);
+        ((i, x, y, r = 0, sx = 1, sy = sx, cx = 0, cy = 0) => {
+          if (!x && !y && !r && 1 === sx && 1 === sy) return;
+          const el = i < 0 ? root : paths[i];
+          change(el, "transform", move(x, y) + around(cx, cy, rot(r) + scale(sx, sy)) + (el.getAttribute("transform") || ""));
+        })(-1, 0, .55 * h, -2.8 * h);
+        break;
+      }
+    }
+  }
+  const wrap = document.createElementNS(ns, "g");
+  svg.append(wrap), wrap.append(root);
+  const syncCuts = cut?.(svg);
+  let pressure = 0, velocity = 0, down = !1, until = 0, clock = 0, position = 1, again = !1, rate = 1, travel = 0, latchV = 0, heldId = null, age = 1 / 0, contactTime = -1 / 0, tail = 0, tailV = 0, phase = 0, phaseV = 0, follow = 0, followV = 0, accent = 1;
+  function advance(h, pushing) {}
+  function renderContact() {
+    {
+      const p = 1.04 * pressure;
+      return void set(wrap, move(0, 1.12 * p) + rot(-2.2 * p) + scale(1 - .048 * p, 1 - .159 * p));
+    }
+  }
+  function rest() {
+    pressure = velocity = latchV = travel = 0, age = 1 / 0, again = !1, phase = follow = Number(on), 
+    accent = 1, tail = tailV = phaseV = followV = 0, position = 1, renderContact(), 
+    paint(position, Number(on)), tint(Number(on)), syncCuts?.();
+  }
+  function step(time) {
+    tick = 0;
+    const dt = Math.min(.05, Math.max(1e-4, 1e-9 * Math.round(1e6 * (time - clock))));
+    if (clock = time, reduce.matches) return void rest();
+    age += 1e3 * dt * speed, again && (age = Math.min(age, 900));
+    const pushing = down || time < until, target = pushing ? 1 : 0;
+    for (let k = 0; k < 8; k++) {
+      const h = dt / 8;
+      velocity += ((target - pressure) * (pushing ? 1700 : 690) - velocity * (pushing ? 69 : 26)) * h, 
+      pressure += velocity * h, advance();
+    }
+    Math.abs(pressure - target) + Math.abs(velocity) < .007 && (pressure = target, velocity = 0), 
+    Math.abs(tail - target) + Math.abs(tailV) < .004 && pressure === target && (tail = target, 
+    tailV = 0), renderContact(), position < 1 && (rate += ((again ? 1.36 : 1) - rate) * (1 - Math.exp(18 * -dt)), 
+    position = clamp(position + 1e3 * dt * speed * rate / 1380), paint(position, 0), 
+    1 === position && again && (position = 0, again = !1, rate = 1, age = Math.min(age, 900)));
+    const t = age;
+    tint(ease(t / 255) * (1 - ease((t - 900) / 510))), syncCuts?.(), (velocity || pressure !== target || !down && pushing || position < 1 || age < 1410 || latchV) && (tick = requestAnimationFrame(step));
+  }
+  function start() {
+    tick || (clock = performance.now(), tick = requestAnimationFrame(step));
+  }
+  function release(e) {
+    !down || null != e.pointerId && e.pointerId !== heldId || (heldId = null, down = !1, 
+    start());
+  }
+  function trigger(event) {
+    if ("hover" !== mode && sound?.(), event?.isTrusted && 0 === event.detail) return cancelAnimationFrame(tick), 
+    tick = 0, void rest();
+    reduce.matches ? rest() : (1 === position ? (position = 0, rate = 1, age = 0) : position > .1 && (again = !0, 
+    age > 900 && (age = 255 * (1 - clamp((age - 900) / 510)))), start());
+  }
+  function reset() {
+    cancelAnimationFrame(tick), tick = 0, on = down = !1, heldId = null, rate = 1, until = 0, 
+    rest();
+  }
+  const pairs = "manual" === mode ? [] : [ [ "pointerdown", function(e) {
+    0 === e.button && !1 !== e.isPrimary && null === heldId && (heldId = e.pointerId, 
+    down = !0, contactTime = performance.now(), until = contactTime + 68, reduce.matches || start());
+  } ], ...[ "pointercancel", "pointerleave", "pointerup", "blur", "lostpointercapture" ].map(event => [ event, release ]) ];
+  if ("click" === mode && pairs.push([ "click", trigger ]), "hover" === mode) {
+    let inside = !1;
+    const enter = e => {
+      "touch" === e.pointerType || inside || e.buttons || (inside = !0, trigger());
+    }, leave = () => {
+      inside = !1;
+    };
+    pairs.push([ "pointerenter", enter ], [ "pointerleave", leave ], [ "pointercancel", leave ], [ "blur", leave ], [ "click", e => {
+      inside || trigger(e);
+    } ]);
+  }
+  for (const [key, f] of pairs) button.addEventListener(key, f);
+  return reset(), {
+    play: trigger, reset: reset, toggle: !1,
+    destroy() {
+      cancelAnimationFrame(tick);
+      for (const [key, f] of pairs) button.removeEventListener(key, f);
+    }
+  };
+})(document.currentScript.previousElementSibling, 1, "click");
+</script>
+              <span class="jxCut">Email</span>
+            </div>
+
+            <!-- Step 2: Tag -->
+            <div role="button" class="step" data-step="tag" data-label="Tag" tabindex="-1" style="padding-left:30px;animation-delay:84ms">
+<!--
+MIT License
+
+Copyright (c) 2026 Minwook Shin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<button aria-label="Tag" type="button" tabindex="-1" style="display:inline-flex;background:none;border:0;padding:8px;cursor:pointer;touch-action:manipulation;color:inherit"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" data-color="#FF602D" viewBox="-12 -12 24 24" style="overflow:visible"><g xmlns="http://www.w3.org/2000/svg"><g opacity="1"><path fill="#FF602D" d="M-10-5Q-10-10-5-10H-.82Q1-10 2.4-8.6L9.25-1.74Q11.68.68 9.08 3.28L3.28 9.08Q.68 11.68-1.74 9.25L-8.6 2.4Q-10 1-10-.82Z"/><circle cx="-4.37" cy="-4.37" r="2.24" fill="white"/></g></g></svg></button>
+<script>
+(function animate(slot, speed = 1, mode = "click", button = slot, cut, sound) {
+  const svg = slot.querySelector("svg"), root = svg.firstElementChild, ns = svg.namespaceURI, reduce = matchMedia("(prefers-reduced-motion:reduce)"), paths = [ ...root.children ];
+  let on = !1, tick = 0;
+  const box = svg.getAttribute("data-color") || "#339CFF", clamp = n => Math.min(1, Math.max(n, 0)), ease = n => (n = clamp(n)) * n * (3 - 2 * n), scale = (x, y = x) => "scale(" + x + " " + y + ")", move = (x, y) => "translate(" + x + " " + y + ")", rot = a => "rotate(" + a + ")", set = (node, v) => node.setAttribute("transform", v), around = (x, y, tr) => move(x, y) + tr + move(-x, -y), colorMap = {}, original = {}, parts = [];
+  for (const node of [ root, ...root.querySelectorAll("[fill],[stroke]") ]) for (const key of [ "fill", "stroke" ]) node.getAttribute(key) === box && parts.push([ node, key ]);
+  const from = [ 1, 3, 5 ].map(i => parseInt(box.slice(i, i + 2), 16)), to = from.map((c, k) => original.Tag === box ? parseInt(colorMap.Tag.slice(1 + 2 * k, 3 + 2 * k), 16) : Math.round(.91 * c));
+  let previous = "";
+  const restoreFrame = [];
+  function clearFrame() {
+    for (let i = restoreFrame.length - 1; i >= 0; i--) {
+      const [n, k, x] = restoreFrame[i];
+      null == x ? n.removeAttribute(k) : n.setAttribute(k, x);
+    }
+    restoreFrame.length = 0;
+  }
+  new Map;
+  let frameTime = 1, frameState = 0;
+  function paint(t, v) {
+    clearFrame(), function(t, v) {
+      !function(t, v) {
+        clamp(v), clamp(follow), set(root, around(-4.37, -4.37, rot(function(...k) {
+          const end = k.length - 2, slope = i => (k[i + 3] - k[i + 1]) / (k[i + 2] - k[i]), speed = i => {
+            if (!i || i === end) return 0;
+            const l = slope(i - 2), r = slope(i);
+            return l * r > 0 ? 2 * l * r / (l + r) : 0;
+          };
+          if (t <= k[0]) return k[1];
+          if (t >= k[end]) return k[end + 1];
+          let i = 0;
+          for (;k[i + 2] < t; ) i += 2;
+          const d = k[i + 2] - k[i], u = (t - k[i]) / d;
+          return k[i + 1] + (k[i + 3] - k[i + 1]) * ease(u) + d * u * (1 - u) * ((1 - u) * speed(i) - u * speed(i + 2));
+        }(0, 0, .18, -17, .43, 12, .62, -5, .81, 1.61, 1, 0))));
+      }(t, v);
+    }(t, v), frameTime = t, frameState = v;
+  }
+  function tint(amount) {
+    clearFrame(), function(amount) {
+      const color = amount <= 0 ? box : "#" + from.map((c, k) => Math.round(c + (to[k] - c) * amount).toString(16).padStart(2, "0")).join("");
+      if (previous !== color) for (const [node, key] of parts) node.setAttribute(key, color);
+      previous = color;
+    }(amount);
+    const t = frameTime, v = frameState, B = (a, b, c) => ((t, a, b, c) => ((t, p = .4) => t < p ? ease(t / p) : 1 - ease((t - p) / (1 - p)))((t - a) / (c - a), (b - a) / (c - a)))(t, a, b, c), change = (B(.015, .33, .8), 
+    B(.16, .49, .87), B(.55, .71, .91), clamp(v), (el, key, value) => {
+      restoreFrame.push([ el, key, el.getAttribute(key) ]), el.setAttribute(key, value);
+    });
+    switch ("Tag") {
+     case "Tag":
+      {
+        const h = B(.13, .41, .73);
+        ((i, x, y, r = 0, sx = 1, sy = sx, cx = 0, cy = 0) => {
+          if (!x && !y && !r && 1 === sx && 1 === sy) return;
+          const el = i < 0 ? root : paths[i];
+          change(el, "transform", move(x, y) + around(cx, cy, rot(r) + scale(sx, sy)) + (el.getAttribute("transform") || ""));
+        })(-1, 0, -1.3 * h, 6 * h, 1 + .06 * h);
+        break;
+      }
+    }
+  }
+  const wrap = document.createElementNS(ns, "g");
+  svg.append(wrap), wrap.append(root);
+  const syncCuts = cut?.(svg);
+  let pressure = 0, velocity = 0, down = !1, until = 0, clock = 0, position = 1, again = !1, rate = 1, travel = 0, latchV = 0, heldId = null, age = 1 / 0, contactTime = -1 / 0;
+  const weight = {
+    Reply: 1, Repost: .86, Like: 1.08, Views: .81, Bookmark: 1, Share: .94, Bell: .92, Camera: .86, Mail: 1.04, Lock: .92, Music: 1, Timer: .86, Cloud: 1.16, Sun: .95, Moon: 1.03
+  }.Tag ?? 1, fade = {
+    Bell: 700, Camera: 650, Mail: 900, Lock: 850, Music: 890, Timer: 1880
+  }.Tag ?? 743.4, material = [ .97, 3, 460, 7, 83 ];
+  let tail = 0, tailV = 0, phase = 0, phaseV = 0, follow = 0, followV = 0, accent = 1;
+  function advance(h, pushing) {
+    material && (tailV += (720 * (pressure - tail) - 37 * tailV) * h, tail += h * tailV);
+  }
+  function renderContact() {
+    if (!material) {
+      const p = pressure * weight;
+      return void set(wrap, move(0, 1.12 * p) + rot(-2.2 * p) + scale(1 - .048 * p, 1 - .159 * p));
+    }
+    const p = material[0] * pressure, lag = material[0] * (pressure - tail);
+    if (material[2]) {
+      const spread = .066 * p - .041 * lag;
+      return void set(wrap, around(0, material[3], rot(material[1] * (pressure - .56 * lag)) + scale(1 + spread, 1 - .173 * p + .034 * lag)));
+    }
+    set(wrap, around(0, 7.7, rot(material[1] * (pressure - .44 * lag)) + scale(1 + .044 * p - .044 * lag, 1 - .161 * p + .027 * lag)));
+  }
+  function rest() {
+    pressure = velocity = latchV = travel = 0, age = 1 / 0, again = !1, phase = follow = Number(on), 
+    accent = 1, tail = tailV = phaseV = followV = 0, position = 1, renderContact(), 
+    paint(position, Number(on)), tint(Number(on)), syncCuts?.();
+  }
+  function step(time) {
+    tick = 0;
+    const dt = Math.min(.05, Math.max(1e-4, 1e-9 * Math.round(1e6 * (time - clock))));
+    if (clock = time, reduce.matches) return void rest();
+    age += 1e3 * dt * speed, again && (age = Math.min(age, fade));
+    const pushing = down || time < until, target = pushing ? 1 : 0;
+    for (let k = 0; k < 8; k++) {
+      const h = dt / 8;
+      if (material && material[2]) {
+        const stiffness = pushing ? 846 : material[2];
+        velocity += ((target - pressure) * stiffness - velocity * (pushing ? 48 : 1.13 * Math.sqrt(stiffness))) * h;
+      } else velocity += material ? ((target - pressure) * (pushing ? 1300 : 448) - velocity * (pushing ? 60 : 23.5)) * h : ((target - pressure) * (pushing ? 1700 : 690) - velocity * (pushing ? 69 : 26)) * h;
+      pressure += velocity * h, advance(h);
+    }
+    Math.abs(pressure - target) + Math.abs(velocity) < .007 && (pressure = target, velocity = 0), 
+    Math.abs(tail - target) + Math.abs(tailV) < .004 && pressure === target && (tail = target, 
+    tailV = 0), renderContact(), position < 1 && (rate += ((again ? material ? 1.29 : 1.36 : 1) - rate) * (1 - Math.exp(18 * -dt)), 
+    position = clamp(position + 1e3 * dt * speed * rate / 1260), paint(position, 0), 
+    1 === position && again && (position = 0, again = !1, rate = 1, age = Math.min(age, fade)));
+    const t = age;
+    tint(ease(t / 255) * (1 - ease((t - fade) / 510))), syncCuts?.(), (material && (tailV || tail !== target) || velocity || pressure !== target || !down && pushing || position < 1 || age < fade + 510 || latchV) && (tick = requestAnimationFrame(step));
+  }
+  function start() {
+    tick || (clock = performance.now(), tick = requestAnimationFrame(step));
+  }
+  function release(e) {
+    !down || null != e.pointerId && e.pointerId !== heldId || (heldId = null, down = !1, 
+    start());
+  }
+  function trigger(event) {
+    if ("hover" !== mode && sound?.(), event?.isTrusted && 0 === event.detail) return cancelAnimationFrame(tick), 
+    tick = 0, void rest();
+    reduce.matches ? rest() : (1 === position ? (position = 0, rate = 1, age = 0) : position > .1 && (again = !0, 
+    age > fade && (age = 255 * (1 - clamp((age - fade) / 510)))), start());
+  }
+  function reset() {
+    cancelAnimationFrame(tick), tick = 0, on = down = !1, heldId = null, rate = 1, until = 0, 
+    rest();
+  }
+  const pairs = "manual" === mode ? [] : [ [ "pointerdown", function(e) {
+    0 === e.button && !1 !== e.isPrimary && null === heldId && (heldId = e.pointerId, 
+    down = !0, contactTime = performance.now(), until = contactTime + (material ? material[4] || 78 : 68), 
+    reduce.matches || start());
+  } ], ...[ "pointercancel", "pointerleave", "pointerup", "blur", "lostpointercapture" ].map(event => [ event, release ]) ];
+  if ("click" === mode && pairs.push([ "click", trigger ]), "hover" === mode) {
+    let inside = !1;
+    const enter = e => {
+      "touch" === e.pointerType || inside || e.buttons || (inside = !0, trigger());
+    }, leave = () => {
+      inside = !1;
+    };
+    pairs.push([ "pointerenter", enter ], [ "pointerleave", leave ], [ "pointercancel", leave ], [ "blur", leave ], [ "click", e => {
+      inside || trigger(e);
+    } ]);
+  }
+  for (const [key, f] of pairs) button.addEventListener(key, f);
+  return reset(), {
+    play: trigger, reset: reset, toggle: !1,
+    destroy() {
+      cancelAnimationFrame(tick);
+      for (const [key, f] of pairs) button.removeEventListener(key, f);
+    }
+  };
+})(document.currentScript.previousElementSibling, 1, "click");
+</script>
+              <span class="jxCut">Tag</span>
+            </div>
+
+            <!-- Step 3: Links (Attach) -->
+            <div role="button" class="step" data-step="links" data-label="Links" tabindex="-1" style="padding-left:41px;animation-delay:126ms">
+<!--
+MIT License
+
+Copyright (c) 2026 Minwook Shin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<button aria-label="Attach" type="button" tabindex="-1" style="display:inline-flex;background:none;border:0;padding:8px;cursor:pointer;touch-action:manipulation;color:inherit"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" data-color="#48B5FF" viewBox="-12 -12 24 24" style="overflow:visible"><g xmlns="http://www.w3.org/2000/svg"><g transform="rotate(41)"><path d="M-6.12 3.05V-4.41A6.12 6.12 0 0 1 6.12-4.41V5.89A4.5 4.5 0 0 1-2.88 5.89V-4.56A2.85 2.85 0 0 1 2.82-4.56V4.44" stroke="#48B5FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g></svg></button>
+<script>
+(function animate(slot, speed = 1, mode = "click", button = slot, cut, sound) {
+  const svg = slot.querySelector("svg"), root = svg.firstElementChild, ns = svg.namespaceURI, reduce = matchMedia("(prefers-reduced-motion:reduce)"), paths = [ ...root.children ];
+  let on = !1, tick = 0;
+  const box = svg.getAttribute("data-color") || "#339CFF", clamp = n => Math.min(1, Math.max(n, 0)), ease = n => (n = clamp(n)) * n * (3 - 2 * n), scale = (x, y = x) => "scale(" + x + " " + y + ")", move = (x, y) => "translate(" + x + " " + y + ")", rot = a => "rotate(" + a + ")", set = (node, v) => node.setAttribute("transform", v), around = (x, y, tr) => move(x, y) + tr + move(-x, -y), beat = (t, a, b, c) => ((t, p = .4) => t < p ? ease(t / p) : 1 - ease((t - p) / (1 - p)))((t - a) / (c - a), (b - a) / (c - a)), colorMap = {}, original = {}, parts = [];
+  for (const node of [ root, ...root.querySelectorAll("[fill],[stroke]") ]) for (const key of [ "fill", "stroke" ]) node.getAttribute(key) === box && parts.push([ node, key ]);
+  const from = [ 1, 3, 5 ].map(i => parseInt(box.slice(i, i + 2), 16)), to = from.map((c, k) => original.Attach === box ? parseInt(colorMap.Attach.slice(1 + 2 * k, 3 + 2 * k), 16) : Math.round(.91 * c));
+  let previous = "";
+  const marks = [], restoreFrame = [];
+  function clearFrame() {
+    for (let i = restoreFrame.length - 1; i >= 0; i--) {
+      const [n, k, x] = restoreFrame[i];
+      null == x ? n.removeAttribute(k) : n.setAttribute(k, x);
+    }
+    restoreFrame.length = 0;
+  }
+  new Map, marks.push(function(tag, attrs, parent = root) {
+    const n = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attrs)) n.setAttribute(key, value);
+    return parent.append(n), n;
+  }("path", {
+    fill: "none",
+    stroke: "#22CA91",
+    d: "M-3 0L-1 2.1 3.3-2.4",
+    "stroke-width": 2.3,
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    opacity: 0
+  }));
+  let frameTime = 1, frameState = 0;
+  function paint(t, v) {
+    clearFrame(), function(t, v) {
+      !function(t, v) {
+        const B = (a, b, c) => beat(t, a, b, c);
+        switch (clamp(v), clamp(follow), "Attach") {
+         case "Attach":
+          {
+            const hook = function(...k) {
+              const end = k.length - 2, slope = i => (k[i + 3] - k[i + 1]) / (k[i + 2] - k[i]), speed = i => {
+                if (!i || i === end) return 0;
+                const l = slope(i - 2), r = slope(i);
+                return l * r > 0 ? 2 * l * r / (l + r) : 0;
+              };
+              if (t <= k[0]) return k[1];
+              if (t >= k[end]) return k[end + 1];
+              let i = 0;
+              for (;k[i + 2] < t; ) i += 2;
+              const d = k[i + 2] - k[i], u = (t - k[i]) / d;
+              return k[i + 1] + (k[i + 3] - k[i + 1]) * ease(u) + d * u * (1 - u) * ((1 - u) * speed(i) - u * speed(i + 2));
+            }(0, 0, .245, -7, .514, 12, .724, -3, .84, .94, 1, 0), lift = B(.015, .31, .68);
+            set(root, move(-.62 * lift, -1.54 * lift + .32 * B(.52, .66, .91)) + around(-2, 3, rot(hook)) + rot(41) + scale(1 - .055 * lift, 1 + .087 * lift - .046 * B(.46, .61, .82)) + rot(-41));
+            break;
+          }
+        }
+      }(t, v);
+    }(t, v), frameTime = t, frameState = v;
+  }
+  function tint(amount) {
+    clearFrame(), function(amount) {
+      const color = amount <= 0 ? box : "#" + from.map((c, k) => Math.round(c + (to[k] - c) * amount).toString(16).padStart(2, "0")).join("");
+      if (previous !== color) for (const [node, key] of parts) node.setAttribute(key, color);
+      previous = color;
+    }(amount);
+    const t = frameTime, v = frameState, B = (a, b, c) => beat(t, a, b, c), p = B(.015, .33, .8), q = B(.16, .49, .87), change = (B(.55, .71, .91), 
+    clamp(v), (el, key, value) => {
+      restoreFrame.push([ el, key, el.getAttribute(key) ]), el.setAttribute(key, value);
+    });
+    switch ("Attach") {
+     case "Attach":
+      {
+        const h = B(.06, .33, .74);
+        ((i, x, y, r = 0, sx = 1, sy = sx, cx = 0, cy = 0) => {
+          if (!x && !y && !r && 1 === sx && 1 === sy) return;
+          const el = i < 0 ? root : paths[i];
+          change(el, "transform", move(x, y) + around(cx, cy, rot(r) + scale(sx, sy)) + (el.getAttribute("transform") || ""));
+        })(-1, 1.23 * q, -1.4 * p, 9 * q - 8 * p), ((i, x, y, h, r = 0, z = 1) => {
+          const n = marks[0];
+          ((node, x) => {
+            node.setAttribute("opacity", clamp(x));
+          })(n, h), set(n, move(x, y) + rot(r) + scale(Math.max(.01, z * (.38 + .62 * h))));
+        })(0, -8 - 2 * h, -4 - 3 * h, h, -18 * h);
+        break;
+      }
+    }
+  }
+  const wrap = document.createElementNS(ns, "g");
+  svg.append(wrap), wrap.append(root);
+  const syncCuts = cut?.(svg);
+  let pressure = 0, velocity = 0, down = !1, until = 0, clock = 0, position = 1, again = !1, rate = 1, travel = 0, latchV = 0, heldId = null, age = 1 / 0, contactTime = -1 / 0;
+  const weight = {
+    Reply: 1, Repost: .86, Like: 1.08, Views: .81, Bookmark: 1, Share: .94, Bell: .92, Camera: .86, Mail: 1.04, Lock: .92, Music: 1, Timer: .86, Cloud: 1.16, Sun: .95, Moon: 1.03
+  }.Attach ?? 1, fade = {
+    Bell: 700, Camera: 650, Mail: 900, Lock: 850, Music: 890, Timer: 1880
+  }.Attach ?? 767, material = [ .88, 3, 412, 7, 84 ];
+  let tail = 0, tailV = 0, phase = 0, phaseV = 0, follow = 0, followV = 0, accent = 1;
+  function advance(h, pushing) {
+    material && (tailV += (720 * (pressure - tail) - 37 * tailV) * h, tail += h * tailV);
+  }
+  function renderContact() {
+    if (!material) {
+      const p = pressure * weight;
+      return void set(wrap, move(0, 1.12 * p) + rot(-2.2 * p) + scale(1 - .048 * p, 1 - .159 * p));
+    }
+    const p = material[0] * pressure, lag = material[0] * (pressure - tail);
+    if (material[2]) {
+      const spread = .066 * p - .041 * lag;
+      return void set(wrap, around(0, material[3], rot(material[1] * (pressure - .56 * lag)) + scale(1 + spread, 1 - .173 * p + .034 * lag)));
+    }
+    set(wrap, around(0, 7.7, rot(material[1] * (pressure - .44 * lag)) + scale(1 + .044 * p - .044 * lag, 1 - .161 * p + .027 * lag)));
+  }
+  function rest() {
+    pressure = velocity = latchV = travel = 0, age = 1 / 0, again = !1, phase = follow = Number(on), 
+    accent = 1, tail = tailV = phaseV = followV = 0, position = 1, renderContact(), 
+    paint(position, Number(on)), tint(Number(on)), syncCuts?.();
+  }
+  function step(time) {
+    tick = 0;
+    const dt = Math.min(.05, Math.max(1e-4, 1e-9 * Math.round(1e6 * (time - clock))));
+    if (clock = time, reduce.matches) return void rest();
+    age += 1e3 * dt * speed, again && (age = Math.min(age, fade));
+    const pushing = down || time < until, target = pushing ? 1 : 0;
+    for (let k = 0; k < 8; k++) {
+      const h = dt / 8;
+      if (material && material[2]) {
+        const stiffness = pushing ? 846 : material[2];
+        velocity += ((target - pressure) * stiffness - velocity * (pushing ? 48 : 1.13 * Math.sqrt(stiffness))) * h;
+      } else velocity += material ? ((target - pressure) * (pushing ? 1300 : 448) - velocity * (pushing ? 60 : 23.5)) * h : ((target - pressure) * (pushing ? 1700 : 690) - velocity * (pushing ? 69 : 26)) * h;
+      pressure += velocity * h, advance(h);
+    }
+    Math.abs(pressure - target) + Math.abs(velocity) < .007 && (pressure = target, velocity = 0), 
+    Math.abs(tail - target) + Math.abs(tailV) < .004 && pressure === target && (tail = target, 
+    tailV = 0), renderContact(), position < 1 && (rate += ((again ? material ? 1.29 : 1.36 : 1) - rate) * (1 - Math.exp(18 * -dt)), 
+    position = clamp(position + 1e3 * dt * speed * rate / 1300), paint(position, 0), 
+    1 === position && again && (position = 0, again = !1, rate = 1, age = Math.min(age, fade)));
+    const t = age;
+    tint(ease(t / 255) * (1 - ease((t - fade) / 510))), syncCuts?.(), (material && (tailV || tail !== target) || velocity || pressure !== target || !down && pushing || position < 1 || age < fade + 510 || latchV) && (tick = requestAnimationFrame(step));
+  }
+  function start() {
+    tick || (clock = performance.now(), tick = requestAnimationFrame(step));
+  }
+  function release(e) {
+    !down || null != e.pointerId && e.pointerId !== heldId || (heldId = null, down = !1, 
+    start());
+  }
+  function trigger(event) {
+    if ("hover" !== mode && sound?.(), event?.isTrusted && 0 === event.detail) return cancelAnimationFrame(tick), 
+    tick = 0, void rest();
+    reduce.matches ? rest() : (1 === position ? (position = 0, rate = 1, age = 0) : position > .1 && (again = !0, 
+    age > fade && (age = 255 * (1 - clamp((age - fade) / 510)))), start());
+  }
+  function reset() {
+    cancelAnimationFrame(tick), tick = 0, on = down = !1, heldId = null, rate = 1, until = 0, 
+    rest();
+  }
+  const pairs = "manual" === mode ? [] : [ [ "pointerdown", function(e) {
+    0 === e.button && !1 !== e.isPrimary && null === heldId && (heldId = e.pointerId, 
+    down = !0, contactTime = performance.now(), until = contactTime + (material ? material[4] || 78 : 68), 
+    reduce.matches || start());
+  } ], ...[ "pointercancel", "pointerleave", "pointerup", "blur", "lostpointercapture" ].map(event => [ event, release ]) ];
+  if ("click" === mode && pairs.push([ "click", trigger ]), "hover" === mode) {
+    let inside = !1;
+    const enter = e => {
+      "touch" === e.pointerType || inside || e.buttons || (inside = !0, trigger());
+    }, leave = () => {
+      inside = !1;
+    };
+    pairs.push([ "pointerenter", enter ], [ "pointerleave", leave ], [ "pointercancel", leave ], [ "blur", leave ], [ "click", e => {
+      inside || trigger(e);
+    } ]);
+  }
+  for (const [key, f] of pairs) button.addEventListener(key, f);
+  return reset(), {
+    play: trigger, reset: reset, toggle: !1,
+    destroy() {
+      cancelAnimationFrame(tick);
+      for (const [key, f] of pairs) button.removeEventListener(key, f);
+    }
+  };
+})(document.currentScript.previousElementSibling, 1, "click");
+</script>
+              <span class="jxCut">Links</span>
+            </div>
+
+            <!-- Step 4: Folder -->
+            <div role="button" class="step" data-step="folder" data-label="Folder" tabindex="-1" style="padding-left:52px;animation-delay:168ms">
+<!--
+MIT License
+
+Copyright (c) 2026 Minwook Shin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<button aria-label="Folder" type="button" tabindex="-1" style="display:inline-flex;background:none;border:0;padding:8px;cursor:pointer;touch-action:manipulation;color:inherit"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" data-color="#FFC544" viewBox="-12 -12 24 24" style="overflow:visible"><g xmlns="http://www.w3.org/2000/svg"><path fill="#FFC544" d="M-10.43 5V-5.64Q-10.43-9-7.05-9H-3.8Q-2.15-9-.9-7.52L.22-6.35H6.9Q10.43-6.35 10.43-2.9V5Q10.43 8.75 6.6 8.75H-6.6Q-10.43 8.75-10.43 5"/><g><rect x="-8.68" y="-4.83" width="17.36" height="11.4" rx="2.41" fill="#FFFFFF"/><path d="M-5.3-1.4H3.3M-5.3 1.4H-.7" fill="none" stroke="#FFC544" stroke-width="1.27" stroke-linecap="round" stroke-linejoin="round"/></g><path fill="#FFC544" d="M-10.76 0Q-10.94-2.86-7.46-2.86H7.46Q10.94-2.86 10.76 0L10.39 5.02Q10.13 8.9 6.3 8.9H-6.3Q-10.13 8.9-10.39 5.02Z"/><g opacity=".48"><path d="M-7.7-1.5H7.7" fill="none" stroke="white" stroke-width="1.39" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></button>
+<script>
+(function animate(slot, speed = 1, mode = "click", button = slot, cut, sound) {
+  const svg = slot.querySelector("svg"), root = svg.firstElementChild, ns = svg.namespaceURI, reduce = matchMedia("(prefers-reduced-motion:reduce)"), paths = [ ...root.children ];
+  let on = !1, tick = 0;
+  const box = svg.getAttribute("data-color") || "#339CFF", clamp = n => Math.min(1, Math.max(n, 0)), ease = n => (n = clamp(n)) * n * (3 - 2 * n), scale = (x, y = x) => "scale(" + x + " " + y + ")", move = (x, y) => "translate(" + x + " " + y + ")", rot = a => "rotate(" + a + ")", set = (node, v) => node.setAttribute("transform", v), around = (x, y, tr) => move(x, y) + tr + move(-x, -y), beat = (t, a, b, c) => ((t, p = .4) => t < p ? ease(t / p) : 1 - ease((t - p) / (1 - p)))((t - a) / (c - a), (b - a) / (c - a)), colorMap = {
+    Folder: "#FFB42C"
+  }, parts = [];
+  for (const node of [ root, ...root.querySelectorAll("[fill],[stroke]") ]) for (const key of [ "fill", "stroke" ]) node.getAttribute(key) === box && parts.push([ node, key ]);
+  [ 1, 3, 5 ].map(i => parseInt(box.slice(i, i + 2), 16)).map((c, k) => "#FFC544" === box ? parseInt(colorMap.Folder.slice(1 + 2 * k, 3 + 2 * k), 16) : Math.round(.91 * c));
+  let previous = "";
+  const restoreFrame = [];
+  function clearFrame() {
+    for (let i = restoreFrame.length - 1; i >= 0; i--) {
+      const [n, k, x] = restoreFrame[i];
+      null == x ? n.removeAttribute(k) : n.setAttribute(k, x);
+    }
+    restoreFrame.length = 0;
+  }
+  new Map;
+  let frameTime = 1, frameState = 0;
+  function paint(t, v) {
+    clearFrame(), function(t, v) {
+      !function(t, v) {
+        const B = (a, b, c) => beat(t, a, b, c);
+        function curve(...k) {
+          const end = k.length - 2, slope = i => (k[i + 3] - k[i + 1]) / (k[i + 2] - k[i]), speed = i => {
+            if (!i || i === end) return 0;
+            const l = slope(i - 2), r = slope(i);
+            return l * r > 0 ? 2 * l * r / (l + r) : 0;
+          };
+          if (t <= k[0]) return k[1];
+          if (t >= k[end]) return k[end + 1];
+          let i = 0;
+          for (;k[i + 2] < t; ) i += 2;
+          const d = k[i + 2] - k[i], u = (t - k[i]) / d;
+          return k[i + 1] + (k[i + 3] - k[i + 1]) * ease(u) + d * u * (1 - u) * ((1 - u) * speed(i) - u * speed(i + 2));
+        }
+        const S = (i, tr = "", alpha = 1) => {
+          var x;
+          set(paths[i], tr), x = alpha, paths[i].setAttribute("opacity", clamp(x));
+        };
+        switch (clamp(v), clamp(follow), "Folder") {
+         case "Folder":
+          {
+            const open = curve(0, 0, .245, 1.05, .44, .97, .59, 1, .855, -.07, 1, 0), paper = curve(.046, 0, .36, 1, .5, .957, .6, .89, .822, -.055, .93, .015, 1, 0);
+            ((y = 0, r = 0, x = 0, s = 0) => {
+              set(root, move(x, y) + rot(r) + scale(1 - .66 * s, 1 + s));
+            })(.5 * open, -4 * open + 1.6 * B(.74, .84, .97), 0, -.053 * B(.74, .837, .94)), 
+            S(1, move(.65 * paper, -6.43 * paper) + rot(6.5 * paper - 2 * B(.5, .63, .83)));
+            for (const i of [ 2, 3 ]) S(i, around(0, 8.9, scale(1 + .074 * open, 1 - .305 * open)), 3 === i ? .52 : 1);
+            break;
+          }
+        }
+      }(t, v);
+    }(t, v), frameTime = t, frameState = v;
+  }
+  function tint(amount) {
+    clearFrame(), function() {
+      const color = box;
+      if (previous !== color) for (const [node, key] of parts) node.setAttribute(key, color);
+      previous = color;
+    }();
+    const t = frameTime, v = frameState, B = (a, b, c) => beat(t, a, b, c), hit = (B(.015, .33, .8), 
+    B(.16, .49, .87), B(.55, .71, .91)), change = (clamp(v), (el, key, value) => {
+      restoreFrame.push([ el, key, el.getAttribute(key) ]), el.setAttribute(key, value);
+    }), shift = (i, x, y, r = 0, sx = 1, sy = sx, cx = 0, cy = 0) => {
+      if (!x && !y && !r && 1 === sx && 1 === sy) return;
+      const el = i < 0 ? root : paths[i];
+      change(el, "transform", move(x, y) + around(cx, cy, rot(r) + scale(sx, sy)) + (el.getAttribute("transform") || ""));
+    };
+    switch ("Folder") {
+     case "Folder":
+      {
+        const h = B(.08, .37, .83);
+        shift(1, .68 * h, -1.64 * h, 3 * h), shift(-1, 0, .6 * hit, -1.7 * h);
+        break;
+      }
+    }
+  }
+  const wrap = document.createElementNS(ns, "g");
+  svg.append(wrap), wrap.append(root);
+  const syncCuts = cut?.(svg);
+  let pressure = 0, velocity = 0, down = !1, until = 0, clock = 0, position = 1, again = !1, rate = 1, travel = 0, latchV = 0, heldId = null, age = 1 / 0, contactTime = -1 / 0;
+  const weight = {
+    Reply: 1,
+    Repost: .86,
+    Like: 1.08,
+    Views: .81,
+    Bookmark: 1,
+    Share: .94,
+    Bell: .92,
+    Camera: .86,
+    Mail: 1.04,
+    Lock: .92,
+    Music: 1,
+    Timer: .86,
+    Cloud: 1.16,
+    Sun: .95,
+    Moon: 1.03
+  }.Folder ?? 1, fade = {
+    Bell: 700,
+    Camera: 650,
+    Mail: 900,
+    Lock: 850,
+    Music: 890,
+    Timer: 1880
+  }.Folder ?? 796.5, material = [ 1.04, -1.6 ];
+  let tail = 0, tailV = 0, phase = 0, phaseV = 0, follow = 0, followV = 0, accent = 1;
+  function advance(h, pushing) {
+    material && (tailV += (720 * (pressure - tail) - 37 * tailV) * h, tail += h * tailV);
+  }
+  function renderContact() {
+    if (!material) {
+      const p = pressure * weight;
+      return void set(wrap, move(0, 1.12 * p) + rot(-2.2 * p) + scale(1 - .048 * p, 1 - .159 * p));
+    }
+    const p = material[0] * pressure, lag = material[0] * (pressure - tail);
+    if (material[2]) {
+      const spread = .066 * p - .041 * lag;
+      return void set(wrap, around(0, material[3], rot(material[1] * (pressure - .56 * lag)) + scale(1 + spread, 1 - .173 * p + .034 * lag)));
+    }
+    set(wrap, around(0, 7.7, rot(material[1] * (pressure - .44 * lag)) + scale(1 + .044 * p - .044 * lag, 1 - .161 * p + .027 * lag)));
+  }
+  function rest() {
+    pressure = velocity = latchV = travel = 0, age = 1 / 0, again = !1, phase = follow = Number(on), 
+    accent = 1, tail = tailV = phaseV = followV = 0, position = 1, renderContact(), 
+    paint(position, Number(on)), tint(Number(on)), syncCuts?.();
+  }
+  function step(time) {
+    tick = 0;
+    const dt = Math.min(.05, Math.max(1e-4, 1e-9 * Math.round(1e6 * (time - clock))));
+    if (clock = time, reduce.matches) return void rest();
+    age += 1e3 * dt * speed, again && (age = Math.min(age, fade));
+    const pushing = down || time < until, target = pushing ? 1 : 0;
+    for (let k = 0; k < 8; k++) {
+      const h = dt / 8;
+      if (material && material[2]) {
+        const stiffness = pushing ? 846 : material[2];
+        velocity += ((target - pressure) * stiffness - velocity * (pushing ? 48 : 1.13 * Math.sqrt(stiffness))) * h;
+      } else velocity += material ? ((target - pressure) * (pushing ? 1300 : 448) - velocity * (pushing ? 60 : 23.5)) * h : ((target - pressure) * (pushing ? 1700 : 690) - velocity * (pushing ? 69 : 26)) * h;
+      pressure += velocity * h, advance(h);
+    }
+    Math.abs(pressure - target) + Math.abs(velocity) < .007 && (pressure = target, velocity = 0), 
+    Math.abs(tail - target) + Math.abs(tailV) < .004 && pressure === target && (tail = target, 
+    tailV = 0), renderContact(), position < 1 && (rate += ((again ? material ? 1.29 : 1.36 : 1) - rate) * (1 - Math.exp(18 * -dt)), 
+    position = clamp(position + 1e3 * dt * speed * rate / 1350), paint(position, 0), 
+    1 === position && again && (position = 0, again = !1, rate = 1, age = Math.min(age, fade)));
+    const t = age;
+    tint((ease(t / 255), ease((t - fade) / 510))), syncCuts?.(), (material && (tailV || tail !== target) || velocity || pressure !== target || !down && pushing || position < 1 || age < fade + 510 || latchV) && (tick = requestAnimationFrame(step));
+  }
+  function start() {
+    tick || (clock = performance.now(), tick = requestAnimationFrame(step));
+  }
+  function release(e) {
+    !down || null != e.pointerId && e.pointerId !== heldId || (heldId = null, down = !1, 
+    start());
+  }
+  function trigger(event) {
+    if ("hover" !== mode && sound?.(), event?.isTrusted && 0 === event.detail) return cancelAnimationFrame(tick), 
+    tick = 0, void rest();
+    reduce.matches ? rest() : (1 === position ? (position = 0, rate = 1, age = 0) : position > .1 && (again = !0, 
+    age > fade && (age = 255 * (1 - clamp((age - fade) / 510)))), start());
+  }
+  function reset() {
+    cancelAnimationFrame(tick), tick = 0, on = down = !1, heldId = null, rate = 1, until = 0, 
+    rest();
+  }
+  const pairs = "manual" === mode ? [] : [ [ "pointerdown", function(e) {
+    0 === e.button && !1 !== e.isPrimary && null === heldId && (heldId = e.pointerId, 
+    down = !0, contactTime = performance.now(), until = contactTime + (material ? material[4] || 78 : 68), 
+    reduce.matches || start());
+  } ], ...[ "pointercancel", "pointerleave", "pointerup", "blur", "lostpointercapture" ].map(event => [ event, release ]) ];
+  if ("click" === mode && pairs.push([ "click", trigger ]), "hover" === mode) {
+    let inside = !1;
+    const enter = e => {
+      "touch" === e.pointerType || inside || e.buttons || (inside = !0, trigger());
+    }, leave = () => {
+      inside = !1;
+    };
+    pairs.push([ "pointerenter", enter ], [ "pointerleave", leave ], [ "pointercancel", leave ], [ "blur", leave ], [ "click", e => {
+      inside || trigger(e);
+    } ]);
+  }
+  for (const [key, f] of pairs) button.addEventListener(key, f);
+  return reset(), {
+    play: trigger,
+    reset: reset,
+    toggle: !1,
+    destroy() {
+      cancelAnimationFrame(tick);
+      for (const [key, f] of pairs) button.removeEventListener(key, f);
+    }
+  };
+})(document.currentScript.previousElementSibling, 1, "click");
+</script>
+              <span class="jxCut">Folder</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal Empty-State Portfolio Canvas -->
+    <section
+      id="canvas-stage"
+      class="text-center max-w-md mx-auto transition-opacity duration-200 my-auto"
+    >
+      <p
+        id="canvas-kicker"
+        class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400 mb-3"
+      >
+        Student Portfolio
+      </p>
+      <h1
+        id="canvas-title"
+        class="text-3xl sm:text-4xl font-light tracking-tight text-slate-800 mb-3"
+      >
+        Home
+      </h1>
+      <p
+        id="canvas-subtitle"
+        class="text-sm sm:text-base text-slate-400 font-light"
+      >
+        Ready for your content.
+      </p>
+    </section>
+  </main>
+
+  <!-- Lightweight Starter Interactions -->
+  <script>
+    (function () {
+      const sidebarWrap = document.getElementById('nav-sidebar-wrap');
+      const sidebarBtn = sidebarWrap.querySelector('button');
+      const sidebarDrawer = document.getElementById('sidebar-drawer');
+      const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+      const sidebarLinks = Array.from(document.querySelectorAll('.sidebar-link'));
+
+      const jellyFace = document.getElementById('jelly-face');
+      const jellyExpand = document.getElementById('jelly-expand');
+      const crumbHomeBtn = document.getElementById('crumb-home-btn');
+      const crumbMoreBtn = document.getElementById('crumb-more-btn');
+      const crumbIconSlot = document.getElementById('crumb-icon-slot');
+      const crumbIconButtons = Array.from(crumbIconSlot.querySelectorAll('.crumb-icon-btn'));
+      const stepButtons = Array.from(jellyExpand.querySelectorAll('.step'));
+
+      const canvasTitle = document.getElementById('canvas-title');
+      const canvasSubtitle = document.getElementById('canvas-subtitle');
+      const canvasStage = document.getElementById('canvas-stage');
+
+      const sectionMeta = {
+        home: { title: 'Home', subtitle: 'Ready for your content.' },
+        profile: { title: 'Profile', subtitle: 'Ready for your student profile.' },
+        email: { title: 'Email', subtitle: 'Ready for your contact details.' },
+        tag: { title: 'Tag', subtitle: 'Ready for your skills and project tags.' },
+        links: { title: 'Links', subtitle: 'Ready for your social and project links.' },
+        folder: { title: 'Folder', subtitle: 'Ready for your documents and project folders.' },
+      };
+
+      let sidebarOpen = false;
+      let crumbOpen = false;
+
+      // Measure and smoothly animate .jxFace width to fit the collapsed trail
+      function measureBreadcrumb() {
+        if (!crumbIconSlot || !jellyFace) return;
+        const trail = crumbIconSlot.closest('.trail');
+        if (!trail) return;
+        const row = Array.from(trail.children).filter((node) => node.tagName !== 'SCRIPT');
+        const total = row.reduce((w, node) => w + node.offsetWidth, 0);
+        const gaps = Math.max(0, row.length - 1) * 5;
+        jellyFace.style.width = total + gaps + 18 + 'px';
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(measureBreadcrumb);
+        ro.observe(crumbIconSlot);
+      }
+      window.addEventListener('load', measureBreadcrumb);
+      requestAnimationFrame(measureBreadcrumb);
+
+      function setCrumbOpen(open) {
+        crumbOpen = open;
+        jellyExpand.setAttribute('data-open', String(open));
+        jellyExpand.setAttribute('aria-hidden', String(!open));
+        crumbMoreBtn.setAttribute('aria-expanded', String(open));
+        crumbIconButtons.forEach((btn) => {
+          btn.setAttribute('aria-expanded', String(open));
+        });
+        stepButtons.forEach((btn) => {
+          btn.tabIndex = open ? 0 : -1;
+        });
+      }
+
+      function updateCrumbIcon(key, playAnim = true) {
+        const targetBtn = crumbIconButtons.find((btn) => btn.dataset.crumbIcon === key);
+        if (!targetBtn) return;
+
+        crumbIconButtons.forEach((btn) => {
+          const isMatch = btn === targetBtn;
+          btn.classList.toggle('is-current', isMatch);
+          btn.classList.remove('jxIn');
+        });
+
+        // Re-trigger BreadcrumbIn blur + bounce animation on the newly active icon
+        void targetBtn.offsetWidth;
+        targetBtn.classList.add('jxIn');
+        requestAnimationFrame(measureBreadcrumb);
+
+        // Trigger the pre-mounted icon's built-in Jelly animation
+        if (playAnim) {
+          targetBtn.dispatchEvent(new MouseEvent('click', { bubbles: false }));
+        }
+      }
+
+      function setSidebar(open) {
+        sidebarOpen = open;
+        sidebarWrap.classList.toggle('is-active', open);
+        if (open) {
+          sidebarDrawer.classList.remove('-translate-x-[120%]', 'opacity-0');
+          sidebarDrawer.classList.add('translate-x-0', 'opacity-100');
+          sidebarBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+          sidebarBackdrop.classList.add('opacity-100', 'pointer-events-auto');
+        } else {
+          sidebarDrawer.classList.add('-translate-x-[120%]', 'opacity-0');
+          sidebarDrawer.classList.remove('translate-x-0', 'opacity-100');
+          sidebarBackdrop.classList.add('opacity-0', 'pointer-events-none');
+          sidebarBackdrop.classList.remove('opacity-100', 'pointer-events-auto');
+        }
+      }
+
+      function setActiveSection(key) {
+        const meta = sectionMeta[key] || sectionMeta.home;
+
+        // Subtle fade update on the empty canvas
+        canvasStage.classList.add('opacity-0');
+        setTimeout(() => {
+          canvasTitle.textContent = meta.title;
+          canvasSubtitle.textContent = meta.subtitle;
+          canvasStage.classList.remove('opacity-0');
+        }, 120);
+
+        // Update active state on breadcrumb steps & right-hand icon slot if matching
+        const matchedStep = stepButtons.find((btn) => btn.dataset.step === key);
+        if (matchedStep) {
+          stepButtons.forEach((btn) => {
+            if (btn === matchedStep) {
+              btn.setAttribute('aria-current', 'page');
+            } else {
+              btn.removeAttribute('aria-current');
+            }
+          });
+          updateCrumbIcon(key, true);
+        }
+
+        // Update active state on sidebar links
+        sidebarLinks.forEach((link) => {
+          const active = link.dataset.sidebarLink === key;
+          link.classList.toggle('is-sidebar-active', active);
+          link.classList.toggle('bg-white/85', active);
+          link.classList.toggle('text-slate-900', active);
+          link.classList.toggle('font-semibold', active);
+        });
+      }
+
+      // Sidebar toggle & backdrop interactions
+      sidebarBtn.addEventListener('click', () => {
+        setSidebar(!sidebarOpen);
+      });
+
+      sidebarBackdrop.addEventListener('click', () => {
+        if (sidebarOpen) {
+          sidebarBtn.click();
+        }
+      });
+
+      sidebarLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          setActiveSection(link.dataset.sidebarLink);
+          if (sidebarOpen) {
+            sidebarBtn.click();
+          }
+        });
+      });
+
+      // Breadcrumb interactions
+      crumbHomeBtn.addEventListener('click', () => {
+        setCrumbOpen(false);
+        setActiveSection('home');
+      });
+
+      crumbMoreBtn.addEventListener('click', () => {
+        setCrumbOpen(!crumbOpen);
+      });
+
+      // Clicking the active right-hand icon plays its Jelly animation and toggles the dropdown
+      crumbIconButtons.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          if (!e.isTrusted) return;
+          setCrumbOpen(!crumbOpen);
+        });
+      });
+
+      stepButtons.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const innerBtn = btn.querySelector('button');
+          if (innerBtn && e.target !== innerBtn && !innerBtn.contains(e.target)) {
+            innerBtn.dispatchEvent(new MouseEvent('click', { bubbles: false }));
+          }
+          setActiveSection(btn.dataset.step);
+          setTimeout(() => setCrumbOpen(false), 180);
+        });
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            btn.click();
+          }
+        });
+      });
+
+      // Close dropdown or sidebar with Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (crumbOpen) setCrumbOpen(false);
+          if (sidebarOpen) sidebarBtn.click();
+        }
+      });
+
+      // Set initial active state for Home in sidebar
+      sidebarLinks.forEach((link) => {
+        const active = link.dataset.sidebarLink === 'home';
+        link.classList.toggle('is-sidebar-active', active);
+        link.classList.toggle('bg-white/85', active);
+        link.classList.toggle('text-slate-900', active);
+        link.classList.toggle('font-semibold', active);
+      });
+    })();
+  </script>
+</body>
+</html>
