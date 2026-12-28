@@ -285,6 +285,254 @@
       pointer-events: none;
     }
 
+    @media (max-width: 720px) {
+      .bottom-dock {
+        flex-wrap: wrap;
+        gap: 8px;
+        bottom: 16px;
+      }
+    }
+
+    /* =========================================
+       Jelly Command Search (Left of Bottom Dock)
+       ========================================= */
+    .juCommandSearch {
+      --inkAI: var(--jelly-ink, #1b1b21);
+      --baseAI: var(--jelly-fill, #ffffff);
+      --softAI: color-mix(in srgb, var(--inkAI) 5.5%, var(--baseAI));
+      --dimAI: color-mix(in srgb, var(--inkAI) 62%, var(--baseAI));
+      --bounceAI: cubic-bezier(0.19, 1.58, 0.33, 1);
+      display: inline-grid;
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 100%;
+      position: relative;
+      letter-spacing: -0.024em;
+      text-align: left;
+      font-weight: 570;
+      font-size: 15px;
+      line-height: 1.25;
+      color: var(--inkAI);
+      pointer-events: auto;
+      flex: none;
+    }
+
+    .juCommandSearch *,
+    .juCommandSearch *::before,
+    .juCommandSearch *::after {
+      box-sizing: border-box;
+    }
+
+    .juCommandSearch .shell {
+      display: flex;
+      flex-direction: column-reverse;
+      width: 248px;
+      max-width: calc(100vw - 32px);
+      position: relative;
+      background: var(--baseAI);
+      color: inherit;
+      border-radius: 24px;
+      padding: 6px 10px;
+      box-shadow: 0 8px 24px #16162a12, 0 2px 6px #16162a0a, inset 0 0 0 1px #22222b08;
+      min-width: 0;
+    }
+
+    @media (max-width: 480px) {
+      .juCommandSearch .shell {
+        width: 210px;
+      }
+    }
+
+    .juCommandSearch button,
+    .juCommandSearch input {
+      font: inherit;
+      color: inherit;
+      letter-spacing: inherit;
+      min-width: 0;
+      outline-offset: 3px;
+    }
+
+    .juCommandSearch button {
+      cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      border: none;
+      background: none;
+      padding: 0;
+      transition: transform 0.29s var(--bounceAI), background-color 0.22s, color 0.22s;
+    }
+
+    .juCommandSearch button:focus-visible {
+      outline: 2px solid var(--dimAI);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .juCommandSearch button:hover:not(:disabled) {
+        transform: scale(1.023);
+      }
+    }
+
+    .juCommandSearch button:active:not(:disabled) {
+      transform: scale(1.015, 0.91);
+      transition-duration: 105ms;
+      transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .juCommandSearch button:disabled {
+      cursor: default;
+    }
+
+    .juCommandSearch svg {
+      display: block;
+      flex: none;
+    }
+
+    .juCommandSearch .pop {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      animation: CommandSearchRise 0.29s both;
+    }
+
+    .juCommandSearch .cut {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    @keyframes CommandSearchRise {
+      0% { opacity: 0; filter: blur(4px); transform: translateY(3px) scale(1.02, 0.92); }
+      46% { opacity: 1; filter: blur(0); transform: translateY(-1px) scale(0.994, 1.045); }
+      72% { transform: translateY(0.4px) scale(1.01, 0.982); }
+      100% { transform: none; }
+    }
+
+    .juCommandSearch .bar {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-left: 4px;
+      min-height: 32px;
+    }
+
+    .juCommandSearch input {
+      flex: 1;
+      outline: none;
+      border: none;
+      padding: 0;
+      background: none;
+      font-size: 14px;
+    }
+
+    .juCommandSearch input::placeholder {
+      color: var(--dimAI);
+    }
+
+    .juCommandSearch .bar:has(input:focus-visible) {
+      background: var(--softAI);
+      border-radius: 18px;
+    }
+
+    .juCommandSearch .bar:has(input:focus-visible) button {
+      background: var(--baseAI);
+    }
+
+    .juCommandSearch .bar button {
+      width: 32px;
+      height: 32px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--softAI);
+    }
+
+    .juCommandSearch .bar button svg {
+      transition: transform 0.32s var(--bounceAI);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .juCommandSearch [data-open="false"] .bar button:hover svg {
+        transform: translate(-1.3px, 1px);
+      }
+    }
+
+    .juCommandSearch [data-open="false"] .bar button:active svg {
+      transform: translate(1px, 2px) scale(1.08, 0.81);
+    }
+
+    .juCommandSearch .drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      opacity: 0;
+      transition: grid-template-rows 0.31s cubic-bezier(0.18, 0.91, 0.26, 1), opacity 0.2s, visibility 0s 0.31s;
+    }
+
+    .juCommandSearch [data-open="true"] .drawer {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      opacity: 1;
+      transition-delay: 0s;
+    }
+
+    .juCommandSearch [role="listbox"] {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .juCommandSearch [role="option"] {
+      width: 100%;
+      padding: 6px 12px;
+      justify-content: flex-start;
+      border-radius: 18px;
+      font-size: 13px;
+    }
+
+    .juCommandSearch [role="option"]:last-child {
+      margin-bottom: 5px;
+    }
+
+    .juCommandSearch [role="option"]::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex: none;
+      background: #9977ff;
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .juCommandSearch [aria-selected="true"] {
+      background: var(--softAI);
+    }
+
+    .juCommandSearch [aria-selected="true"]::before {
+      opacity: 1;
+    }
+
+    .juCommandSearch small {
+      display: block;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      font-weight: 510;
+      color: var(--dimAI);
+      letter-spacing: -0.014em;
+      line-height: 1.3;
+    }
+
+    .search-highlight {
+      background: rgba(151, 122, 255, 0.22);
+      color: #4c1d95;
+      border-radius: 4px;
+      padding: 0 3px;
+    }
+
     /* =========================================
        Jelly Breadcrumb Navigation Widget
        ========================================= */
@@ -625,9 +873,16 @@
     }
 
     /* Prevent overlap with bottom-center dock on narrower screens */
-    @media (max-width: 900px) {
+    @media (max-width: 1200px) {
       .message-branch-dock {
-        bottom: 84px;
+        bottom: 88px;
+        right: 16px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .message-branch-dock {
+        bottom: 136px;
         right: 16px;
       }
     }
@@ -810,6 +1065,10 @@
       .jelly-pop,
       .juHoverCard,
       .juHoverCard *,
+      .juCommandSearch,
+      .juCommandSearch *,
+      .juCommandSearch *::before,
+      .juCommandSearch *::after,
       .juBreadcrumb,
       .juBreadcrumb *,
       .juPullToRefresh,
@@ -975,11 +1234,140 @@
         Ready for your student profile.
       </p>
     </section>
+
+    <!-- Dedicated Live Search Results Stage (Shows ONLY matching searched data) -->
+    <section
+      id="search-stage"
+      aria-label="Search Results"
+      class="hidden w-full max-w-2xl mx-auto my-auto transition-opacity duration-200 opacity-0"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 px-1">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-violet-500 mb-1">
+            Search Results
+          </p>
+          <h2 id="search-stage-heading" class="text-xl sm:text-2xl font-light text-slate-800">
+            Showing results
+          </h2>
+        </div>
+        <button
+          id="search-clear-btn"
+          type="button"
+          class="glass-surface border rounded-full px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-slate-600 hover:bg-white/90 hover:text-slate-900 transition-colors cursor-pointer"
+        >
+          Clear Search
+        </button>
+      </div>
+
+      <div id="search-results-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+      <div
+        id="search-empty"
+        class="hidden glass-surface border rounded-2xl p-8 text-center"
+      >
+        <p class="text-base font-medium text-slate-700 mb-1">No matches found</p>
+        <p class="text-sm text-slate-400 font-light">
+          Try searching for Profile, Email, Tag, Links, Folder, LinkedIn, or Messages.
+        </p>
+      </div>
+    </section>
   </main>
 
-  <!-- 4. Unified Fixed Bottom-Center Navigation Dock (Breadcrumb + Pull to Refresh) -->
+  <!-- 4. Unified Fixed Bottom-Center Navigation Dock (Command Search + Breadcrumb + Pull to Refresh) -->
   <div class="bottom-dock" role="navigation" aria-label="Bottom Navigation Dock">
-    <!-- Left Widget: Jelly Breadcrumb -->
+    <!-- Left Widget: Jelly Command Search -->
+    <div class="juCommandSearch">
+      <div id="cmd-shell" class="shell" data-open="false">
+        <div class="bar">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="21"
+            height="21"
+            aria-hidden="true"
+            data-color="#977AFF"
+            viewBox="-12 -12 24 24"
+            style="overflow:visible"
+          >
+            <g>
+              <path
+                d="M3.46 3.46 8.12 8.12"
+                fill="none"
+                stroke="#977AFF"
+                stroke-width="5.05"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="-1.98" cy="-1.98" r="8.87" fill="#977AFF" />
+              <g opacity=".48">
+                <circle cx="-1.98" cy="-1.98" r="5.4" fill="white" />
+              </g>
+              <path
+                d="M-5-2.2Q-4.8-4.5-2.38-5"
+                fill="none"
+                stroke="white"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </g>
+          </svg>
+
+          <input
+            id="cmd-input"
+            type="text"
+            value=""
+            placeholder="Search website..."
+            aria-label="Search website"
+            role="combobox"
+            aria-controls="cmd-listbox"
+            aria-expanded="false"
+            aria-autocomplete="list"
+          />
+
+          <button
+            id="cmd-toggle-btn"
+            type="button"
+            aria-label="Open search"
+          >
+            <span id="cmd-toggle-pop" class="pop">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                aria-hidden="true"
+                viewBox="-12 -12 24 24"
+                style="overflow:visible"
+              >
+                <g>
+                  <path
+                    d="M9-7.6V-2Q9 2.65 4 2.65H-8.7"
+                    stroke="currentColor"
+                    stroke-width="3.95"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                  <path
+                    d="M-2.95-3.1L-8.7 2.65-2.95 8.4"
+                    stroke="currentColor"
+                    stroke-width="3.95"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                </g>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="drawer">
+          <div id="cmd-listbox" role="listbox" aria-label="Search actions" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Widget: Jelly Breadcrumb -->
     <div class="juBreadcrumb" aria-label="Breadcrumb Navigation">
       <div id="jelly-face" class="jxFace">
         <!-- Trail Row -->
@@ -1261,6 +1649,11 @@
       const canvasStage = document.getElementById('canvas-stage');
       const canvasTitle = document.getElementById('canvas-title');
       const canvasSubtitle = document.getElementById('canvas-subtitle');
+      const searchStage = document.getElementById('search-stage');
+      const searchStageHeading = document.getElementById('search-stage-heading');
+      const searchResultsGrid = document.getElementById('search-results-grid');
+      const searchEmpty = document.getElementById('search-empty');
+      const searchClearBtn = document.getElementById('search-clear-btn');
 
       const jellyFace = document.getElementById('jelly-face');
       const jellyExpand = document.getElementById('jelly-expand');
@@ -1353,6 +1746,10 @@
         activeSection = key;
 
         if (stageTimer) clearTimeout(stageTimer);
+
+        if (searchStage) {
+          searchStage.classList.add('opacity-0', 'hidden');
+        }
 
         if (key === 'home') {
           if (canvasStage) canvasStage.classList.add('opacity-0');
@@ -1609,6 +2006,8 @@
             runRefresh();
           }
         });
+
+        window.__portfolioRunRefresh = runRefresh;
       }
 
       /* =========================================
@@ -1620,13 +2019,15 @@
       const mbPrev = document.getElementById('mb-prev');
       const mbNext = document.getElementById('mb-next');
 
-      if (mbBubble && mbCopy && mbNum && mbPrev && mbNext) {
-        const mbMessages = [
-          'Try a softer blue for the selected state.',
-          'Give the icon a little more room.',
-          'Keep the label still as it moves.',
-        ];
+      const mbMessages = [
+        'Try a softer blue for the selected state.',
+        'Give the icon a little more room.',
+        'Keep the label still as it moves.',
+      ];
 
+      let jumpToMessage = null;
+
+      if (mbBubble && mbCopy && mbNum && mbPrev && mbNext) {
         let mbIndex = 0;
         let mbActive = null;
 
@@ -1661,6 +2062,14 @@
           }
           setBubbleOffset(0, false);
         }
+
+        jumpToMessage = function (targetIdx) {
+          const clamped = Math.max(0, Math.min(targetIdx, mbMessages.length - 1));
+          const dir = clamped >= mbIndex ? 1 : -1;
+          mbIndex = clamped;
+          renderMessageBranch(dir);
+          playJellyPop(mbBubble);
+        };
 
         function cancelSwipe() {
           mbActive = null;
@@ -1698,10 +2107,382 @@
       }
 
       /* =========================================
-         6. Global Escape Key Dismissal
+         6. Jelly Command Search (Full-Website Search)
+         ========================================= */
+      const cmdShell = document.getElementById('cmd-shell');
+      const cmdInput = document.getElementById('cmd-input');
+      const cmdToggleBtn = document.getElementById('cmd-toggle-btn');
+      const cmdTogglePop = document.getElementById('cmd-toggle-pop');
+      const cmdListbox = document.getElementById('cmd-listbox');
+
+      const CLOSE_ICON_SVG =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" aria-hidden="true" viewBox="-12 -12 24 24" style="overflow:visible"><g><path d="M-7-7L7 7" stroke="currentColor" stroke-width="4.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-7 7L7-7" stroke="currentColor" stroke-width="4.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>';
+      const RETURN_ICON_SVG =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" aria-hidden="true" viewBox="-12 -12 24 24" style="overflow:visible"><g><path d="M9-7.6V-2Q9 2.65 4 2.65H-8.7" stroke="currentColor" stroke-width="3.95" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-2.95-3.1L-8.7 2.65-2.95 8.4" stroke="currentColor" stroke-width="3.95" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>';
+
+      const siteSearchIndex = [
+        {
+          id: 'sec-home',
+          category: 'Section',
+          title: 'Home — SHAIK SAIDA VALI',
+          snippet: 'Student Portfolio landing page for Shaik Saida Vali.',
+          keywords: 'home shaik saida vali student portfolio landing start main',
+          action: () => setActiveSection('home'),
+        },
+        {
+          id: 'sec-profile',
+          category: 'Section',
+          title: 'Profile',
+          snippet: 'Ready for your student profile.',
+          keywords: 'profile about bio student user shaik saida vali',
+          action: () => setActiveSection('profile'),
+        },
+        {
+          id: 'sec-email',
+          category: 'Section',
+          title: 'Email',
+          snippet: 'Ready for your contact details.',
+          keywords: 'email mail contact message inbox reach out',
+          action: () => setActiveSection('email'),
+        },
+        {
+          id: 'sec-tag',
+          category: 'Section',
+          title: 'Tag',
+          snippet: 'Ready for your skills and project tags.',
+          keywords: 'tag tags skills topics labels categories',
+          action: () => setActiveSection('tag'),
+        },
+        {
+          id: 'sec-links',
+          category: 'Section',
+          title: 'Links',
+          snippet: 'Ready for your social and project links.',
+          keywords: 'links social urls github portfolio attach',
+          action: () => setActiveSection('links'),
+        },
+        {
+          id: 'sec-folder',
+          category: 'Section',
+          title: 'Folder',
+          snippet: 'Ready for your documents and project folders.',
+          keywords: 'folder files documents projects resume archive',
+          action: () => setActiveSection('folder'),
+        },
+        {
+          id: 'card-linkedin',
+          category: 'Profile Card',
+          title: '@Shaik Saida Vali — LinkedIn',
+          snippet: 'Connect With Me · https://www.linkedin.com/in/shaiksaidavali/',
+          keywords: 'linkedin connect with me hover card social profile shaik saida vali',
+          action: () => {
+            window.open('https://www.linkedin.com/in/shaiksaidavali/', '_blank', 'noopener,noreferrer');
+          },
+        },
+        ...mbMessages.map((msg, i) => ({
+          id: 'msg-' + i,
+          category: 'Message ' + (i + 1),
+          title: 'Message Branch #' + (i + 1),
+          snippet: msg,
+          keywords: 'message branch reply note feedback ' + msg.toLowerCase(),
+          action: () => {
+            if (typeof jumpToMessage === 'function') jumpToMessage(i);
+          },
+        })),
+        {
+          id: 'act-sidebar',
+          category: 'Action',
+          title: 'Toggle Sidebar',
+          snippet: 'Open the collapsible glassmorphic navigation drawer.',
+          keywords: 'sidebar menu navigation drawer open toggle',
+          action: () => setSidebar(true),
+        },
+        {
+          id: 'act-refresh',
+          category: 'Action',
+          title: 'Pull to Refresh',
+          snippet: 'Refresh website · https://urstrulysaida.github.io/Testing/',
+          keywords: 'refresh reload pull to refresh testing github io',
+          action: () => {
+            if (typeof window.__portfolioRunRefresh === 'function') {
+              window.__portfolioRunRefresh();
+            }
+          },
+        },
+      ];
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;',
+        }[ch]));
+      }
+
+      function highlightMatch(text, query) {
+        const safeText = escapeHtml(text);
+        const trimmed = query.trim();
+        if (!trimmed) return safeText;
+        const escapedQuery = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp('(' + escapedQuery + ')', 'gi');
+        return safeText.replace(re, '<mark class="search-highlight">$1</mark>');
+      }
+
+      let cmdOpen = false;
+      let cmdQuery = '';
+      let cmdCursor = 0;
+
+      function getSearchMatches(q) {
+        const trimmed = q.trim().toLowerCase();
+        if (!trimmed) return siteSearchIndex.slice(0, 4);
+        return siteSearchIndex.filter((item) => {
+          const haystack = (
+            item.title +
+            ' ' +
+            item.snippet +
+            ' ' +
+            item.category +
+            ' ' +
+            item.keywords
+          ).toLowerCase();
+          return haystack.includes(trimmed);
+        });
+      }
+
+      function exitSearchStage() {
+        if (!searchStage) return;
+        searchStage.classList.add('opacity-0', 'hidden');
+        if (activeSection === 'home') {
+          if (canvasStage) canvasStage.classList.add('hidden', 'opacity-0');
+          if (homeStage) {
+            homeStage.classList.remove('hidden');
+            requestAnimationFrame(() => homeStage.classList.remove('opacity-0'));
+          }
+        } else {
+          if (homeStage) homeStage.classList.add('hidden', 'opacity-0');
+          if (canvasStage) {
+            canvasStage.classList.remove('hidden');
+            requestAnimationFrame(() => canvasStage.classList.remove('opacity-0'));
+          }
+        }
+      }
+
+      function renderSearchStage(q, matches) {
+        if (!searchStage || !searchResultsGrid || !searchEmpty) return;
+        const trimmed = q.trim();
+
+        if (!trimmed) {
+          exitSearchStage();
+          return;
+        }
+
+        // Hide Home & Canvas stages so ONLY matching searched data appears
+        if (stageTimer) clearTimeout(stageTimer);
+        if (homeStage) homeStage.classList.add('hidden', 'opacity-0');
+        if (canvasStage) canvasStage.classList.add('hidden', 'opacity-0');
+
+        searchStage.classList.remove('hidden');
+        requestAnimationFrame(() => searchStage.classList.remove('opacity-0'));
+
+        if (searchStageHeading) {
+          searchStageHeading.innerHTML =
+            matches.length +
+            (matches.length === 1 ? ' match' : ' matches') +
+            ' for &ldquo;' +
+            escapeHtml(trimmed) +
+            '&rdquo;';
+        }
+
+        searchResultsGrid.innerHTML = '';
+
+        if (!matches.length) {
+          searchEmpty.classList.remove('hidden');
+          return;
+        }
+
+        searchEmpty.classList.add('hidden');
+        matches.forEach((item) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className =
+            'glass-surface border rounded-2xl p-4 text-left hover:bg-white/90 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer flex flex-col gap-1.5';
+          card.innerHTML =
+            '<span class="inline-flex w-fit items-center rounded-full bg-violet-100/80 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-violet-700">' +
+            escapeHtml(item.category) +
+            '</span>' +
+            '<span class="text-sm font-semibold text-slate-800">' +
+            highlightMatch(item.title, trimmed) +
+            '</span>' +
+            '<span class="text-xs text-slate-500 font-light leading-relaxed">' +
+            highlightMatch(item.snippet, trimmed) +
+            '</span>';
+          card.addEventListener('click', () => pickCommandItem(item));
+          searchResultsGrid.appendChild(card);
+        });
+      }
+
+      function renderCommandListbox(matches) {
+        if (!cmdListbox || !cmdInput) return;
+        const top = matches.slice(0, 4);
+        const activeIdx = top.length ? Math.max(0, Math.min(cmdCursor, top.length - 1)) : -1;
+        cmdCursor = activeIdx >= 0 ? activeIdx : 0;
+
+        cmdListbox.innerHTML = '';
+        cmdListbox.setAttribute('aria-hidden', String(!cmdOpen));
+
+        if (!top.length) {
+          const empty = document.createElement('small');
+          empty.textContent = 'No matches';
+          cmdListbox.appendChild(empty);
+          cmdInput.removeAttribute('aria-activedescendant');
+          return;
+        }
+
+        top.forEach((item, i) => {
+          const opt = document.createElement('button');
+          opt.type = 'button';
+          opt.setAttribute('role', 'option');
+          opt.id = 'cmd-opt-' + i;
+          opt.setAttribute('aria-selected', String(i === activeIdx));
+          opt.tabIndex = -1;
+          opt.innerHTML = '<span class="cut">' + escapeHtml(item.title) + '</span>';
+          opt.addEventListener('mousedown', (e) => e.preventDefault());
+          opt.addEventListener('pointermove', () => {
+            if (cmdCursor !== i) {
+              cmdCursor = i;
+              renderCommandListbox(matches);
+            }
+          });
+          opt.addEventListener('click', () => pickCommandItem(item));
+          cmdListbox.appendChild(opt);
+        });
+
+        if (cmdOpen && activeIdx >= 0) {
+          cmdInput.setAttribute('aria-activedescendant', 'cmd-opt-' + activeIdx);
+        } else {
+          cmdInput.removeAttribute('aria-activedescendant');
+        }
+      }
+
+      function setCommandOpen(open) {
+        if (!cmdShell || !cmdInput || !cmdToggleBtn || !cmdTogglePop) return;
+        const changed = cmdOpen !== open;
+        cmdOpen = open;
+        cmdShell.setAttribute('data-open', String(open));
+        cmdInput.setAttribute('aria-expanded', String(open));
+        cmdToggleBtn.setAttribute('aria-label', open ? 'Close search' : 'Open search');
+
+        if (changed) {
+          cmdTogglePop.innerHTML = open ? CLOSE_ICON_SVG : RETURN_ICON_SVG;
+          cmdTogglePop.classList.remove('pop');
+          void cmdTogglePop.offsetWidth;
+          cmdTogglePop.classList.add('pop');
+        }
+
+        const matches = getSearchMatches(cmdQuery);
+        renderCommandListbox(matches);
+      }
+
+      function closeCommandSearch() {
+        cmdQuery = '';
+        cmdCursor = 0;
+        if (cmdInput) {
+          cmdInput.value = '';
+          cmdInput.blur();
+        }
+        setCommandOpen(false);
+        exitSearchStage();
+      }
+
+      function pickCommandItem(item) {
+        cmdQuery = '';
+        cmdCursor = 0;
+        if (cmdInput) {
+          cmdInput.value = '';
+          cmdInput.placeholder = item.title;
+          cmdInput.blur();
+        }
+        setCommandOpen(false);
+        exitSearchStage();
+        if (item && typeof item.action === 'function') {
+          item.action();
+        }
+      }
+
+      if (cmdShell && cmdInput && cmdToggleBtn) {
+        cmdInput.addEventListener('focus', () => {
+          setCommandOpen(true);
+        });
+
+        cmdInput.addEventListener('input', (e) => {
+          cmdQuery = e.target.value;
+          cmdCursor = 0;
+          setCommandOpen(true);
+          const matches = getSearchMatches(cmdQuery);
+          renderCommandListbox(matches);
+          renderSearchStage(cmdQuery, matches);
+        });
+
+        cmdInput.addEventListener('keydown', (e) => {
+          const matches = getSearchMatches(cmdQuery);
+          const top = matches.slice(0, 4);
+
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeCommandSearch();
+            return;
+          }
+          if (e.key === 'Enter' && top[cmdCursor]) {
+            e.preventDefault();
+            pickCommandItem(top[cmdCursor]);
+            return;
+          }
+          if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && top.length) {
+            e.preventDefault();
+            cmdCursor = (cmdCursor + (e.key === 'ArrowUp' ? -1 : 1) + top.length) % top.length;
+            renderCommandListbox(matches);
+          }
+        });
+
+        cmdToggleBtn.addEventListener('mousedown', (e) => e.preventDefault());
+        cmdToggleBtn.addEventListener('click', () => {
+          if (cmdOpen || cmdQuery.trim()) {
+            closeCommandSearch();
+          } else {
+            cmdInput.focus();
+          }
+        });
+
+        cmdShell.addEventListener('focusout', (e) => {
+          if (!cmdShell.contains(e.relatedTarget) && !cmdQuery.trim()) {
+            setCommandOpen(false);
+          }
+        });
+
+        if (searchClearBtn) {
+          searchClearBtn.addEventListener('click', closeCommandSearch);
+        }
+
+        // Initial listbox population
+        renderCommandListbox(getSearchMatches(''));
+      }
+
+      /* =========================================
+         7. Global Keyboard Shortcuts (Ctrl/Cmd+K & Escape)
          ========================================= */
       document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (cmdInput) cmdInput.focus();
+          return;
+        }
         if (e.key === 'Escape') {
+          if (cmdOpen || cmdQuery.trim()) {
+            closeCommandSearch();
+            return;
+          }
           if (crumbOpen) setCrumbOpen(false);
           if (sidebarOpen) setSidebar(false);
         }
