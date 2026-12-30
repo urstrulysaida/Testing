@@ -110,6 +110,41 @@
       background-color: rgba(34, 202, 145, 0.11);
     }
 
+    /* Home Section Full-Bleed Background Wallpaper */
+    .home-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -5;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 0.45s ease;
+    }
+
+    .home-bg-layer.is-hidden {
+      opacity: 0;
+    }
+
+    .home-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.6s var(--e), filter 0.35s ease;
+    }
+
+    .home-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.45) 0%, rgba(248, 248, 249, 0.2) 100%);
+      transition: background 0.35s ease;
+    }
+
+    html[data-theme="dark"] .home-bg-overlay {
+      background: radial-gradient(circle at center, rgba(11, 14, 23, 0.48) 0%, rgba(11, 14, 23, 0.72) 100%);
+    }
+
     /* Monochrome chevrons & close icons only (never overrides colorful Jelly SVGs) */
     .chevron-svg {
       stroke: currentColor;
@@ -405,6 +440,11 @@
       row-gap: 0.5rem;
       margin: 0;
       user-select: none;
+      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.55);
+    }
+
+    html[data-theme="dark"] .hero-name {
+      text-shadow: 0 2px 22px rgba(0, 0, 0, 0.55);
     }
 
     .section-card {
@@ -927,6 +967,17 @@
     <div class="ambient-blob ambient-blob-3 absolute -bottom-28 left-1/3 w-[24rem] h-[24rem] rounded-full bg-emerald-200/20 blur-3xl"></div>
   </div>
 
+  <!-- Home Section Full-Bleed Background Wallpaper -->
+  <div id="home-bg-layer" class="home-bg-layer" aria-hidden="true">
+    <img
+      src="https://github.com/urstrulysaida/Testing/blob/main/Wallerpaper_home.jpg?raw=true"
+      alt=""
+      class="home-bg-img"
+      onerror="this.style.display='none'"
+    />
+    <div class="home-bg-overlay"></div>
+  </div>
+
   <!-- 2. Top-Right: Theme Toggle Switch + Glass Profile Hover Card -->
   <div class="top-right-controls">
     <!-- Light / Dark Mode Pill Toggle Switch -->
@@ -1170,16 +1221,6 @@
         </svg>
         Folder
       </button>
-
-      <button type="button" data-dock-link="skills" aria-pressed="false">
-        <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
-          <g>
-            <path fill="#FF4769" d="M-1.5-10.2C-.4-11.3 1.3-10.6 1.5-9.1L2.2-3.4C2.4-2.4 3.2-1.6 4.2-1.4L9.9-.7C11.4-.5 12.1 1.2 11 2.3L6.8 6.1C6 6.8 5.7 7.9 5.9 8.9L7.1 10.2C7.4 11.7 5.9 12.8 4.6 12.1L0 9.6C-.9 9.1-2 9.1-2.9 9.6L-7.5 12.1C-8.8 12.8-10.3 11.7-10 10.2L-8.8 8.9C-8.6 7.9-8.9 6.8-9.7 6.1L-11.4 2.3C-12.5 1.2-11.8-.5-10.3-.7L-4.6-1.4C-3.6-1.6-2.8-2.4-2.6-3.4Z" transform="scale(0.86) translate(0.7, -0.6)"/>
-            <circle cx="-1.2" cy="-1.2" r="2.6" fill="white" opacity="0.45"/>
-          </g>
-        </svg>
-        Skills
-      </button>
     </div>
 
     <!-- 4.2 Circular Glass Search Button -->
@@ -1325,11 +1366,6 @@
           subtitle: 'Ready for your documents and project folders.',
           icon: '<svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible"><g><path fill="#FFC544" d="M-10.43 5V-5.64Q-10.43-9-7.05-9H-3.8Q-2.15-9-.9-7.52L.22-6.35H6.9Q10.43-6.35 10.43-2.9V5Q10.43 8.75 6.6 8.75H-6.6Q-10.43 8.75-10.43 5"/><g><rect x="-8.68" y="-4.83" width="17.36" height="11.4" rx="2.41" fill="#FFFFFF"/><path d="M-5.3-1.4H3.3M-5.3 1.4H-.7" fill="none" stroke="#FFC544" stroke-width="1.27" stroke-linecap="round" stroke-linejoin="round"/></g><path fill="#FFC544" d="M-10.76 0Q-10.94-2.86-7.46-2.86H7.46Q10.94-2.86 10.76 0L10.39 5.02Q10.13 8.9 6.3 8.9H-6.3Q-10.13 8.9-10.39 5.02Z"/><g opacity=".48"><path d="M-7.7-1.5H7.7" fill="none" stroke="white" stroke-width="1.39" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>',
         },
-        skills: {
-          title: 'Skills',
-          subtitle: 'Ready for your technical and creative skills.',
-          icon: '<svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible"><g><path fill="#FF4769" d="M-1.5-10.2C-.4-11.3 1.3-10.6 1.5-9.1L2.2-3.4C2.4-2.4 3.2-1.6 4.2-1.4L9.9-.7C11.4-.5 12.1 1.2 11 2.3L6.8 6.1C6 6.8 5.7 7.9 5.9 8.9L7.1 10.2C7.4 11.7 5.9 12.8 4.6 12.1L0 9.6C-.9 9.1-2 9.1-2.9 9.6L-7.5 12.1C-8.8 12.8-10.3 11.7-10 10.2L-8.8 8.9C-8.6 7.9-8.9 6.8-9.7 6.1L-11.4 2.3C-12.5 1.2-11.8-.5-10.3-.7L-4.6-1.4C-3.6-1.6-2.8-2.4-2.6-3.4Z" transform="scale(0.86) translate(0.7, -0.6)"/><circle cx="-1.2" cy="-1.2" r="2.6" fill="white" opacity="0.45"/></g></svg>',
-        },
       };
 
       /* =========================================
@@ -1345,6 +1381,7 @@
       const glassDockSearchInput = document.getElementById('glass-dock-search-input');
 
       const homeStage = document.getElementById('home-stage');
+      const homeBgLayer = document.getElementById('home-bg-layer');
       const canvasStage = document.getElementById('canvas-stage');
       const canvasIconBadge = document.getElementById('canvas-icon-badge');
       const canvasTitle = document.getElementById('canvas-title');
@@ -1358,6 +1395,11 @@
 
       let activeSection = 'home';
       let stageTimer = null;
+
+      function setHomeBgVisible(visible) {
+        if (!homeBgLayer) return;
+        homeBgLayer.classList.toggle('is-hidden', !visible);
+      }
 
       /* =========================================
          3. Dock Pill Synchronization
@@ -1388,6 +1430,7 @@
 
         if (stageTimer) clearTimeout(stageTimer);
         if (searchStage) searchStage.classList.add('opacity-0', 'hidden');
+        setHomeBgVisible(key === 'home');
 
         if (key === 'home') {
           if (canvasStage) canvasStage.classList.add('opacity-0');
@@ -1802,13 +1845,6 @@
           action: () => setActiveSection('folder'),
         },
         {
-          category: 'Section',
-          title: 'Skills',
-          snippet: 'Ready for your technical and creative skills.',
-          keywords: 'skills tech tools programming languages abilities expertise',
-          action: () => setActiveSection('skills'),
-        },
-        {
           category: 'Profile Card',
           title: '@Shaik Saida Vali — LinkedIn',
           snippet: 'Connect With Me · https://www.linkedin.com/in/shaiksaidavali/',
@@ -1877,6 +1913,7 @@
       function exitSearchStage() {
         if (!searchStage) return;
         searchStage.classList.add('opacity-0', 'hidden');
+        setHomeBgVisible(activeSection === 'home');
         if (activeSection === 'home') {
           if (canvasStage) canvasStage.classList.add('hidden', 'opacity-0');
           if (homeStage) {
@@ -1904,6 +1941,7 @@
         const matches = getSearchMatches(trimmed);
 
         if (stageTimer) clearTimeout(stageTimer);
+        setHomeBgVisible(false);
         if (homeStage) homeStage.classList.add('hidden', 'opacity-0');
         if (canvasStage) canvasStage.classList.add('hidden', 'opacity-0');
 
