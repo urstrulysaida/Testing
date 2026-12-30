@@ -641,6 +641,13 @@
       transition: transform .32s var(--e), background-color .22s ease, color .22s ease;
     }
 
+    @media (max-width: 620px) {
+      #glass-dock {
+        flex-wrap: wrap;
+        row-gap: 8px;
+      }
+    }
+
     @media (max-width: 540px) {
       #glass-dock .dock-circle-btn {
         width: 42px;
@@ -651,11 +658,6 @@
     #glass-dock #glass-dock-search svg {
       width: 22px;
       height: 22px;
-    }
-
-    #glass-dock #glass-dock-refresh svg {
-      width: 24px;
-      height: 24px;
     }
 
     #glass-dock.open #glass-dock-search {
@@ -709,60 +711,115 @@
       transform: translate(-50%, 0) scale(1);
     }
 
-    /* Glass Pull-to-Refresh Wrapper, Tooltip & Jelly Drop Hop */
-    .dock-refresh-wrap {
-      position: relative;
+    /* Glass Pull-to-Refresh Pill Button (Icon + "Pull to refresh" Label) */
+    #glass-dock #glass-dock-refresh {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-    }
-
-    #glass-dock-refresh {
+      gap: 9px;
+      height: 48px;
+      padding: 0 18px 0 13px;
+      border-radius: 99px;
+      flex: none;
+      white-space: nowrap;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
       touch-action: none;
       cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .36s var(--give), background-color .22s ease;
     }
 
-    #glass-dock-refresh:active {
+    @media (max-width: 540px) {
+      #glass-dock #glass-dock-refresh {
+        height: 42px;
+        padding: 0 14px 0 11px;
+        font-size: 13px;
+        gap: 7px;
+      }
+    }
+
+    #glass-dock #glass-dock-refresh:hover:not(:disabled) {
+      background: var(--glass-bg-strong);
+      transform: scale(1.03);
+    }
+
+    #glass-dock #glass-dock-refresh:active:not(:disabled) {
       cursor: grabbing;
+      transform: scale(0.97);
     }
 
-    #glass-dock-refresh:hover svg {
-      transform: rotate(7deg) scale(1.08);
+    #glass-dock #glass-dock-refresh:disabled {
+      cursor: default;
     }
 
-    #glass-dock-refresh[data-state="busy"] svg {
+    #glass-dock #glass-dock-refresh .refresh-drop {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: 50% 0;
+      transition: transform .62s cubic-bezier(.19, 1.7, .26, 1);
+      pointer-events: none;
+    }
+
+    #glass-dock #glass-dock-refresh svg {
+      width: 26px;
+      height: 26px;
+      flex: none;
+      transition: transform .35s var(--give);
+    }
+
+    #glass-dock #glass-dock-refresh:hover svg {
+      transform: rotate(7deg);
+    }
+
+    #glass-dock #glass-dock-refresh[data-state="busy"] svg {
       animation: glassHop 0.64s infinite;
+    }
+
+    #glass-dock #glass-dock-refresh .refresh-label-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 102px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    #glass-dock #glass-dock-refresh .refresh-label {
+      display: inline-block;
+    }
+
+    #glass-dock #glass-dock-refresh .refresh-rise {
+      animation: refreshRise 0.48s both;
+    }
+
+    @keyframes refreshRise {
+      0% {
+        opacity: 0;
+        filter: blur(3px);
+        transform: translateY(5px) scale(1.06, 0.78);
+      }
+      48% {
+        opacity: 1;
+        filter: none;
+        transform: translateY(-1px) scale(0.97, 1.09);
+      }
+      73% {
+        transform: scale(1.02, 0.97);
+      }
+      100% {
+        transform: none;
+      }
     }
 
     @keyframes glassHop {
       0%, 100% { transform: scale(1.14, 0.86); }
       50% { transform: translateY(-6px) scale(0.92, 1.12); }
-    }
-
-    .refresh-tooltip {
-      position: absolute;
-      bottom: calc(100% + 10px);
-      right: 0;
-      white-space: nowrap;
-      padding: 6px 12px;
-      border-radius: 99px;
-      font-size: 12px;
-      font-weight: 550;
-      color: var(--ink);
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid #ffffff;
-      box-shadow: var(--s);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(6px) scale(0.94);
-      transition: opacity .2s ease, transform .3s var(--e);
-    }
-
-    .refresh-tooltip[data-visible="true"] {
-      opacity: 1;
-      transform: translateY(0) scale(1);
     }
 
     /* =========================================
@@ -787,10 +844,16 @@
       font-weight: 520;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1120px) {
       .glass-message-branch {
         bottom: 92px;
         right: 16px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .glass-message-branch {
+        bottom: 140px;
       }
     }
 
@@ -1259,26 +1322,26 @@
       </svg>
     </button>
 
-    <!-- 4.3 Circular Glass Pull-to-Refresh Button -->
-    <div class="dock-refresh-wrap">
-      <span id="refresh-tooltip" class="refresh-tooltip" data-visible="false" aria-live="polite">
-        Pull to refresh
-      </span>
-      <button
-        type="button"
-        class="pill dock-circle-btn"
-        id="glass-dock-refresh"
-        aria-label="Pull to refresh"
-        aria-busy="false"
-        data-state="idle"
-        title="Click or pull down to refresh"
-      >
+    <!-- 4.3 Glass Pull-to-Refresh Pill Button (Icon + Label) -->
+    <button
+      type="button"
+      class="pill"
+      id="glass-dock-refresh"
+      aria-label="Pull to refresh"
+      aria-busy="false"
+      data-state="idle"
+      title="Click or pull down to refresh"
+    >
+      <span id="refresh-drop" class="refresh-drop">
         <svg class="jelly-svg" viewBox="0 0 40 40" aria-hidden="true">
           <path fill="#FF4769" d="M3 25C4 11 9 5 20 5S36 12 37 25C38 34 31 37 26 33Q24 31 22 34Q19 37 15 34Q13 31 10 33C4 36 1 38 3 25Z"/>
           <path stroke="#42152f" stroke-width="3.4" stroke-linecap="round" d="M15 18v3m10-3v3"/>
         </svg>
-      </button>
-    </div>
+      </span>
+      <span class="refresh-label-wrap" aria-live="polite">
+        <span id="refresh-label" class="refresh-label">Pull to refresh</span>
+      </span>
+    </button>
   </nav>
 
   <!-- 5. Bottom-Right: Glass Message Branch -->
@@ -1699,40 +1762,47 @@
          6. Glass Pull-to-Refresh Button
          ========================================= */
       const refreshBtn = document.getElementById('glass-dock-refresh');
-      const refreshTooltip = document.getElementById('refresh-tooltip');
+      const refreshDrop = document.getElementById('refresh-drop');
+      const refreshLabel = document.getElementById('refresh-label');
       const REFRESH_URL = 'https://urstrulysaida.github.io/Testing/';
 
       let runRefreshAction = null;
 
-      if (refreshBtn && refreshTooltip) {
+      if (refreshBtn && refreshDrop && refreshLabel) {
         let ptrStatus = 'idle';
         let ptrPull = 0;
         let ptrStartY = null;
         let ptrMoved = false;
+        let ptrLastKey = 'idle';
         let ptrTimer = null;
+
+        function renderRefreshLabel(nextKey, text) {
+          if (ptrLastKey === nextKey && refreshLabel.textContent === text) return;
+          ptrLastKey = nextKey;
+          refreshLabel.textContent = text;
+          refreshLabel.classList.remove('refresh-rise');
+          void refreshLabel.offsetWidth;
+          refreshLabel.classList.add('refresh-rise');
+        }
 
         function syncRefreshUI() {
           refreshBtn.setAttribute('data-state', ptrStatus);
           refreshBtn.setAttribute('aria-busy', String(ptrStatus === 'busy'));
           refreshBtn.disabled = ptrStatus === 'busy';
 
-          refreshBtn.style.transition = ptrPull ? 'none' : '';
-          refreshBtn.style.transform = ptrPull
-            ? 'translateY(' + ptrPull * 0.35 + 'px) scale(' + (1 - ptrPull * 0.0018) + ',' + (1 + ptrPull * 0.006) + ')'
+          refreshDrop.style.transition = ptrPull ? 'none' : '';
+          refreshDrop.style.transform = ptrPull
+            ? 'translateY(' + ptrPull * 0.38 + 'px) scale(' + (1 - ptrPull * 0.002) + ',' + (1 + ptrPull * 0.008) + ')'
             : '';
 
-          if (ptrStatus === 'busy') {
-            refreshTooltip.textContent = 'Refreshing…';
-            refreshTooltip.setAttribute('data-visible', 'true');
-          } else if (ptrPull >= 32) {
-            refreshTooltip.textContent = 'Release';
-            refreshTooltip.setAttribute('data-visible', 'true');
-          } else if (ptrPull > 6) {
-            refreshTooltip.textContent = 'Pull to refresh';
-            refreshTooltip.setAttribute('data-visible', 'true');
-          } else {
-            refreshTooltip.setAttribute('data-visible', 'false');
-          }
+          const nextKey = ptrPull >= 35.64 ? 'release' : ptrStatus;
+          const nextText =
+            ptrPull >= 35.64
+              ? 'Release'
+              : ptrStatus === 'busy'
+                ? 'Refreshing…'
+                : 'Pull to refresh';
+          renderRefreshLabel(nextKey, nextText);
         }
 
         function endRefreshDrag() {
@@ -1773,7 +1843,7 @@
           if (!e.isPrimary || ptrStartY === null) return;
           const d = Math.max(0, e.clientY - ptrStartY);
           if (Math.abs(e.clientY - ptrStartY) > 4) ptrMoved = true;
-          ptrPull = Math.min(54, d * 0.65);
+          ptrPull = Math.min(58, d * 0.66);
           syncRefreshUI();
         });
 
@@ -1781,7 +1851,7 @@
           if (!e.isPrimary || ptrStartY === null) return;
           const distance = e.clientY - ptrStartY;
           endRefreshDrag();
-          if (distance >= 48) {
+          if (distance >= 54) {
             ptrMoved = true;
             runRefresh();
           }
