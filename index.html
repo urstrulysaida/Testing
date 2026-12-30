@@ -8,84 +8,112 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Font: Josefin Sans (300–700) -->
+  <!-- Google Font: Josefin Sans (300–600) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Josefin Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================
-       Base Light Theme & Glassmorphism Surfaces
+       1. Unified Frosted Glass Design Tokens
        ========================================= */
+    :root {
+      --bg-canvas: #f8f8f9;
+      --ink: #18191d;
+      --muted: #646b75;
+      --accent: #067ad9;
+      --accent-soft: #e2f2ff;
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-bg-strong: rgba(255, 255, 255, 0.92);
+      --s: 0 9px 22px #2226300c, 0 2px 5px #2023310b, inset 0 1px 2px white;
+      --e: cubic-bezier(.22, .8, .2, 1);
+      --give: cubic-bezier(.2, 1.48, .33, 1);
+      --font-ui: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      --font-display: "Josefin Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
     body {
-      background: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #eef2ff 100%);
-      color: #1e293b;
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
     }
 
     .glass-surface {
-      background: rgba(255, 255, 255, 0.68);
+      background: var(--glass-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-color: rgba(255, 255, 255, 0.85);
-      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+      border: 1px solid #ffffff;
+      box-shadow: var(--s);
     }
 
-    /* =========================================
-       Shared Jelly Spring Pop Animation
-       ========================================= */
+    /* Monochrome chevrons & close icons only (never overrides colorful Jelly SVGs) */
+    .chevron-svg {
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    /* Spring / Jelly pop micro-animation for colorful SVG icons */
+    .jelly-svg {
+      display: block;
+      flex: none;
+      overflow: visible;
+      transform-origin: center;
+      transition: transform .36s var(--give);
+    }
+
     @keyframes jellyPop {
       0% { transform: scale(1, 1); }
-      28% { transform: scale(1.16, 0.84) rotate(-5deg); }
-      55% { transform: scale(0.92, 1.1) rotate(3deg); }
-      78% { transform: scale(1.04, 0.97) rotate(-1deg); }
+      30% { transform: scale(1.18, 0.84) rotate(-6deg); }
+      60% { transform: scale(0.92, 1.12) rotate(4deg); }
+      82% { transform: scale(1.04, 0.97) rotate(-1deg); }
       100% { transform: scale(1, 1) rotate(0deg); }
     }
 
     .jelly-pop {
-      animation: jellyPop 0.48s cubic-bezier(0.2, 1.48, 0.33, 1);
+      animation: jellyPop 0.48s var(--give);
     }
 
     /* =========================================
-       Floating Top-Left Glass Sidebar Navigation
+       2. Top-Left: Glass Sidebar Navigation
        ========================================= */
     .glass-sidebar-shell {
       position: fixed;
       top: 16px;
       left: 16px;
       z-index: 50;
-      --s: 0 9px 22px #2226300c, 0 2px 5px #2023310b, inset 0 1px 2px white;
-      --e: cubic-bezier(.22, .8, .2, 1);
-    }
-
-    .glass-sidebar-shell,
-    .glass-sidebar-shell * {
-      box-sizing: border-box;
     }
 
     #sidebar-open-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
+      width: 46px;
+      height: 46px;
+      padding: 0;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--glass-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       box-shadow: var(--s);
-      border: 1px solid #fff;
-      color: #18191d;
+      border: 1px solid #ffffff;
+      color: var(--ink);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
@@ -93,7 +121,11 @@
     }
 
     #sidebar-open-btn:hover {
-      background: rgba(255, 255, 255, 0.98);
+      background: var(--glass-bg-strong);
+    }
+
+    #sidebar-open-btn:hover .jelly-svg {
+      transform: scale(1.08) rotate(-4deg);
     }
 
     #sidebar-open-btn:active {
@@ -101,20 +133,14 @@
     }
 
     #sidebar-open-btn:focus-visible {
-      outline: 2px dashed #067ad9;
+      outline: 2px dashed var(--accent);
       outline-offset: 3px;
     }
 
     #sidebar-open-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 24px;
+      height: 24px;
       flex: none;
-      color: #646b75;
-      stroke: currentColor;
-      stroke-width: 2.1;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
     }
 
     .glass-sidebar-shell[data-open="true"] #sidebar-open-btn {
@@ -133,13 +159,13 @@
       width: 270px;
       max-width: calc(100vw - 32px);
       padding: 10px;
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--glass-bg-strong);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       box-shadow: var(--s);
-      border: 1px solid #fff;
+      border: 1px solid #ffffff;
       border-radius: 21px;
-      color: #18191d;
+      color: var(--ink);
       transform-origin: top left;
       opacity: 0;
       visibility: hidden;
@@ -172,7 +198,7 @@
       content: '';
       position: absolute;
       z-index: -1;
-      background: #e2f2ff;
+      background: var(--accent-soft);
       border-radius: 12px;
       left: var(--x, 0px);
       top: var(--y, 0px);
@@ -206,38 +232,40 @@
       background-color: #1117220a;
     }
 
+    .glass-sidebar-card button:hover .jelly-svg {
+      transform: scale(1.1) rotate(-4deg);
+    }
+
     .glass-sidebar-card button:active {
       scale: .94;
     }
 
     .glass-sidebar-card button:focus-visible {
-      outline: 2px dashed #067ad9;
+      outline: 2px dashed var(--accent);
       outline-offset: 2px;
     }
 
-    .glass-sidebar-card button[aria-pressed="true"],
-    .glass-sidebar-card button[aria-pressed="true"] svg {
-      color: #067ad9;
+    .glass-sidebar-card button[aria-pressed="true"] {
+      color: var(--accent);
     }
 
     .glass-sidebar-card button[aria-pressed="true"]:hover {
       background-color: transparent;
     }
 
-    .glass-sidebar-card svg {
-      width: 14px;
-      height: 14px;
+    .glass-sidebar-card button svg {
+      width: 18px;
+      height: 18px;
       flex: none;
-      color: #646b75;
-      stroke: currentColor;
-      stroke-width: 2.1;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
+    }
+
+    .glass-sidebar-card #sidebar-close-btn svg {
+      width: 22px;
+      height: 22px;
     }
 
     .glass-sidebar-card .lines {
-      border-left: 1px solid #eee;
+      border-left: 1px solid #eeeeee;
       padding: 9px;
       flex: 0 0 92px;
     }
@@ -252,983 +280,647 @@
     }
 
     /* =========================================
-       Floating Top-Right Jelly Hover Card
+       3. Top-Right: Glass Profile Hover Card
        ========================================= */
-    .juHoverCard {
-      --milk: #ffffff;
-      --pulp: #1b1b20;
-      --softFill: #91919e16;
-      --give: cubic-bezier(0.2, 1.48, 0.33, 1);
-      font: inherit;
+    .glass-hover-card {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
       font-size: 14px;
-      line-height: 1.32;
-      font-weight: 560;
-      letter-spacing: -0.025em;
-      color: var(--pulp);
+      font-weight: 550;
+      color: var(--ink);
+    }
+
+    .glass-hover-card .profile {
       position: relative;
-      max-width: 100%;
-      min-width: 0;
     }
 
-    .juHoverCard,
-    .juHoverCard * {
-      box-sizing: border-box;
-    }
-
-    .juHoverCard button {
-      font: inherit;
-      letter-spacing: inherit;
-      color: inherit;
-      background: transparent;
-      border: none;
-      margin: 0;
-      min-width: 0;
-      display: flex;
+    .glass-hover-card .trigger-pill {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 9px;
-      cursor: pointer;
-      min-height: 44px;
+      height: 46px;
       padding: 6px 15px 6px 7px;
       border-radius: 99px;
-      transition: transform 0.4s var(--give), background 0.2s, color 0.2s;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid #ffffff;
+      box-shadow: var(--s);
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
+      transition: transform .32s var(--e), background-color .22s ease;
     }
 
-    .juHoverCard button:active:not(:disabled) {
-      transform: scale(0.93, 0.86);
-      transition-duration: 0.1s;
+    .glass-hover-card .trigger-pill:hover {
+      background: var(--glass-bg-strong);
     }
 
-    .juHoverCard button:focus-visible {
-      outline: 2px dashed currentColor;
+    .glass-hover-card .trigger-pill:active {
+      transform: scale(.96);
+    }
+
+    .glass-hover-card .trigger-pill:focus-visible {
+      outline: 2px dashed var(--accent);
       outline-offset: 3px;
     }
 
-    .juHoverCard .jxFace {
-      border-radius: 23px;
-      background: var(--milk);
-      box-shadow: 0 4px 16px #16162a10, 0 1px 3px #16162a0a, inset 0 0 0 1px #22222b08;
+    .glass-hover-card .avatar {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #FF4769;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      flex: none;
+      transition: transform .44s var(--give);
     }
 
-    .juHoverCard .jxRow {
+    .glass-hover-card .trigger-pill[aria-expanded="true"] .avatar {
+      transform: rotate(-12deg) scale(1.12);
+    }
+
+    .glass-hover-card .handle-text {
+      max-width: 140px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 480px) {
+      .glass-hover-card .handle-text {
+        max-width: 108px;
+      }
+    }
+
+    .glass-hover-card .popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: min(252px, calc(100vw - 32px));
+      padding: 14px 16px;
+      border-radius: 21px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid #ffffff;
+      box-shadow: var(--s);
+      transform-origin: top right;
+      transition: opacity .2s ease, transform .36s var(--give), visibility .2s ease;
+    }
+
+    /* Upward hover bridge so cursor can move smoothly from pill to popover */
+    .glass-hover-card .popover::before {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      left: 0;
+      right: 0;
+      height: 14px;
+    }
+
+    .glass-hover-card .popover[aria-hidden="true"] {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px) scale(0.92);
+    }
+
+    .glass-hover-card .popover-row {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .juHoverCard .jxEnd {
+    .glass-hover-card .popover-user-svg {
+      width: 19px;
+      height: 19px;
+      flex: none;
+    }
+
+    .glass-hover-card .popover-link {
       margin-left: auto;
-    }
-
-    .juHoverCard .profile {
-      position: relative;
-    }
-
-    .juHoverCard .avatar {
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: #ff4769;
-      color: #ffffff;
-      letter-spacing: -0.04em;
-      width: 31px;
-      height: 31px;
-      font-size: 15px;
-      font-weight: 700;
-      flex: none;
-      transition: transform 0.44s var(--give);
-    }
-
-    .juHoverCard .label[aria-expanded="true"] .avatar {
-      transform: rotate(-12deg) scale(1.12);
-    }
-
-    /* Downward, right-aligned popover with upward hover bridge */
-    .juHoverCard .preview {
-      position: absolute;
-      top: calc(100% + 9px);
-      right: 0;
-      width: min(242px, 80vw);
-      padding: 12px 16px;
-      transform-origin: 100% 0%;
-      box-shadow: 0 12px 38px #16162a17, 0 2px 6px #16162a0d, inset 0 0 0 1px #22222b08;
-      background: var(--milk);
-      z-index: 8;
-      transition: opacity 0.17s, transform 0.34s var(--give), visibility 0.18s;
-      overflow-wrap: anywhere;
-    }
-
-    .juHoverCard .preview::after {
-      content: "";
-      position: absolute;
-      bottom: 100%;
-      height: 12px;
-      left: 0;
-      right: 0;
-    }
-
-    .juHoverCard .preview[aria-hidden="true"] {
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-5px) scale(0.86, 0.7);
-      pointer-events: none;
-    }
-
-    .juHoverCard .preview a {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      color: inherit;
-      border-radius: 8px;
-      padding: 2px;
-      transition: transform 0.3s var(--give);
-    }
-
-    .juHoverCard .preview a:hover {
-      transform: scale(1.12);
-    }
-
-    .juHoverCard .preview p {
-      margin: 6px 0 0;
-      font-size: 13px;
-      font-weight: 450;
-      line-height: 1.45;
-      opacity: 0.75;
-    }
-
-    /* =========================================
-       Unified Bottom-Center Navigation Dock
-       ========================================= */
-    .bottom-dock {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 40;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 12px;
-      max-width: calc(100vw - 24px);
-      pointer-events: none;
-    }
-
-    @media (max-width: 720px) {
-      .bottom-dock {
-        flex-wrap: wrap;
-        gap: 8px;
-        bottom: 16px;
-      }
-    }
-
-    /* =========================================
-       Jelly Command Search (Left of Bottom Dock)
-       ========================================= */
-    .juCommandSearch {
-      --inkAI: var(--jelly-ink, #1b1b21);
-      --baseAI: var(--jelly-fill, #ffffff);
-      --softAI: color-mix(in srgb, var(--inkAI) 5.5%, var(--baseAI));
-      --dimAI: color-mix(in srgb, var(--inkAI) 62%, var(--baseAI));
-      --bounceAI: cubic-bezier(0.19, 1.58, 0.33, 1);
-      display: inline-grid;
-      grid-template-columns: minmax(0, 1fr);
-      max-width: 100%;
-      position: relative;
-      letter-spacing: -0.024em;
-      text-align: left;
-      font-weight: 570;
-      font-size: 15px;
-      line-height: 1.25;
-      color: var(--inkAI);
-      pointer-events: auto;
-      flex: none;
-    }
-
-    .juCommandSearch *,
-    .juCommandSearch *::before,
-    .juCommandSearch *::after {
-      box-sizing: border-box;
-    }
-
-    .juCommandSearch .shell {
-      display: flex;
-      flex-direction: column-reverse;
-      width: 248px;
-      max-width: calc(100vw - 32px);
-      position: relative;
-      background: var(--baseAI);
-      color: inherit;
-      border-radius: 24px;
-      padding: 6px 10px;
-      box-shadow: 0 8px 24px #16162a12, 0 2px 6px #16162a0a, inset 0 0 0 1px #22222b08;
-      min-width: 0;
-    }
-
-    @media (max-width: 480px) {
-      .juCommandSearch .shell {
-        width: 210px;
-      }
-    }
-
-    .juCommandSearch button,
-    .juCommandSearch input {
-      font: inherit;
-      color: inherit;
-      letter-spacing: inherit;
-      min-width: 0;
-      outline-offset: 3px;
-    }
-
-    .juCommandSearch button {
-      cursor: pointer;
-      touch-action: manipulation;
       display: inline-flex;
-      justify-content: center;
       align-items: center;
-      gap: 6px;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      border: none;
-      background: none;
-      padding: 0;
-      transition: transform 0.29s var(--bounceAI), background-color 0.22s, color 0.22s;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      text-decoration: none;
+      transition: transform .34s var(--give), background-color .2s ease;
     }
 
-    .juCommandSearch button:focus-visible {
-      outline: 2px solid var(--dimAI);
+    .glass-hover-card .popover-link svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .glass-hover-card .popover-link:hover {
+      transform: scale(1.1);
+      background: #d3ebff;
+    }
+
+    .glass-hover-card .popover-link:focus-visible {
+      outline: 2px dashed var(--accent);
       outline-offset: 2px;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .juCommandSearch button:hover:not(:disabled) {
-        transform: scale(1.023);
-      }
+    .glass-hover-card .popover-bio {
+      margin: 8px 0 0;
+      font-size: 13px;
+      font-weight: 450;
+      color: var(--muted);
+      line-height: 1.45;
     }
 
-    .juCommandSearch button:active:not(:disabled) {
-      transform: scale(1.015, 0.91);
-      transition-duration: 105ms;
-      transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    /* =========================================
+       4. Main Center Stage & Search Highlights
+       ========================================= */
+    .main-stage {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 96px 24px 136px;
     }
 
-    .juCommandSearch button:disabled {
-      cursor: default;
+    .hero-name {
+      font-family: var(--font-display);
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--ink);
+      font-size: clamp(2rem, 4.6vw, 3.25rem);
+      line-height: 1.3;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      column-gap: 1.5rem;
+      row-gap: 0.5rem;
+      margin: 0;
+      user-select: none;
     }
 
-    .juCommandSearch svg {
-      display: block;
-      flex: none;
+    .section-card {
+      width: 100%;
+      max-width: 460px;
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
     }
 
-    .juCommandSearch .pop {
+    .section-icon-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      animation: CommandSearchRise 0.29s both;
-    }
-
-    .juCommandSearch .cut {
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      min-width: 0;
-    }
-
-    @keyframes CommandSearchRise {
-      0% { opacity: 0; filter: blur(4px); transform: translateY(3px) scale(1.02, 0.92); }
-      46% { opacity: 1; filter: blur(0); transform: translateY(-1px) scale(0.994, 1.045); }
-      72% { transform: translateY(0.4px) scale(1.01, 0.982); }
-      100% { transform: none; }
-    }
-
-    .juCommandSearch .bar {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding-left: 4px;
-      min-height: 32px;
-    }
-
-    .juCommandSearch input {
-      flex: 1;
-      outline: none;
-      border: none;
-      padding: 0;
-      background: none;
-      font-size: 14px;
-    }
-
-    .juCommandSearch input::placeholder {
-      color: var(--dimAI);
-    }
-
-    .juCommandSearch .bar:has(input:focus-visible) {
-      background: var(--softAI);
+      justify-content: center;
+      width: 60px;
+      height: 60px;
       border-radius: 18px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: var(--s);
+      border: 1px solid #ffffff;
+      margin-bottom: 18px;
     }
 
-    .juCommandSearch .bar:has(input:focus-visible) button {
-      background: var(--baseAI);
-    }
-
-    .juCommandSearch .bar button {
-      width: 32px;
-      height: 32px;
-      flex: none;
-      border-radius: 50%;
-      background: var(--softAI);
-    }
-
-    .juCommandSearch .bar button svg {
-      transition: transform 0.32s var(--bounceAI);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .juCommandSearch [data-open="false"] .bar button:hover svg {
-        transform: translate(-1.3px, 1px);
-      }
-    }
-
-    .juCommandSearch [data-open="false"] .bar button:active svg {
-      transform: translate(1px, 2px) scale(1.08, 0.81);
-    }
-
-    .juCommandSearch .drawer {
-      display: grid;
-      grid-template-rows: 0fr;
-      visibility: hidden;
-      opacity: 0;
-      transition: grid-template-rows 0.31s cubic-bezier(0.18, 0.91, 0.26, 1), opacity 0.2s, visibility 0s 0.31s;
-    }
-
-    .juCommandSearch [data-open="true"] .drawer {
-      grid-template-rows: 1fr;
-      visibility: visible;
-      opacity: 1;
-      transition-delay: 0s;
-    }
-
-    .juCommandSearch [role="listbox"] {
-      overflow: hidden;
-      min-height: 0;
-    }
-
-    .juCommandSearch [role="option"] {
-      width: 100%;
-      padding: 6px 12px;
-      justify-content: flex-start;
-      border-radius: 18px;
-      font-size: 13px;
-    }
-
-    .juCommandSearch [role="option"]:last-child {
-      margin-bottom: 5px;
-    }
-
-    .juCommandSearch [role="option"]::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      flex: none;
-      background: #9977ff;
-      border-radius: 50%;
-      opacity: 0;
-      transition: opacity 0.18s ease;
-    }
-
-    .juCommandSearch [aria-selected="true"] {
-      background: var(--softAI);
-    }
-
-    .juCommandSearch [aria-selected="true"]::before {
-      opacity: 1;
-    }
-
-    .juCommandSearch small {
-      display: block;
-      padding: 7px 9px;
-      font-size: 12.5px;
-      font-weight: 510;
-      color: var(--dimAI);
-      letter-spacing: -0.014em;
-      line-height: 1.3;
+    .section-icon-badge svg {
+      width: 36px;
+      height: 36px;
     }
 
     .search-highlight {
-      background: rgba(151, 122, 255, 0.22);
-      color: #4c1d95;
+      background: var(--accent-soft);
+      color: var(--accent);
       border-radius: 4px;
       padding: 0 3px;
     }
 
     /* =========================================
-       Jelly Breadcrumb Navigation Widget
+       5. Bottom-Center: Unified Glass Floating Dock
        ========================================= */
-    .juBreadcrumb {
-      --milk: #ffffff;
-      --pulp: #1b1b20;
-      --softFill: #91919e16;
-      --give: cubic-bezier(0.2, 1.48, 0.33, 1);
-      font: inherit;
-      font-size: 14px;
-      line-height: 1.32;
-      font-weight: 560;
-      letter-spacing: -0.025em;
-      color: var(--pulp);
-      position: relative;
-      display: flex;
-      justify-content: center;
-      pointer-events: none;
-      flex: none;
-    }
-
-    .juBreadcrumb,
-    .juBreadcrumb * {
-      box-sizing: border-box;
-    }
-
-    .juBreadcrumb button {
-      font: inherit;
-      letter-spacing: inherit;
-      color: inherit;
-      background: transparent;
-      border: none;
-      margin: 0;
-      min-width: 0;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      min-height: 34px;
-      border-radius: 99px;
-      transition: transform 0.4s var(--give), background 0.2s, color 0.2s;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
-
-    .juBreadcrumb button:active:not(:disabled) {
-      transform: scale(0.93, 0.86);
-      transition-duration: 0.1s;
-    }
-
-    .juBreadcrumb button:focus-visible {
-      outline: 2px dashed currentColor;
-      outline-offset: 3px;
-    }
-
-    .juBreadcrumb button:hover:not(:disabled) {
-      background-color: var(--softFill);
-    }
-
-    .juBreadcrumb .jxFace {
-      display: flex;
-      flex-direction: column-reverse;
-      pointer-events: auto;
-      border-radius: 23px;
-      background: var(--milk);
-      box-shadow: 0 8px 24px #16162a12, 0 2px 6px #16162a0a, inset 0 0 0 1px #22222b08;
-      padding: 5px 9px;
-      max-width: 100%;
-      min-width: 0;
-      transition: width 0.45s cubic-bezier(0.2, 1.36, 0.32, 1), background 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .juBreadcrumb .jxIn {
-      animation: BreadcrumbIn 0.46s both;
-    }
-
-    .juBreadcrumb .jxCut {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
-    }
-
-    @keyframes BreadcrumbIn {
-      0% { opacity: 0; filter: blur(3px); transform: translateY(4px) scale(0.87, 0.72); }
-      42% { opacity: 1; filter: none; transform: translateY(-1px) scale(1.025, 1.06); }
-      72% { transform: scale(1, 0.98); }
-      100% { transform: none; }
-    }
-
-    .juBreadcrumb .trail {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .juBreadcrumb .trail #crumb-home-btn,
-    .juBreadcrumb .trail #crumb-more-btn {
-      width: 34px;
-      height: 34px;
-      flex: none;
-    }
-
-    .juBreadcrumb .trail .crumb-slot {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex: none;
-      min-width: 34px;
-      min-height: 34px;
-    }
-
-    .juBreadcrumb .trail .crumb-icon-btn {
-      display: none;
-      width: 34px;
-      height: 34px;
-      flex: none;
-      align-items: center;
-      justify-content: center;
-      border-radius: 99px;
-      transform-origin: center;
-    }
-
-    .juBreadcrumb .trail .crumb-icon-btn.is-current {
-      display: inline-flex;
-    }
-
-    .juBreadcrumb .trail i {
-      font-style: normal;
-      opacity: 0.3;
-      font-size: 13px;
-      user-select: none;
-    }
-
-    .juBreadcrumb .trail [aria-expanded="true"] {
-      background: var(--softFill);
-    }
-
-    .juBreadcrumb .jxExpand {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transition: grid-template-rows 0.38s cubic-bezier(0.21, 0.91, 0.29, 1), opacity 0.21s;
-    }
-
-    .juBreadcrumb .jxExpand[data-open="true"] {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-
-    .juBreadcrumb .jxExpand > div {
-      overflow: hidden;
-      min-height: 0;
-    }
-
-    .juBreadcrumb .jxExpand[data-open="false"] > div {
-      visibility: hidden;
-      transition: visibility 0.3s;
-    }
-
-    .juBreadcrumb .step {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      width: 100%;
-      min-height: 34px;
-      padding: 0 11px;
-      border-radius: 99px;
-      font-size: 13px;
-      gap: 8px;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.4s var(--give), background 0.2s, color 0.2s;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
-
-    .juBreadcrumb .step:active {
-      transform: scale(0.96, 0.9);
-      transition-duration: 0.1s;
-    }
-
-    .juBreadcrumb .step:last-child {
-      margin-bottom: 6px;
-    }
-
-    .juBreadcrumb .step[aria-current="page"] {
-      color: #399fff;
-      background: #399fff14;
-    }
-
-    .juBreadcrumb .step:hover {
-      background: #399fff1a;
-    }
-
-    .juBreadcrumb [data-open="true"] .step {
-      animation: CrumbEnter 0.35s var(--give) backwards;
-    }
-
-    @keyframes CrumbEnter {
-      from { opacity: 0; transform: translateX(-7px); }
-    }
-
-    /* =========================================
-       Jelly Pull to Refresh Button
-       ========================================= */
-    .juPullToRefresh {
-      --snap: cubic-bezier(0.22, 1.55, 0.34, 1);
-      --text: #191920;
-      --bg: #ffffff;
-      display: inline-grid;
-      position: relative;
-      color: var(--text);
-      letter-spacing: -0.025em;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.2;
-      pointer-events: auto;
-      flex: none;
-    }
-
-    .juPullToRefresh,
-    .juPullToRefresh * {
-      box-sizing: border-box;
-    }
-
-    .juPullToRefresh button.shell {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      gap: 9px;
-      padding: 8px 15px;
-      min-height: 44px;
-      min-width: 176px;
-      border: 0;
-      border-radius: 32px;
-      background: var(--bg);
-      color: var(--text);
-      box-shadow: 0 8px 24px #16162a12, 0 2px 6px #16162a0a, inset 0 0 0 1px #22222b08;
-      font: inherit;
-      letter-spacing: inherit;
-      cursor: grab;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: none;
-      transition: transform 0.48s var(--snap), background-color 0.23s, color 0.23s;
-    }
-
-    @media (max-width: 480px) {
-      .juPullToRefresh button.shell {
-        min-width: 148px;
-        padding: 7px 12px;
-        font-size: 13px;
-      }
-    }
-
-    .juPullToRefresh button.shell:focus-visible {
-      outline: 2px solid var(--text);
-      outline-offset: 3px;
-    }
-
-    .juPullToRefresh button.shell:hover:not(:disabled) {
-      transform: scale(1.035);
-    }
-
-    .juPullToRefresh button.shell:active:not(:disabled) {
-      transform: scale(0.98);
-      cursor: grabbing;
-      transition-duration: 90ms;
-    }
-
-    .juPullToRefresh button.shell:disabled {
-      cursor: default;
-    }
-
-    .juPullToRefresh svg {
-      flex: none;
-      display: block;
-    }
-
-    .juPullToRefresh .drop {
-      transform-origin: 50% 0%;
-      transition: transform 0.62s cubic-bezier(0.19, 1.7, 0.26, 1);
-      pointer-events: none;
-    }
-
-    .juPullToRefresh .shell:hover svg {
-      rotate: 7deg;
-      transition: rotate 0.35s var(--snap);
-    }
-
-    .juPullToRefresh [data-state="busy"] svg {
-      animation: PullToRefreshhop 0.64s infinite;
-    }
-
-    .juPullToRefresh [data-state="ok"] svg {
-      animation: PullToRefreshrise 0.5s;
-    }
-
-    .juPullToRefresh .rise {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-      animation: PullToRefreshrise 0.53s both;
-    }
-
-    @keyframes PullToRefreshrise {
-      0% { opacity: 0; filter: blur(3px); transform: translateY(5px) scale(1.06, 0.78); }
-      48% { opacity: 1; filter: none; transform: translateY(-1px) scale(0.97, 1.09); }
-      73% { transform: scale(1.02, 0.97); }
-      100% { transform: none; }
-    }
-
-    @keyframes PullToRefreshhop {
-      0%, 100% { transform: scale(1.14, 0.86); }
-      50% { transform: translateY(-8px) scale(0.92, 1.12); }
-    }
-
-    /* =========================================
-       Floating Bottom-Right Jelly Message Branch
-       ========================================= */
-    .message-branch-dock {
+    #glass-dock {
       position: fixed;
-      bottom: 24px;
-      right: 16px;
-      z-index: 40;
-      max-width: calc(100vw - 32px);
-    }
-
-    @media (min-width: 640px) {
-      .message-branch-dock {
-        right: 24px;
-      }
-    }
-
-    /* Prevent overlap with bottom-center dock on narrower screens */
-    @media (max-width: 1200px) {
-      .message-branch-dock {
-        bottom: 88px;
-        right: 16px;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .message-branch-dock {
-        bottom: 136px;
-        right: 16px;
-      }
-    }
-
-    .juMessageBranch {
-      --milk: var(--jelly-fill, #ffffff);
-      --pulp: var(--jelly-ink, #1b1b20);
-      --softFill: #91919e16;
-      --give: cubic-bezier(0.2, 1.48, 0.33, 1);
-      font: inherit;
-      font-size: 14px;
-      line-height: 1.32;
-      font-weight: 560;
-      letter-spacing: -0.025em;
-      color: var(--pulp);
-      position: relative;
-      width: 254px;
-      max-width: calc(100vw - 32px);
-      min-width: 0;
-    }
-
-    .juMessageBranch,
-    .juMessageBranch * {
-      box-sizing: border-box;
-    }
-
-    .juMessageBranch button {
-      font: inherit;
-      letter-spacing: inherit;
-      color: inherit;
-      background: transparent;
-      border: none;
-      margin: 0;
-      min-width: 0;
-      padding: 0;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
+      max-width: calc(100vw - 20px);
+      color: var(--ink);
+    }
+
+    #glass-dock .pill {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--s);
+      border: 1px solid #ffffff;
+      border-radius: 40px;
+      padding: 4px;
+    }
+
+    #glass-dock .track {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      isolation: isolate;
+      gap: 0;
+    }
+
+    #glass-dock .track::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      background: #ffffff;
+      box-shadow: var(--s);
+      border-radius: 30px;
+      left: var(--x, 0px);
+      top: var(--y, 0px);
+      width: var(--w, 0px);
+      height: var(--h, 0px);
+      transition: .42s var(--e);
+    }
+
+    #glass-dock button,
+    #glass-dock input {
+      font: inherit;
+      color: inherit;
+      border: 0;
+      background: none;
+      min-width: 0;
+    }
+
+    #glass-dock .track button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 56px;
+      padding: 7px 6px;
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 560;
+      line-height: 1.1;
+      white-space: nowrap;
       cursor: pointer;
-      min-height: 34px;
-      border-radius: 99px;
-      transition: transform 0.4s var(--give), background 0.17s, color 0.2s;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
+      transition: .32s var(--e);
     }
 
-    .juMessageBranch button:active:not(:disabled) {
-      transform: scale(0.93, 0.86);
-      transition-duration: 0.1s;
+    @media (max-width: 540px) {
+      #glass-dock {
+        gap: 6px;
+        bottom: 16px;
+      }
+      #glass-dock .track button {
+        width: 44px;
+        padding: 6px 3px;
+        font-size: 9px;
+      }
     }
 
-    .juMessageBranch button:disabled {
-      cursor: default;
-      opacity: 0.56;
-    }
-
-    .juMessageBranch button:focus-visible {
-      outline: 2px dashed currentColor;
-      outline-offset: 3px;
-    }
-
-    .juMessageBranch button:hover:not(:disabled) {
-      background-color: var(--softFill);
-    }
-
-    .juMessageBranch .jxFace {
-      border-radius: 23px;
-      background: var(--milk);
-      box-shadow: 0 8px 24px #16162a12, 0 2px 6px #16162a0a, inset 0 0 0 1px #22222b08;
-      padding: 13px 14px 6px;
-    }
-
-    .juMessageBranch .jxIcon {
-      padding: 0;
-      width: 34px;
+    #glass-dock .track button svg {
+      width: 20px;
+      height: 20px;
       flex: none;
     }
 
-    .juMessageBranch .jxIn {
-      animation: MessageBranchIn 0.46s both;
+    #glass-dock button:hover {
+      background-color: #1117220a;
     }
 
-    .juMessageBranch .jxNum {
-      font-variant-numeric: tabular-nums;
+    #glass-dock button:hover .jelly-svg {
+      transform: scale(1.12) translateY(-1px);
+    }
+
+    #glass-dock button:active {
+      scale: .94;
+    }
+
+    #glass-dock button:focus-visible {
+      outline: 2px dashed var(--accent);
+      outline-offset: 2px;
+    }
+
+    #glass-dock .track button[aria-pressed="true"] {
+      color: var(--accent);
+    }
+
+    #glass-dock .track button[aria-pressed="true"]:hover {
+      background-color: transparent;
+    }
+
+    /* Circular Glass Action Buttons (Search & Pull-to-Refresh) */
+    #glass-dock .dock-circle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border-radius: 50%;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: transform .32s var(--e), background-color .22s ease, color .22s ease;
+    }
+
+    @media (max-width: 540px) {
+      #glass-dock .dock-circle-btn {
+        width: 42px;
+        height: 42px;
+      }
+    }
+
+    #glass-dock #glass-dock-search svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    #glass-dock #glass-dock-refresh svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    #glass-dock.open #glass-dock-search {
+      color: var(--accent);
+      background: #ffffff;
+    }
+
+    /* Slide-Up Frosted Glass Search Bar (with purple Jelly Search SVG inside) */
+    #glass-dock .dock-search-bar {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      width: min(360px, calc(100vw - 24px));
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 16px;
+      border-radius: 40px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid #ffffff;
+      box-shadow: var(--s);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 14px) scale(0.96);
+      transition: transform .42s var(--e), opacity .26s ease;
+    }
+
+    #glass-dock .dock-search-bar svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+    }
+
+    #glass-dock .dock-search-bar input {
+      flex: 1;
+      font-size: 13.5px;
+      font-weight: 500;
+      outline: none;
+      padding: 2px 0;
+    }
+
+    #glass-dock .dock-search-bar input::placeholder {
+      color: var(--muted);
+    }
+
+    #glass-dock.open .dock-search-bar {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    /* Glass Pull-to-Refresh Wrapper, Tooltip & Jelly Drop Hop */
+    .dock-refresh-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #glass-dock-refresh {
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #glass-dock-refresh:active {
+      cursor: grabbing;
+    }
+
+    #glass-dock-refresh:hover svg {
+      transform: rotate(7deg) scale(1.08);
+    }
+
+    #glass-dock-refresh[data-state="busy"] svg {
+      animation: glassHop 0.64s infinite;
+    }
+
+    @keyframes glassHop {
+      0%, 100% { transform: scale(1.14, 0.86); }
+      50% { transform: translateY(-6px) scale(0.92, 1.12); }
+    }
+
+    .refresh-tooltip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      right: 0;
       white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 99px;
       font-size: 12px;
-      min-width: 42px;
-      text-align: center;
-      display: grid;
-      place-items: center;
+      font-weight: 550;
+      color: var(--ink);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid #ffffff;
+      box-shadow: var(--s);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px) scale(0.94);
+      transition: opacity .2s ease, transform .3s var(--e);
     }
 
-    @keyframes MessageBranchIn {
-      0% { opacity: 0; filter: blur(3px); transform: translateY(4px) scale(0.87, 0.72); }
-      42% { opacity: 1; filter: none; transform: translateY(-1px) scale(1.025, 1.06); }
-      72% { transform: scale(1, 0.98); }
-      100% { transform: none; }
+    .refresh-tooltip[data-visible="true"] {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
-    .juMessageBranch .bubble {
-      touch-action: pan-y;
+    /* =========================================
+       6. Bottom-Right: Glass Message Branch
+       ========================================= */
+    .glass-message-branch {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 40;
+      width: 244px;
+      max-width: calc(100vw - 32px);
+      border-radius: 21px;
+      padding: 12px 14px 8px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid #ffffff;
+      box-shadow: var(--s);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 520;
+    }
+
+    @media (max-width: 960px) {
+      .glass-message-branch {
+        bottom: 92px;
+        right: 16px;
+      }
+    }
+
+    .glass-message-branch .bubble {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      min-height: 48px;
+      padding: 2px 2px 6px;
+      line-height: 1.42;
       cursor: grab;
       user-select: none;
       -webkit-user-select: none;
-      line-height: 20px;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
+      touch-action: pan-y;
       transform-origin: 50% 100%;
-      transition: transform 0.5s var(--give);
-      padding: 5px 2px;
-      min-height: 54px;
+      transition: transform .42s var(--e);
     }
 
-    .juMessageBranch .bubble:hover {
-      color: color-mix(in srgb, currentColor 85%, #399fff);
-    }
-
-    .juMessageBranch .bubble:active {
-      transition: none;
+    .glass-message-branch .bubble:active {
       cursor: grabbing;
+      transition: none;
     }
 
-    .juMessageBranch .bubble > span:first-child {
-      display: flex;
+    .glass-message-branch .msg-icon {
+      width: 20px;
+      height: 20px;
       flex: none;
-      padding-top: 1px;
+      margin-top: 1px;
     }
 
-    .juMessageBranch .reply-icon {
-      transition: transform 0.4s var(--give);
+    .glass-message-branch .bubble:hover .msg-icon {
+      transform: scale(1.12) rotate(-7deg);
     }
 
-    .juMessageBranch .bubble:hover .reply-icon {
-      transform: scale(1.14) rotate(-10deg);
-    }
-
-    .juMessageBranch .bubble .copy {
+    .glass-message-branch .copy {
       min-width: 0;
       overflow-wrap: anywhere;
-      animation: MessageBranchslide 0.47s var(--give);
+      animation: msgSlide .38s var(--e);
     }
 
-    @keyframes MessageBranchslide {
+    @keyframes msgSlide {
       from {
         opacity: 0;
-        filter: blur(3px);
-        transform: translateX(var(--shift, 21px)) scale(0.93, 0.85);
+        transform: translateX(var(--shift, 18px));
       }
     }
 
-    .juMessageBranch .pager {
+    .glass-message-branch .pager {
       display: flex;
-      justify-content: center;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      gap: 6px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(24, 25, 29, 0.06);
     }
 
-    .juMessageBranch .pager button {
-      font-size: 19px;
+    .glass-message-branch .pager button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: background-color .2s ease, color .2s ease, transform .25s var(--e);
     }
 
-    .juMessageBranch .pager button svg {
-      transition: transform 0.35s var(--give);
+    .glass-message-branch .pager button:hover:not(:disabled) {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
-    .juMessageBranch .pager button:first-child:hover:not(:disabled) svg {
-      transform: translateX(-2px);
+    .glass-message-branch .pager button:active:not(:disabled) {
+      transform: scale(.9);
     }
 
-    .juMessageBranch .pager button:last-child:hover:not(:disabled) svg {
-      transform: translateX(2px);
+    .glass-message-branch .pager button:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+
+    .glass-message-branch .pager button:focus-visible {
+      outline: 2px dashed var(--accent);
+      outline-offset: 2px;
+    }
+
+    .glass-message-branch .pager svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .glass-message-branch .counter {
+      font-size: 12px;
+      font-weight: 550;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 38px;
+      text-align: center;
     }
 
     /* =========================================
-       Reduced Motion Accessibility
+       7. Reduced Motion Accessibility
        ========================================= */
     @media (prefers-reduced-motion: reduce) {
-      .jelly-pop,
-      .glass-sidebar-shell,
-      .glass-sidebar-shell *,
-      .glass-sidebar-shell *::before,
-      .juHoverCard,
-      .juHoverCard *,
-      .juCommandSearch,
-      .juCommandSearch *,
-      .juCommandSearch *::before,
-      .juCommandSearch *::after,
-      .juBreadcrumb,
-      .juBreadcrumb *,
-      .juPullToRefresh,
-      .juPullToRefresh *,
-      .juMessageBranch,
-      .juMessageBranch *,
-      .juMessageBranch *::before,
-      .juMessageBranch *::after {
+      *,
+      *::before,
+      *::after {
         animation: none !important;
         transition: none !important;
       }
     }
   </style>
 </head>
-<body class="min-h-screen font-sans antialiased selection:bg-indigo-200 selection:text-indigo-900 overflow-x-hidden">
+<body class="selection:bg-sky-100 selection:text-sky-900">
 
-  <!-- Soft Ambient Blurred Pastel Blobs -->
-  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
-    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-sky-200/35 blur-3xl"></div>
-    <div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-violet-200/35 blur-3xl"></div>
-    <div class="absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-emerald-200/30 blur-3xl"></div>
+  <!-- Subtle Ambient Pastel Glow Blobs (Sky, Violet, Emerald) -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-28 -left-24 w-[28rem] h-[28rem] rounded-full bg-sky-200/25 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-28 w-[26rem] h-[26rem] rounded-full bg-violet-200/25 blur-3xl"></div>
+    <div class="absolute -bottom-28 left-1/3 w-[24rem] h-[24rem] rounded-full bg-emerald-200/20 blur-3xl"></div>
   </div>
 
-  <!-- 1. Floating Top-Left Glass Sidebar Navigation -->
+  <!-- 1. Top-Left: Glass Sidebar Navigation -->
   <div id="glass-sidebar-shell" class="glass-sidebar-shell" data-open="false">
-    <!-- Collapsed Pill Button -->
     <button
       id="sidebar-open-btn"
       type="button"
@@ -1236,65 +928,91 @@
       aria-expanded="false"
       title="Toggle Sidebar"
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect width="18" height="18" x="3" y="3" rx="2" />
-        <path d="M9 3v18" />
+      <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+        <g>
+          <rect x="-11" y="-9.25" width="22" height="18.5" rx="5.1" fill="#977AFF"/>
+          <rect x="-8.4" y="-6.65" width="5" height="13.3" rx="2.2" fill="white"/>
+          <rect x="-1" y="-6.65" width="9.4" height="13.3" rx="2.35" fill="white"/>
+        </g>
       </svg>
     </button>
 
-    <!-- Expanded Glass Sidebar Card -->
     <aside class="glass-sidebar-card" aria-label="Sidebar Navigation">
       <div class="track" id="glass-nav">
         <button type="button" id="sidebar-close-btn" aria-label="Collapse sidebar">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect width="18" height="18" x="3" y="3" rx="2" />
-            <path d="M9 3v18" />
+          <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+            <g>
+              <rect x="-11" y="-9.25" width="22" height="18.5" rx="5.1" fill="#977AFF"/>
+              <rect x="-8.4" y="-6.65" width="5" height="13.3" rx="2.2" fill="white"/>
+              <rect x="-1" y="-6.65" width="9.4" height="13.3" rx="2.35" fill="white"/>
+            </g>
           </svg>
         </button>
 
         <button type="button" class="sidebar-link" data-sidebar-link="home" aria-pressed="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
-            <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+            <g>
+              <path fill="#339CFF" d="M-10-1.12C-10-4.18-8.76-5.17-6.44-6.97L-3.77-9Q0-11.92 3.77-9L6.44-6.97C8.76-5.17 10-4.18 10-1.12V3.53Q10 9.64 4.2 9.64H-4.2Q-10 9.64-10 3.53Z"/>
+              <path fill="white" d="M-3.42 10V5.54C-3.42.8 3.42.8 3.42 5.54V10Z"/>
+            </g>
           </svg>
           Home
         </button>
 
         <button type="button" class="sidebar-link" data-sidebar-link="profile" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-            <circle cx="12" cy="7" r="4" />
+          <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+            <g>
+              <circle cx="0" cy="-5.69" r="5.22" fill="#977AFF"/>
+              <path fill="#977AFF" d="M-9.56 7.33C-9.56 2.98-4.69 1.19 0 1.19S9.56 2.98 9.56 7.33Q9.56 10.37 5.84 10.37H-5.84Q-9.56 10.37-9.56 7.33Z"/>
+            </g>
           </svg>
           Profile
         </button>
 
         <button type="button" class="sidebar-link" data-sidebar-link="email" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect width="20" height="16" x="2" y="4" rx="2" />
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+            <g fill="#22CA91">
+              <path d="M0-8.38C9.39-8.38 10.98-7.42 10.98 0S9.39 8.38 0 8.38S-10.98 7.42-10.98 0S-9.39-8.38 0-8.38Z"/>
+              <path d="M-7-3.55C-1.18 1.69 1.18 1.69 7-3.55" stroke="white" stroke-width="2.08" stroke-linecap="round" fill="none"/>
+            </g>
           </svg>
           Email
         </button>
 
         <button type="button" class="sidebar-link" data-sidebar-link="tag" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
-            <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+          <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+            <g>
+              <path fill="#FF602D" d="M-10-5Q-10-10-5-10H-.82Q1-10 2.4-8.6L9.25-1.74Q11.68.68 9.08 3.28L3.28 9.08Q.68 11.68-1.74 9.25L-8.6 2.4Q-10 1-10-.82Z"/>
+              <circle cx="-4.37" cy="-4.37" r="2.24" fill="white"/>
+            </g>
           </svg>
           Tag
         </button>
 
         <button type="button" class="sidebar-link" data-sidebar-link="links" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+            <g>
+              <g transform="rotate(41)">
+                <path d="M-6.12 3.05V-4.41A6.12 6.12 0 0 1 6.12-4.41V5.89A4.5 4.5 0 0 1-2.88 5.89V-4.56A2.85 2.85 0 0 1 2.82-4.56V4.44" stroke="#48B5FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </g>
+            </g>
           </svg>
           Links
         </button>
 
         <button type="button" class="sidebar-link" data-sidebar-link="folder" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+          <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+            <g>
+              <path fill="#FFC544" d="M-10.43 5V-5.64Q-10.43-9-7.05-9H-3.8Q-2.15-9-.9-7.52L.22-6.35H6.9Q10.43-6.35 10.43-2.9V5Q10.43 8.75 6.6 8.75H-6.6Q-10.43 8.75-10.43 5"/>
+              <g>
+                <rect x="-8.68" y="-4.83" width="17.36" height="11.4" rx="2.41" fill="#FFFFFF"/>
+                <path d="M-5.3-1.4H3.3M-5.3 1.4H-.7" fill="none" stroke="#FFC544" stroke-width="1.27" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <path fill="#FFC544" d="M-10.76 0Q-10.94-2.86-7.46-2.86H7.46Q10.94-2.86 10.76 0L10.39 5.02Q10.13 8.9 6.3 8.9H-6.3Q-10.13 8.9-10.39 5.02Z"/>
+              <g opacity=".48">
+                <path d="M-7.7-1.5H7.7" fill="none" stroke="white" stroke-width="1.39" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
           </svg>
           Folder
         </button>
@@ -1308,104 +1026,106 @@
     </aside>
   </div>
 
-  <!-- 2. Floating Top-Right Jelly Hover Card -->
-  <div class="fixed top-4 right-4 z-50">
-    <div class="juHoverCard">
-      <div id="hover-card-root" class="profile">
-        <button
-          id="hover-card-trigger"
-          type="button"
-          class="jxFace label"
-          aria-expanded="false"
-        >
-          <span class="avatar">S</span>
-          <span>@Shaik Saida Vali</span>
-        </button>
-
-        <div id="hover-card-preview" class="preview jxFace" aria-hidden="true">
-          <div class="jxRow">
-            <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none;overflow:visible">
-              <circle cx="0" cy="-5.69" r="5.22" fill="#977AFF" />
-              <path fill="#977AFF" d="M-9.56 7.33C-9.56 2.98-4.69 1.19 0 1.19S9.56 2.98 9.56 7.33Q9.56 10.37 5.84 10.37H-5.84Q-9.56 10.37-9.56 7.33Z" />
-            </svg>
-            <span>Shaik Saida Vali</span>
-            <a
-              id="hover-card-link"
-              href="https://www.linkedin.com/in/shaiksaidavali/"
-              class="jxEnd"
-              aria-label="Visit Shaik Saida Vali on LinkedIn"
-              target="_blank"
-              rel="noopener noreferrer"
-              tabindex="-1"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none;overflow:visible">
-                <path d="M1-8.5H8.5V-1M8.2-8.2L-1 1" fill="none" stroke="#339CFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M4.5 2.5V5.8Q4.5 8.5 1.8 8.5H-5.8Q-8.5 8.5-8.5 5.8V-1.8Q-8.5-4.5-5.8-4.5H-2.5" fill="none" stroke="#339CFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-          </div>
-          <p>Connect With Me</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Collapsible Sidebar Backdrop -->
+  <!-- Sidebar Translucent Backdrop -->
   <div
     id="sidebar-backdrop"
     class="fixed inset-0 z-40 bg-slate-900/10 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300"
   ></div>
 
-  <!-- 3. Main Portfolio Canvas -->
-  <main class="min-h-screen flex flex-col items-center justify-center px-6 pt-20 pb-28">
-    <!-- Default Home Section: Centered Horizontal Name -->
+  <!-- 2. Top-Right: Glass Profile Hover Card -->
+  <div id="hover-card-shell" class="glass-hover-card">
+    <div id="hover-card-root" class="profile">
+      <button
+        id="hover-card-trigger"
+        type="button"
+        class="trigger-pill"
+        aria-expanded="false"
+      >
+        <span class="avatar">S</span>
+        <span class="handle-text">@Shaik Saida Vali</span>
+      </button>
+
+      <div id="hover-card-preview" class="popover" aria-hidden="true">
+        <div class="popover-row">
+          <svg class="jelly-svg popover-user-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+            <g>
+              <circle cx="0" cy="-5.69" r="5.22" fill="#977AFF"/>
+              <path fill="#977AFF" d="M-9.56 7.33C-9.56 2.98-4.69 1.19 0 1.19S9.56 2.98 9.56 7.33Q9.56 10.37 5.84 10.37H-5.84Q-9.56 10.37-9.56 7.33Z"/>
+            </g>
+          </svg>
+          <span>Shaik Saida Vali</span>
+          <a
+            id="hover-card-link"
+            href="https://www.linkedin.com/in/shaiksaidavali/"
+            class="popover-link"
+            aria-label="Visit Shaik Saida Vali on LinkedIn"
+            target="_blank"
+            rel="noopener noreferrer"
+            tabindex="-1"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="#339CFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h6v6"/>
+              <path d="M10 14 21 3"/>
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            </svg>
+          </a>
+        </div>
+        <p class="popover-bio">Connect With Me</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Main Center Stage -->
+  <main class="main-stage">
+    <!-- Default Home Section: Minimalist Horizontal Name -->
     <section
       id="home-stage"
       aria-label="Home"
-      class="w-full max-w-4xl mx-auto text-center my-auto px-4 transition-opacity duration-300 opacity-100"
+      class="w-full max-w-4xl mx-auto text-center transition-opacity duration-300 opacity-100"
     >
-      <h1 class="flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-8 gap-y-2 uppercase font-light text-2xl sm:text-4xl md:text-5xl tracking-[0.24em] text-slate-800 select-none">
+      <h1 class="hero-name">
         <span>SHAIK</span>
         <span>SAIDA</span>
         <span>VALI</span>
       </h1>
     </section>
 
-    <!-- Other Sections Empty-State Canvas -->
+    <!-- Other Portfolio Sections: Frosted Glass Card -->
     <section
       id="canvas-stage"
-      class="hidden text-center max-w-md mx-auto transition-opacity duration-200 my-auto opacity-0"
+      class="hidden glass-surface section-card mx-auto transition-opacity duration-200 opacity-0"
     >
-      <p id="canvas-kicker" class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400 mb-3">
-        Student Portfolio
+      <div id="canvas-icon-badge" class="section-icon-badge" aria-hidden="true"></div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#646b75] mb-2">
+        STUDENT PORTFOLIO
       </p>
-      <h2 id="canvas-title" class="text-3xl sm:text-4xl font-light tracking-tight text-slate-800 mb-3">
+      <h2 id="canvas-title" class="font-display text-3xl sm:text-4xl font-light tracking-tight text-[#18191d] mb-2.5">
         Profile
       </h2>
-      <p id="canvas-subtitle" class="text-sm sm:text-base text-slate-400 font-light">
+      <p id="canvas-subtitle" class="text-sm text-[#646b75] leading-relaxed">
         Ready for your student profile.
       </p>
     </section>
 
-    <!-- Dedicated Live Search Results Stage (Shows ONLY matching searched data) -->
+    <!-- Live Full-Website Search Stage (Shows ONLY matching results while searching) -->
     <section
       id="search-stage"
       aria-label="Search Results"
-      class="hidden w-full max-w-2xl mx-auto my-auto transition-opacity duration-200 opacity-0"
+      class="hidden w-full max-w-2xl mx-auto transition-opacity duration-200 opacity-0"
     >
       <div class="flex flex-wrap items-center justify-between gap-3 mb-5 px-1">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-violet-500 mb-1">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#067ad9] mb-1">
             Search Results
           </p>
-          <h2 id="search-stage-heading" class="text-xl sm:text-2xl font-light text-slate-800">
+          <h2 id="search-stage-heading" class="font-display text-xl sm:text-2xl font-normal text-[#18191d]">
             Showing results
           </h2>
         </div>
         <button
           id="search-clear-btn"
           type="button"
-          class="glass-surface border rounded-full px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-slate-600 hover:bg-white/90 hover:text-slate-900 transition-colors cursor-pointer"
+          class="glass-surface rounded-full px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-[#646b75] hover:text-[#067ad9] transition-colors cursor-pointer"
         >
           Clear Search
         </button>
@@ -1415,343 +1135,245 @@
 
       <div
         id="search-empty"
-        class="hidden glass-surface border rounded-2xl p-8 text-center"
+        class="hidden glass-surface rounded-3xl p-8 text-center"
       >
-        <p class="text-base font-medium text-slate-700 mb-1">No matches found</p>
-        <p class="text-sm text-slate-400 font-light">
+        <p class="text-base font-medium text-[#18191d] mb-1">No matches found</p>
+        <p class="text-sm text-[#646b75]">
           Try searching for Profile, Email, Tag, Links, Folder, LinkedIn, or Messages.
         </p>
       </div>
     </section>
   </main>
 
-  <!-- 4. Unified Fixed Bottom-Center Navigation Dock (Command Search + Breadcrumb + Pull to Refresh) -->
-  <div class="bottom-dock" role="navigation" aria-label="Bottom Navigation Dock">
-    <!-- Left Widget: Jelly Command Search -->
-    <div class="juCommandSearch">
-      <div id="cmd-shell" class="shell" data-open="false">
-        <div class="bar">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="21"
-            height="21"
-            aria-hidden="true"
-            data-color="#977AFF"
-            viewBox="-12 -12 24 24"
-            style="overflow:visible"
-          >
-            <g>
-              <path
-                d="M3.46 3.46 8.12 8.12"
-                fill="none"
-                stroke="#977AFF"
-                stroke-width="5.05"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <circle cx="-1.98" cy="-1.98" r="8.87" fill="#977AFF" />
-              <g opacity=".48">
-                <circle cx="-1.98" cy="-1.98" r="5.4" fill="white" />
-              </g>
-              <path
-                d="M-5-2.2Q-4.8-4.5-2.38-5"
-                fill="none"
-                stroke="white"
-                stroke-width="1.65"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
+  <!-- 4. Bottom-Center: Unified Glass Floating Dock -->
+  <nav id="glass-dock" aria-label="Glass Floating Dock">
+    <!-- Slide-Up Frosted Glass Search Bar -->
+    <div class="dock-search-bar">
+      <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+        <g>
+          <path d="M3.46 3.46 8.12 8.12" fill="none" stroke="#977AFF" stroke-width="5.05" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="-1.98" cy="-1.98" r="8.87" fill="#977AFF"/>
+          <g opacity=".48">
+            <circle cx="-1.98" cy="-1.98" r="5.4" fill="white"/>
+          </g>
+          <path d="M-5-2.2Q-4.8-4.5-2.38-5" fill="none" stroke="white" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+      <input
+        id="glass-dock-search-input"
+        type="search"
+        placeholder="Search portfolio..."
+        aria-label="Search portfolio"
+      />
+    </div>
+
+    <!-- 4.1 Glass Nav Pill (6 Sections + Sliding White Active Pill) -->
+    <div class="pill track" id="glass-dock-nav">
+      <button type="button" data-dock-link="home" aria-pressed="true">
+        <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+          <g>
+            <path fill="#339CFF" d="M-10-1.12C-10-4.18-8.76-5.17-6.44-6.97L-3.77-9Q0-11.92 3.77-9L6.44-6.97C8.76-5.17 10-4.18 10-1.12V3.53Q10 9.64 4.2 9.64H-4.2Q-10 9.64-10 3.53Z"/>
+            <path fill="white" d="M-3.42 10V5.54C-3.42.8 3.42.8 3.42 5.54V10Z"/>
+          </g>
+        </svg>
+        Home
+      </button>
+
+      <button type="button" data-dock-link="profile" aria-pressed="false">
+        <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+          <g>
+            <circle cx="0" cy="-5.69" r="5.22" fill="#977AFF"/>
+            <path fill="#977AFF" d="M-9.56 7.33C-9.56 2.98-4.69 1.19 0 1.19S9.56 2.98 9.56 7.33Q9.56 10.37 5.84 10.37H-5.84Q-9.56 10.37-9.56 7.33Z"/>
+          </g>
+        </svg>
+        Profile
+      </button>
+
+      <button type="button" data-dock-link="email" aria-pressed="false">
+        <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+          <g fill="#22CA91">
+            <path d="M0-8.38C9.39-8.38 10.98-7.42 10.98 0S9.39 8.38 0 8.38S-10.98 7.42-10.98 0S-9.39-8.38 0-8.38Z"/>
+            <path d="M-7-3.55C-1.18 1.69 1.18 1.69 7-3.55" stroke="white" stroke-width="2.08" stroke-linecap="round" fill="none"/>
+          </g>
+        </svg>
+        Email
+      </button>
+
+      <button type="button" data-dock-link="tag" aria-pressed="false">
+        <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+          <g>
+            <path fill="#FF602D" d="M-10-5Q-10-10-5-10H-.82Q1-10 2.4-8.6L9.25-1.74Q11.68.68 9.08 3.28L3.28 9.08Q.68 11.68-1.74 9.25L-8.6 2.4Q-10 1-10-.82Z"/>
+            <circle cx="-4.37" cy="-4.37" r="2.24" fill="white"/>
+          </g>
+        </svg>
+        Tag
+      </button>
+
+      <button type="button" data-dock-link="links" aria-pressed="false">
+        <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+          <g>
+            <g transform="rotate(41)">
+              <path d="M-6.12 3.05V-4.41A6.12 6.12 0 0 1 6.12-4.41V5.89A4.5 4.5 0 0 1-2.88 5.89V-4.56A2.85 2.85 0 0 1 2.82-4.56V4.44" stroke="#48B5FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             </g>
-          </svg>
+          </g>
+        </svg>
+        Links
+      </button>
 
-          <input
-            id="cmd-input"
-            type="text"
-            value=""
-            placeholder="Search website..."
-            aria-label="Search website"
-            role="combobox"
-            aria-controls="cmd-listbox"
-            aria-expanded="false"
-            aria-autocomplete="list"
-          />
-
-          <button
-            id="cmd-toggle-btn"
-            type="button"
-            aria-label="Open search"
-          >
-            <span id="cmd-toggle-pop" class="pop">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                aria-hidden="true"
-                viewBox="-12 -12 24 24"
-                style="overflow:visible"
-              >
-                <g>
-                  <path
-                    d="M9-7.6V-2Q9 2.65 4 2.65H-8.7"
-                    stroke="currentColor"
-                    stroke-width="3.95"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    fill="none"
-                  />
-                  <path
-                    d="M-2.95-3.1L-8.7 2.65-2.95 8.4"
-                    stroke="currentColor"
-                    stroke-width="3.95"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    fill="none"
-                  />
-                </g>
-              </svg>
-            </span>
-          </button>
-        </div>
-
-        <div class="drawer">
-          <div id="cmd-listbox" role="listbox" aria-label="Search actions" aria-hidden="true"></div>
-        </div>
-      </div>
+      <button type="button" data-dock-link="folder" aria-pressed="false">
+        <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+          <g>
+            <path fill="#FFC544" d="M-10.43 5V-5.64Q-10.43-9-7.05-9H-3.8Q-2.15-9-.9-7.52L.22-6.35H6.9Q10.43-6.35 10.43-2.9V5Q10.43 8.75 6.6 8.75H-6.6Q-10.43 8.75-10.43 5"/>
+            <g>
+              <rect x="-8.68" y="-4.83" width="17.36" height="11.4" rx="2.41" fill="#FFFFFF"/>
+              <path d="M-5.3-1.4H3.3M-5.3 1.4H-.7" fill="none" stroke="#FFC544" stroke-width="1.27" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <path fill="#FFC544" d="M-10.76 0Q-10.94-2.86-7.46-2.86H7.46Q10.94-2.86 10.76 0L10.39 5.02Q10.13 8.9 6.3 8.9H-6.3Q-10.13 8.9-10.39 5.02Z"/>
+            <g opacity=".48">
+              <path d="M-7.7-1.5H7.7" fill="none" stroke="white" stroke-width="1.39" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </svg>
+        Folder
+      </button>
     </div>
 
-    <!-- Center Widget: Jelly Breadcrumb -->
-    <div class="juBreadcrumb" aria-label="Breadcrumb Navigation">
-      <div id="jelly-face" class="jxFace">
-        <!-- Trail Row -->
-        <div class="trail">
-          <!-- Home Button -->
-          <button id="crumb-home-btn" aria-label="Home" type="button">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true">
-              <path fill="#339CFF" d="M-10-1.12C-10-4.18-8.76-5.17-6.44-6.97L-3.77-9Q0-11.92 3.77-9L6.44-6.97C8.76-5.17 10-4.18 10-1.12V3.53Q10 9.64 4.2 9.64H-4.2Q-10 9.64-10 3.53Z" />
-              <path fill="#FFFFFF" d="M-3.42 10V5.54C-3.42.8 3.42.8 3.42 5.54V10Z" />
-            </svg>
-          </button>
+    <!-- 4.2 Circular Glass Search Button -->
+    <button
+      type="button"
+      class="pill dock-circle-btn"
+      id="glass-dock-search"
+      aria-label="Toggle search"
+      aria-expanded="false"
+      title="Search (Ctrl+K)"
+    >
+      <svg id="dock-search-icon" class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+        <g>
+          <path d="M3.46 3.46 8.12 8.12" fill="none" stroke="#977AFF" stroke-width="5.05" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="-1.98" cy="-1.98" r="8.87" fill="#977AFF"/>
+          <g opacity=".48">
+            <circle cx="-1.98" cy="-1.98" r="5.4" fill="white"/>
+          </g>
+          <path d="M-5-2.2Q-4.8-4.5-2.38-5" fill="none" stroke="white" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </button>
 
-          <i>/</i>
-
-          <!-- Three-Dots Expand Button -->
-          <button id="crumb-more-btn" type="button" aria-label="Show sections" aria-expanded="false">
-            <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="#339CFF" aria-hidden="true">
-              <circle cx="5.5" cy="12" r="2.2" />
-              <circle cx="12" cy="12" r="2.2" />
-              <circle cx="18.5" cy="12" r="2.2" />
-            </svg>
-          </button>
-
-          <i>/</i>
-
-          <!-- Active Section Icon Slot -->
-          <div id="crumb-icon-slot" class="crumb-slot">
-            <!-- Profile (#977AFF) -->
-            <button aria-label="Profile" type="button" class="crumb-icon-btn is-current jxIn" data-crumb-icon="profile" aria-expanded="false">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true">
-                <circle cx="0" cy="-5.69" r="5.22" fill="#977AFF" />
-                <path fill="#977AFF" d="M-9.56 7.33C-9.56 2.98-4.69 1.19 0 1.19S9.56 2.98 9.56 7.33Q9.56 10.37 5.84 10.37H-5.84Q-9.56 10.37-9.56 7.33Z" />
-              </svg>
-            </button>
-
-            <!-- Email (#22CA91) -->
-            <button aria-label="Email" type="button" class="crumb-icon-btn" data-crumb-icon="email" aria-expanded="false">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true">
-                <path fill="#22CA91" d="M0-8.38C9.39-8.38 10.98-7.42 10.98 0S9.39 8.38 0 8.38S-10.98 7.42-10.98 0S-9.39-8.38 0-8.38Z" />
-                <path d="M-7-3.55C-1.18 1.69 1.18 1.69 7-3.55" stroke="#FFFFFF" stroke-width="2.08" stroke-linecap="round" fill="none" />
-              </svg>
-            </button>
-
-            <!-- Tag (#FF602D) -->
-            <button aria-label="Tag" type="button" class="crumb-icon-btn" data-crumb-icon="tag" aria-expanded="false">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true">
-                <path fill="#FF602D" d="M-10-5Q-10-10-5-10H-.82Q1-10 2.4-8.6L9.25-1.74Q11.68.68 9.08 3.28L3.28 9.08Q.68 11.68-1.74 9.25L-8.6 2.4Q-10 1-10-.82Z" />
-                <circle cx="-4.37" cy="-4.37" r="2.24" fill="#FFFFFF" />
-              </svg>
-            </button>
-
-            <!-- Links (#48B5FF) -->
-            <button aria-label="Links" type="button" class="crumb-icon-btn" data-crumb-icon="links" aria-expanded="false">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true">
-                <g transform="rotate(41)">
-                  <path d="M-6.12 3.05V-4.41A6.12 6.12 0 0 1 6.12-4.41V5.89A4.5 4.5 0 0 1-2.88 5.89V-4.56A2.85 2.85 0 0 1 2.82-4.56V4.44" stroke="#48B5FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-                </g>
-              </svg>
-            </button>
-
-            <!-- Folder (#FFC544) -->
-            <button aria-label="Folder" type="button" class="crumb-icon-btn" data-crumb-icon="folder" aria-expanded="false">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true">
-                <path fill="#FFC544" d="M-10.43 5V-5.64Q-10.43-9-7.05-9H-3.8Q-2.15-9-.9-7.52L.22-6.35H6.9Q10.43-6.35 10.43-2.9V5Q10.43 8.75 6.6 8.75H-6.6Q-10.43 8.75-10.43 5" />
-                <rect x="-8.68" y="-4.83" width="17.36" height="11.4" rx="2.41" fill="#FFFFFF" />
-                <path d="M-5.3-1.4H3.3M-5.3 1.4H-.7" fill="none" stroke="#FFC544" stroke-width="1.27" stroke-linecap="round" />
-                <path fill="#FFC544" d="M-10.76 0Q-10.94-2.86-7.46-2.86H7.46Q10.94-2.86 10.76 0L10.39 5.02Q10.13 8.9 6.3 8.9H-6.3Q-10.13 8.9-10.39 5.02Z" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Upward Expandable Staggered Dropdown -->
-        <div id="jelly-expand" class="jxExpand" data-open="false" aria-hidden="true">
-          <div>
-            <!-- Step 0: Profile -->
-            <button type="button" class="step" data-step="profile" tabindex="-1" style="padding-left:10px;animation-delay:0ms" aria-current="page">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none">
-                <circle cx="0" cy="-5.69" r="5.22" fill="#977AFF" />
-                <path fill="#977AFF" d="M-9.56 7.33C-9.56 2.98-4.69 1.19 0 1.19S9.56 2.98 9.56 7.33Q9.56 10.37 5.84 10.37H-5.84Q-9.56 10.37-9.56 7.33Z" />
-              </svg>
-              <span class="jxCut">Profile</span>
-            </button>
-
-            <!-- Step 1: Email -->
-            <button type="button" class="step" data-step="email" tabindex="-1" style="padding-left:20px;animation-delay:42ms">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none">
-                <path fill="#22CA91" d="M0-8.38C9.39-8.38 10.98-7.42 10.98 0S9.39 8.38 0 8.38S-10.98 7.42-10.98 0S-9.39-8.38 0-8.38Z" />
-                <path d="M-7-3.55C-1.18 1.69 1.18 1.69 7-3.55" stroke="#FFFFFF" stroke-width="2.08" stroke-linecap="round" fill="none" />
-              </svg>
-              <span class="jxCut">Email</span>
-            </button>
-
-            <!-- Step 2: Tag -->
-            <button type="button" class="step" data-step="tag" tabindex="-1" style="padding-left:30px;animation-delay:84ms">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none">
-                <path fill="#FF602D" d="M-10-5Q-10-10-5-10H-.82Q1-10 2.4-8.6L9.25-1.74Q11.68.68 9.08 3.28L3.28 9.08Q.68 11.68-1.74 9.25L-8.6 2.4Q-10 1-10-.82Z" />
-                <circle cx="-4.37" cy="-4.37" r="2.24" fill="#FFFFFF" />
-              </svg>
-              <span class="jxCut">Tag</span>
-            </button>
-
-            <!-- Step 3: Links -->
-            <button type="button" class="step" data-step="links" tabindex="-1" style="padding-left:40px;animation-delay:126ms">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none">
-                <g transform="rotate(41)">
-                  <path d="M-6.12 3.05V-4.41A6.12 6.12 0 0 1 6.12-4.41V5.89A4.5 4.5 0 0 1-2.88 5.89V-4.56A2.85 2.85 0 0 1 2.82-4.56V4.44" stroke="#48B5FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-                </g>
-              </svg>
-              <span class="jxCut">Links</span>
-            </button>
-
-            <!-- Step 4: Folder -->
-            <button type="button" class="step" data-step="folder" tabindex="-1" style="padding-left:50px;animation-delay:168ms">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none">
-                <path fill="#FFC544" d="M-10.43 5V-5.64Q-10.43-9-7.05-9H-3.8Q-2.15-9-.9-7.52L.22-6.35H6.9Q10.43-6.35 10.43-2.9V5Q10.43 8.75 6.6 8.75H-6.6Q-10.43 8.75-10.43 5" />
-                <rect x="-8.68" y="-4.83" width="17.36" height="11.4" rx="2.41" fill="#FFFFFF" />
-                <path fill="#FFC544" d="M-10.76 0Q-10.94-2.86-7.46-2.86H7.46Q10.94-2.86 10.76 0L10.39 5.02Q10.13 8.9 6.3 8.9H-6.3Q-10.13 8.9-10.39 5.02Z" />
-              </svg>
-              <span class="jxCut">Folder</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Right Widget: Jelly Pull to Refresh Button -->
-    <div class="juPullToRefresh">
+    <!-- 4.3 Circular Glass Pull-to-Refresh Button -->
+    <div class="dock-refresh-wrap">
+      <span id="refresh-tooltip" class="refresh-tooltip" data-visible="false" aria-live="polite">
+        Pull to refresh
+      </span>
       <button
-        id="ptr-btn"
         type="button"
-        class="shell"
+        class="pill dock-circle-btn"
+        id="glass-dock-refresh"
         aria-label="Pull to refresh"
         aria-busy="false"
         data-state="idle"
+        title="Click or pull down to refresh"
       >
-        <span id="ptr-drop" class="drop">
-          <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true">
-            <path
-              fill="#FF4769"
-              d="M3 25C4 11 9 5 20 5S36 12 37 25C38 34 31 37 26 33Q24 31 22 34Q19 37 15 34Q13 31 10 33C4 36 1 38 3 25Z"
-            />
-            <path
-              stroke="#42152f"
-              stroke-width="3.4"
-              stroke-linecap="round"
-              d="M15 18v3m10-3v3"
-            />
-          </svg>
-        </span>
-        <span aria-live="polite" style="width:104px;text-align:center;">
-          <span id="ptr-label" class="rise">Pull to refresh</span>
-        </span>
+        <svg class="jelly-svg" viewBox="0 0 40 40" aria-hidden="true">
+          <path fill="#FF4769" d="M3 25C4 11 9 5 20 5S36 12 37 25C38 34 31 37 26 33Q24 31 22 34Q19 37 15 34Q13 31 10 33C4 36 1 38 3 25Z"/>
+          <path stroke="#42152f" stroke-width="3.4" stroke-linecap="round" d="M15 18v3m10-3v3"/>
+        </svg>
       </button>
     </div>
-  </div>
+  </nav>
 
-  <!-- 5. Floating Bottom-Right Jelly Message Branch -->
-  <div class="message-branch-dock">
-    <div class="juMessageBranch" aria-label="Message Branch">
-      <div class="jxFace">
-        <div id="mb-bubble" class="bubble">
-          <span>
-            <svg class="reply-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="-12 -12 24 24" aria-hidden="true">
-              <path fill="#339CFF" d="M-1.5-8.5C-7.2-8.5-10.8-4.7-10.8-.2C-10.8 2.4-9.5 4.7-7.4 6.2L-8.8 9.8C-9 10.4-8.4 10.9-7.8 10.6L-3.4 8.5C-2.8 8.6-2.2 8.7-1.5 8.7C4.2 8.7 10.5 5 10.5-.2C10.5-4.7 4.2-8.5-1.5-8.5Z" />
-              <path d="M-2.2-2.6L-5.4.1L-2.2 2.8M-4.8.1H2.4C4.2.1 5.2 1.1 5.2 2.7" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
-          <span id="mb-copy" class="copy" aria-live="polite" style="--shift:21px">
-            Try a softer blue for the selected state.
-          </span>
-        </div>
-
-        <div class="pager">
-          <button
-            id="mb-prev"
-            type="button"
-            class="jxIcon"
-            aria-label="Previous response"
-            disabled
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-              <path
-                d="M10 4 6 8l4 4"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2.3"
-              />
-            </svg>
-          </button>
-
-          <span id="mb-num" class="jxNum jxIn">1 / 3</span>
-
-          <button
-            id="mb-next"
-            type="button"
-            class="jxIcon"
-            aria-label="Next response"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-              <path
-                d="m6 4 4 4-4 4"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2.3"
-              />
-            </svg>
-          </button>
-        </div>
-      </div>
+  <!-- 5. Bottom-Right: Glass Message Branch -->
+  <aside id="glass-message-branch" class="glass-message-branch" aria-label="Message Branch">
+    <div id="mb-bubble" class="bubble">
+      <svg class="jelly-svg msg-icon" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+        <path fill="#339CFF" d="M0-9.5C5.8-9.5 10.5-5.4 10.5-.4C10.5 4.6 5.8 8.7 0 8.7C-1.5 8.7-2.9 8.4-4.2 7.9L-9.2 10L-7.7 5.6C-9.5 4-10.5 1.9-10.5-.4C-10.5-5.4-5.8-9.5 0-9.5Z"/>
+        <circle cx="-4" cy="-0.4" r="1.4" fill="white"/>
+        <circle cx="0" cy="-0.4" r="1.4" fill="white"/>
+        <circle cx="4" cy="-0.4" r="1.4" fill="white"/>
+      </svg>
+      <span id="mb-copy" class="copy" aria-live="polite" style="--shift:18px">
+        Try a softer blue for the selected state.
+      </span>
     </div>
-  </div>
+
+    <div class="pager">
+      <button id="mb-prev" type="button" aria-label="Previous message" disabled>
+        <svg class="chevron-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+
+      <span id="mb-num" class="counter">1 / 3</span>
+
+      <button id="mb-next" type="button" aria-label="Next message">
+        <svg class="chevron-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+  </aside>
 
   <!-- Single Clean Application Script -->
   <script>
     (function () {
       'use strict';
 
-      // Shared helper to trigger a spring jelly pop animation on any element
-      function playJellyPop(el) {
+      /* Helper to trigger the subtle spring/jelly pop animation on any SVG */
+      function popIcon(el) {
         if (!el) return;
-        el.classList.remove('jelly-pop');
-        void el.offsetWidth;
-        el.classList.add('jelly-pop');
+        const svg = el.tagName === 'svg' ? el : el.querySelector('svg');
+        if (!svg) return;
+        svg.classList.remove('jelly-pop');
+        void svg.offsetWidth;
+        svg.classList.add('jelly-pop');
       }
 
       /* =========================================
-         1. Glass Sidebar Navigation Logic
+         1. Section Metadata & Colorful Jelly Icons
+         ========================================= */
+      const sectionMeta = {
+        home: {
+          title: 'Home',
+          subtitle: 'Ready for your content.',
+          icon: '<svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible"><g><path fill="#339CFF" d="M-10-1.12C-10-4.18-8.76-5.17-6.44-6.97L-3.77-9Q0-11.92 3.77-9L6.44-6.97C8.76-5.17 10-4.18 10-1.12V3.53Q10 9.64 4.2 9.64H-4.2Q-10 9.64-10 3.53Z"/><path fill="white" d="M-3.42 10V5.54C-3.42.8 3.42.8 3.42 5.54V10Z"/></g></svg>',
+        },
+        profile: {
+          title: 'Profile',
+          subtitle: 'Ready for your student profile.',
+          icon: '<svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible"><g><circle cx="0" cy="-5.69" r="5.22" fill="#977AFF"/><path fill="#977AFF" d="M-9.56 7.33C-9.56 2.98-4.69 1.19 0 1.19S9.56 2.98 9.56 7.33Q9.56 10.37 5.84 10.37H-5.84Q-9.56 10.37-9.56 7.33Z"/></g></svg>',
+        },
+        email: {
+          title: 'Email',
+          subtitle: 'Ready for your contact details.',
+          icon: '<svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible"><g fill="#22CA91"><path d="M0-8.38C9.39-8.38 10.98-7.42 10.98 0S9.39 8.38 0 8.38S-10.98 7.42-10.98 0S-9.39-8.38 0-8.38Z"/><path d="M-7-3.55C-1.18 1.69 1.18 1.69 7-3.55" stroke="white" stroke-width="2.08" stroke-linecap="round" fill="none"/></g></svg>',
+        },
+        tag: {
+          title: 'Tag',
+          subtitle: 'Ready for your skills and project tags.',
+          icon: '<svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible"><g><path fill="#FF602D" d="M-10-5Q-10-10-5-10H-.82Q1-10 2.4-8.6L9.25-1.74Q11.68.68 9.08 3.28L3.28 9.08Q.68 11.68-1.74 9.25L-8.6 2.4Q-10 1-10-.82Z"/><circle cx="-4.37" cy="-4.37" r="2.24" fill="white"/></g></svg>',
+        },
+        links: {
+          title: 'Links',
+          subtitle: 'Ready for your social and project links.',
+          icon: '<svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible"><g><g transform="rotate(41)"><path d="M-6.12 3.05V-4.41A6.12 6.12 0 0 1 6.12-4.41V5.89A4.5 4.5 0 0 1-2.88 5.89V-4.56A2.85 2.85 0 0 1 2.82-4.56V4.44" stroke="#48B5FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g></svg>',
+        },
+        folder: {
+          title: 'Folder',
+          subtitle: 'Ready for your documents and project folders.',
+          icon: '<svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible"><g><path fill="#FFC544" d="M-10.43 5V-5.64Q-10.43-9-7.05-9H-3.8Q-2.15-9-.9-7.52L.22-6.35H6.9Q10.43-6.35 10.43-2.9V5Q10.43 8.75 6.6 8.75H-6.6Q-10.43 8.75-10.43 5"/><g><rect x="-8.68" y="-4.83" width="17.36" height="11.4" rx="2.41" fill="#FFFFFF"/><path d="M-5.3-1.4H3.3M-5.3 1.4H-.7" fill="none" stroke="#FFC544" stroke-width="1.27" stroke-linecap="round" stroke-linejoin="round"/></g><path fill="#FFC544" d="M-10.76 0Q-10.94-2.86-7.46-2.86H7.46Q10.94-2.86 10.76 0L10.39 5.02Q10.13 8.9 6.3 8.9H-6.3Q-10.13 8.9-10.39 5.02Z"/><g opacity=".48"><path d="M-7.7-1.5H7.7" fill="none" stroke="white" stroke-width="1.39" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>',
+        },
+      };
+
+      const sidebarLineWidths = {
+        home: ['82%', '56%', '70%'],
+        profile: ['92%', '64%', '78%'],
+        email: ['68%', '90%', '50%'],
+        tag: ['76%', '58%', '88%'],
+        links: ['94%', '74%', '60%'],
+        folder: ['88%', '62%', '84%'],
+      };
+
+      /* =========================================
+         2. DOM References & State
          ========================================= */
       const glassSidebarShell = document.getElementById('glass-sidebar-shell');
       const sidebarOpenBtn = document.getElementById('sidebar-open-btn');
@@ -1763,19 +1385,36 @@
         : [];
       const glassBars = Array.from(document.querySelectorAll('#glass-lines i'));
 
-      const sidebarLineWidths = {
-        home: ['82%', '56%', '70%'],
-        profile: ['92%', '64%', '78%'],
-        email: ['68%', '90%', '50%'],
-        tag: ['76%', '58%', '88%'],
-        links: ['94%', '74%', '60%'],
-        folder: ['88%', '62%', '84%'],
-      };
+      const glassDock = document.getElementById('glass-dock');
+      const glassDockNav = document.getElementById('glass-dock-nav');
+      const glassDockTabs = glassDockNav
+        ? Array.from(glassDockNav.querySelectorAll('button[data-dock-link]'))
+        : [];
+      const glassDockSearchBtn = document.getElementById('glass-dock-search');
+      const dockSearchIcon = document.getElementById('dock-search-icon');
+      const glassDockSearchInput = document.getElementById('glass-dock-search-input');
 
+      const homeStage = document.getElementById('home-stage');
+      const canvasStage = document.getElementById('canvas-stage');
+      const canvasIconBadge = document.getElementById('canvas-icon-badge');
+      const canvasTitle = document.getElementById('canvas-title');
+      const canvasSubtitle = document.getElementById('canvas-subtitle');
+
+      const searchStage = document.getElementById('search-stage');
+      const searchStageHeading = document.getElementById('search-stage-heading');
+      const searchResultsGrid = document.getElementById('search-results-grid');
+      const searchEmpty = document.getElementById('search-empty');
+      const searchClearBtn = document.getElementById('search-clear-btn');
+
+      let activeSection = 'home';
       let sidebarOpen = false;
       let sidebarCloseTimer = null;
+      let stageTimer = null;
 
-      function updateGlassIndicator(key) {
+      /* =========================================
+         3. Sliding Pill Synchronization
+         ========================================= */
+      function updateSidebarIndicator(key) {
         if (!glassNav) return;
         const activeBtn =
           sidebarLinks.find((b) => b.dataset.sidebarLink === key) || sidebarLinks[0];
@@ -1796,6 +1435,22 @@
         });
       }
 
+      function updateDockIndicator(key) {
+        if (!glassDockNav) return;
+        const activeTab =
+          glassDockTabs.find((b) => b.dataset.dockLink === key) || glassDockTabs[0];
+        if (!activeTab) return;
+
+        glassDockTabs.forEach((b) =>
+          b.setAttribute('aria-pressed', String(b === activeTab))
+        );
+
+        glassDockNav.style.setProperty('--x', activeTab.offsetLeft + 'px');
+        glassDockNav.style.setProperty('--y', activeTab.offsetTop + 'px');
+        glassDockNav.style.setProperty('--w', activeTab.offsetWidth + 'px');
+        glassDockNav.style.setProperty('--h', activeTab.offsetHeight + 'px');
+      }
+
       function setSidebar(open) {
         clearTimeout(sidebarCloseTimer);
         sidebarOpen = open;
@@ -1812,116 +1467,8 @@
           sidebarBackdrop.classList.toggle('pointer-events-auto', open);
         }
         if (open) {
-          requestAnimationFrame(() => updateGlassIndicator(activeSection));
+          requestAnimationFrame(() => updateSidebarIndicator(activeSection));
         }
-      }
-
-      if (sidebarOpenBtn) {
-        sidebarOpenBtn.addEventListener('click', () => setSidebar(true));
-      }
-
-      if (sidebarCloseBtn) {
-        sidebarCloseBtn.addEventListener('click', () => setSidebar(false));
-      }
-
-      if (sidebarBackdrop) {
-        sidebarBackdrop.addEventListener('click', () => {
-          if (sidebarOpen) setSidebar(false);
-        });
-      }
-
-      /* =========================================
-         2. Main Canvas & Section Switching
-         ========================================= */
-      const homeStage = document.getElementById('home-stage');
-      const canvasStage = document.getElementById('canvas-stage');
-      const canvasTitle = document.getElementById('canvas-title');
-      const canvasSubtitle = document.getElementById('canvas-subtitle');
-      const searchStage = document.getElementById('search-stage');
-      const searchStageHeading = document.getElementById('search-stage-heading');
-      const searchResultsGrid = document.getElementById('search-results-grid');
-      const searchEmpty = document.getElementById('search-empty');
-      const searchClearBtn = document.getElementById('search-clear-btn');
-
-      const jellyFace = document.getElementById('jelly-face');
-      const jellyExpand = document.getElementById('jelly-expand');
-      const crumbHomeBtn = document.getElementById('crumb-home-btn');
-      const crumbMoreBtn = document.getElementById('crumb-more-btn');
-      const crumbIconSlot = document.getElementById('crumb-icon-slot');
-      const crumbIconButtons = crumbIconSlot
-        ? Array.from(crumbIconSlot.querySelectorAll('.crumb-icon-btn'))
-        : [];
-      const stepButtons = jellyExpand
-        ? Array.from(jellyExpand.querySelectorAll('.step'))
-        : [];
-
-      const sectionMeta = {
-        home: { title: 'Home', subtitle: 'Ready for your content.' },
-        profile: { title: 'Profile', subtitle: 'Ready for your student profile.' },
-        email: { title: 'Email', subtitle: 'Ready for your contact details.' },
-        tag: { title: 'Tag', subtitle: 'Ready for your skills and project tags.' },
-        links: { title: 'Links', subtitle: 'Ready for your social and project links.' },
-        folder: { title: 'Folder', subtitle: 'Ready for your documents and project folders.' },
-      };
-
-      let activeSection = 'home';
-      let crumbOpen = false;
-      let stageTimer = null;
-
-      function measureBreadcrumb() {
-        if (!crumbIconSlot || !jellyFace) return;
-        const trail = crumbIconSlot.closest('.trail');
-        if (!trail) return;
-        const items = Array.from(trail.children);
-        const total = items.reduce((sum, node) => sum + node.offsetWidth, 0);
-        const gaps = Math.max(0, items.length - 1) * 5;
-        const collapsedWidth = total + gaps + 18;
-        jellyFace.style.width = (crumbOpen ? Math.max(collapsedWidth, 196) : collapsedWidth) + 'px';
-      }
-
-      if (typeof ResizeObserver !== 'undefined' && crumbIconSlot) {
-        const ro = new ResizeObserver(measureBreadcrumb);
-        ro.observe(crumbIconSlot);
-      }
-      window.addEventListener('load', measureBreadcrumb);
-      requestAnimationFrame(measureBreadcrumb);
-
-      function setCrumbOpen(open) {
-        crumbOpen = open;
-        if (jellyExpand) {
-          jellyExpand.setAttribute('data-open', String(open));
-          jellyExpand.setAttribute('aria-hidden', String(!open));
-        }
-        if (crumbMoreBtn) {
-          crumbMoreBtn.setAttribute('aria-expanded', String(open));
-        }
-        crumbIconButtons.forEach((btn) => {
-          btn.setAttribute('aria-expanded', String(open));
-        });
-        stepButtons.forEach((btn) => {
-          btn.tabIndex = open ? 0 : -1;
-        });
-        requestAnimationFrame(measureBreadcrumb);
-      }
-
-      function updateCrumbIcon(key) {
-        const targetBtn = crumbIconButtons.find((btn) => btn.dataset.crumbIcon === key);
-        if (!targetBtn) return;
-
-        crumbIconButtons.forEach((btn) => {
-          const isMatch = btn === targetBtn;
-          btn.classList.toggle('is-current', isMatch);
-          btn.classList.remove('jxIn');
-        });
-
-        void targetBtn.offsetWidth;
-        targetBtn.classList.add('jxIn');
-        playJellyPop(targetBtn.querySelector('svg'));
-        requestAnimationFrame(measureBreadcrumb);
-      }
-
-      function syncSidebarActive() {
-        updateGlassIndicator(activeSection);
       }
 
       function setActiveSection(key) {
@@ -1929,10 +1476,7 @@
         activeSection = key;
 
         if (stageTimer) clearTimeout(stageTimer);
-
-        if (searchStage) {
-          searchStage.classList.add('opacity-0', 'hidden');
-        }
+        if (searchStage) searchStage.classList.add('opacity-0', 'hidden');
 
         if (key === 'home') {
           if (canvasStage) canvasStage.classList.add('opacity-0');
@@ -1948,6 +1492,10 @@
           if (canvasStage) canvasStage.classList.add('opacity-0');
           stageTimer = setTimeout(() => {
             if (homeStage) homeStage.classList.add('hidden');
+            if (canvasIconBadge) {
+              canvasIconBadge.innerHTML = meta.icon;
+              popIcon(canvasIconBadge);
+            }
             if (canvasTitle) canvasTitle.textContent = meta.title;
             if (canvasSubtitle) canvasSubtitle.textContent = meta.subtitle;
             if (canvasStage) {
@@ -1957,69 +1505,50 @@
           }, 140);
         }
 
-        const matchedStep = stepButtons.find((btn) => btn.dataset.step === key);
-        if (matchedStep) {
-          stepButtons.forEach((btn) => {
-            if (btn === matchedStep) {
-              btn.setAttribute('aria-current', 'page');
-            } else {
-              btn.removeAttribute('aria-current');
-            }
-          });
-          updateCrumbIcon(key);
-        }
+        updateDockIndicator(key);
+        updateSidebarIndicator(key);
+      }
 
-        syncSidebarActive();
+      if (sidebarOpenBtn) {
+        sidebarOpenBtn.addEventListener('click', () => {
+          popIcon(sidebarOpenBtn);
+          setSidebar(true);
+        });
+      }
+      if (sidebarCloseBtn) {
+        sidebarCloseBtn.addEventListener('click', () => {
+          popIcon(sidebarCloseBtn);
+          setSidebar(false);
+        });
+      }
+      if (sidebarBackdrop) {
+        sidebarBackdrop.addEventListener('click', () => {
+          if (sidebarOpen) setSidebar(false);
+        });
       }
 
       sidebarLinks.forEach((link) => {
         link.addEventListener('click', () => {
+          popIcon(link);
+          closeDockSearch();
           setActiveSection(link.dataset.sidebarLink);
           clearTimeout(sidebarCloseTimer);
           sidebarCloseTimer = setTimeout(() => {
             if (sidebarOpen) setSidebar(false);
-          }, 260);
+          }, 240);
         });
       });
 
-      if (crumbHomeBtn) {
-        crumbHomeBtn.addEventListener('click', () => {
-          playJellyPop(crumbHomeBtn.querySelector('svg'));
-          setCrumbOpen(false);
-          setActiveSection('home');
+      glassDockTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          popIcon(tab);
+          closeDockSearch();
+          setActiveSection(tab.dataset.dockLink);
         });
-      }
-
-      if (crumbMoreBtn) {
-        crumbMoreBtn.addEventListener('click', () => {
-          playJellyPop(crumbMoreBtn.querySelector('svg'));
-          setCrumbOpen(!crumbOpen);
-        });
-      }
-
-      crumbIconButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          playJellyPop(btn.querySelector('svg'));
-          setCrumbOpen(!crumbOpen);
-        });
-      });
-
-      stepButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          playJellyPop(btn.querySelector('svg'));
-          setActiveSection(btn.dataset.step);
-          setTimeout(() => setCrumbOpen(false), 160);
-        });
-      });
-
-      // Initialize default Home state
-      syncSidebarActive();
-      window.addEventListener('resize', () => {
-        if (sidebarOpen) updateGlassIndicator(activeSection);
       });
 
       /* =========================================
-         3. Top-Right Jelly Hover Card Logic
+         4. Top-Right Glass Profile Hover Card
          ========================================= */
       const hoverRoot = document.getElementById('hover-card-root');
       const hoverTrigger = document.getElementById('hover-card-trigger');
@@ -2033,9 +1562,7 @@
         function setHoverOpen(open) {
           hoverTrigger.setAttribute('aria-expanded', String(open));
           hoverPreview.setAttribute('aria-hidden', String(!open));
-          if (hoverLink) {
-            hoverLink.tabIndex = open ? 0 : -1;
-          }
+          if (hoverLink) hoverLink.tabIndex = open ? 0 : -1;
         }
 
         function closeHoverCard() {
@@ -2046,15 +1573,11 @@
 
         hoverRoot.addEventListener('pointerenter', (e) => {
           clearTimeout(hoverTimer);
-          if (e.pointerType === 'mouse') {
-            setHoverOpen(true);
-          }
+          if (e.pointerType === 'mouse') setHoverOpen(true);
         });
 
         hoverRoot.addEventListener('pointerleave', () => {
-          if (!hoverPinned) {
-            hoverTimer = setTimeout(closeHoverCard, 155);
-          }
+          if (!hoverPinned) hoverTimer = setTimeout(closeHoverCard, 155);
         });
 
         hoverTrigger.addEventListener('click', () => {
@@ -2074,9 +1597,7 @@
         });
 
         function handleOutsideHover(e) {
-          if (!hoverRoot.contains(e.target)) {
-            closeHoverCard();
-          }
+          if (!hoverRoot.contains(e.target)) closeHoverCard();
         }
 
         document.addEventListener('pointerdown', handleOutsideHover);
@@ -2084,123 +1605,7 @@
       }
 
       /* =========================================
-         4. Jelly Pull to Refresh Logic
-         ========================================= */
-      const ptrBtn = document.getElementById('ptr-btn');
-      const ptrDrop = document.getElementById('ptr-drop');
-      const ptrLabel = document.getElementById('ptr-label');
-
-      if (ptrBtn && ptrDrop && ptrLabel) {
-        const REFRESH_URL = 'https://urstrulysaida.github.io/Testing/';
-        let ptrStatus = 'idle';
-        let ptrPull = 0;
-        let ptrStartY = null;
-        let ptrMoved = false;
-        let ptrLastKey = 'idle';
-        let ptrTimer = null;
-
-        function renderPtrLabel(nextKey, text) {
-          if (ptrLastKey === nextKey && ptrLabel.textContent === text) return;
-          ptrLastKey = nextKey;
-          ptrLabel.textContent = text;
-          ptrLabel.classList.remove('rise');
-          void ptrLabel.offsetWidth;
-          ptrLabel.classList.add('rise');
-        }
-
-        function syncPtrUI() {
-          ptrBtn.setAttribute('data-state', ptrStatus);
-          ptrBtn.setAttribute('aria-busy', String(ptrStatus === 'busy'));
-          ptrBtn.disabled = ptrStatus === 'busy';
-
-          ptrDrop.style.transition = ptrPull ? 'none' : '';
-          ptrDrop.style.transform =
-            'translateY(' +
-            ptrPull * 0.38 +
-            'px) scale(' +
-            (1 - ptrPull * 0.002) +
-            ',' +
-            (1 + ptrPull * 0.008) +
-            ')';
-
-          const key = ptrPull >= 35.64 ? 'release' : ptrStatus;
-          const text =
-            ptrPull >= 35.64
-              ? 'Release'
-              : ptrStatus === 'busy'
-                ? 'Refreshing…'
-                : ptrStatus === 'ok'
-                  ? 'Up to date'
-                  : ptrStatus === 'error'
-                    ? 'Try again'
-                    : 'Pull to refresh';
-
-          renderPtrLabel(key, text);
-        }
-
-        function endPtrDrag() {
-          ptrStartY = null;
-          ptrPull = 0;
-          syncPtrUI();
-        }
-
-        function runRefresh() {
-          if (ptrStatus === 'busy') return;
-          clearTimeout(ptrTimer);
-          ptrStatus = 'busy';
-          syncPtrUI();
-
-          ptrTimer = setTimeout(() => {
-            try {
-              window.location.href = REFRESH_URL;
-            } catch (err) {
-              ptrStatus = 'error';
-              syncPtrUI();
-            }
-          }, 650);
-        }
-
-        ptrBtn.addEventListener('pointerdown', (e) => {
-          if (!e.isPrimary || e.button !== 0 || ptrStatus === 'busy') return;
-          ptrStartY = e.clientY;
-          ptrMoved = false;
-          try {
-            ptrBtn.setPointerCapture(e.pointerId);
-          } catch (err) {}
-        });
-
-        ptrBtn.addEventListener('pointermove', (e) => {
-          if (!e.isPrimary || ptrStartY === null) return;
-          const d = Math.max(0, e.clientY - ptrStartY);
-          if (Math.abs(e.clientY - ptrStartY) > 4) ptrMoved = true;
-          ptrPull = Math.min(58, d * 0.66);
-          syncPtrUI();
-        });
-
-        ptrBtn.addEventListener('pointerup', (e) => {
-          if (!e.isPrimary || ptrStartY === null) return;
-          const distance = e.clientY - ptrStartY;
-          endPtrDrag();
-          if (distance >= 54) {
-            ptrMoved = true;
-            runRefresh();
-          }
-        });
-
-        ptrBtn.addEventListener('lostpointercapture', endPtrDrag);
-        ptrBtn.addEventListener('pointercancel', endPtrDrag);
-
-        ptrBtn.addEventListener('click', (e) => {
-          if (!e.detail || !ptrMoved) {
-            runRefresh();
-          }
-        });
-
-        window.__portfolioRunRefresh = runRefresh;
-      }
-
-      /* =========================================
-         5. Bottom-Right Jelly Message Branch Logic
+         5. Bottom-Right Glass Message Branch
          ========================================= */
       const mbBubble = document.getElementById('mb-bubble');
       const mbCopy = document.getElementById('mb-copy');
@@ -2228,17 +1633,13 @@
 
         function renderMessageBranch(dir) {
           const current = Math.max(0, Math.min(mbIndex, mbMessages.length - 1));
-          mbCopy.style.setProperty('--shift', dir * 21 + 'px');
+          mbCopy.style.setProperty('--shift', dir * 18 + 'px');
           mbCopy.textContent = mbMessages[current] || 'No messages';
           mbCopy.classList.remove('copy');
           void mbCopy.offsetWidth;
           mbCopy.classList.add('copy');
 
           mbNum.textContent = (mbMessages.length ? current + 1 : 0) + ' / ' + mbMessages.length;
-          mbNum.classList.remove('jxIn');
-          void mbNum.offsetWidth;
-          mbNum.classList.add('jxIn');
-
           mbPrev.disabled = current <= 0;
           mbNext.disabled = current >= mbMessages.length - 1;
         }
@@ -2257,7 +1658,6 @@
           const dir = clamped >= mbIndex ? 1 : -1;
           mbIndex = clamped;
           renderMessageBranch(dir);
-          playJellyPop(mbBubble);
         };
 
         function cancelSwipe() {
@@ -2296,22 +1696,117 @@
       }
 
       /* =========================================
-         6. Jelly Command Search (Full-Website Search)
+         6. Glass Pull-to-Refresh Button
          ========================================= */
-      const cmdShell = document.getElementById('cmd-shell');
-      const cmdInput = document.getElementById('cmd-input');
-      const cmdToggleBtn = document.getElementById('cmd-toggle-btn');
-      const cmdTogglePop = document.getElementById('cmd-toggle-pop');
-      const cmdListbox = document.getElementById('cmd-listbox');
+      const refreshBtn = document.getElementById('glass-dock-refresh');
+      const refreshTooltip = document.getElementById('refresh-tooltip');
+      const REFRESH_URL = 'https://urstrulysaida.github.io/Testing/';
 
-      const CLOSE_ICON_SVG =
-        '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" aria-hidden="true" viewBox="-12 -12 24 24" style="overflow:visible"><g><path d="M-7-7L7 7" stroke="currentColor" stroke-width="4.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-7 7L7-7" stroke="currentColor" stroke-width="4.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>';
-      const RETURN_ICON_SVG =
-        '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" aria-hidden="true" viewBox="-12 -12 24 24" style="overflow:visible"><g><path d="M9-7.6V-2Q9 2.65 4 2.65H-8.7" stroke="currentColor" stroke-width="3.95" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-2.95-3.1L-8.7 2.65-2.95 8.4" stroke="currentColor" stroke-width="3.95" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>';
+      let runRefreshAction = null;
+
+      if (refreshBtn && refreshTooltip) {
+        let ptrStatus = 'idle';
+        let ptrPull = 0;
+        let ptrStartY = null;
+        let ptrMoved = false;
+        let ptrTimer = null;
+
+        function syncRefreshUI() {
+          refreshBtn.setAttribute('data-state', ptrStatus);
+          refreshBtn.setAttribute('aria-busy', String(ptrStatus === 'busy'));
+          refreshBtn.disabled = ptrStatus === 'busy';
+
+          refreshBtn.style.transition = ptrPull ? 'none' : '';
+          refreshBtn.style.transform = ptrPull
+            ? 'translateY(' + ptrPull * 0.35 + 'px) scale(' + (1 - ptrPull * 0.0018) + ',' + (1 + ptrPull * 0.006) + ')'
+            : '';
+
+          if (ptrStatus === 'busy') {
+            refreshTooltip.textContent = 'Refreshing…';
+            refreshTooltip.setAttribute('data-visible', 'true');
+          } else if (ptrPull >= 32) {
+            refreshTooltip.textContent = 'Release';
+            refreshTooltip.setAttribute('data-visible', 'true');
+          } else if (ptrPull > 6) {
+            refreshTooltip.textContent = 'Pull to refresh';
+            refreshTooltip.setAttribute('data-visible', 'true');
+          } else {
+            refreshTooltip.setAttribute('data-visible', 'false');
+          }
+        }
+
+        function endRefreshDrag() {
+          ptrStartY = null;
+          ptrPull = 0;
+          syncRefreshUI();
+        }
+
+        function runRefresh() {
+          if (ptrStatus === 'busy') return;
+          clearTimeout(ptrTimer);
+          ptrStatus = 'busy';
+          ptrPull = 0;
+          syncRefreshUI();
+
+          ptrTimer = setTimeout(() => {
+            try {
+              window.location.href = REFRESH_URL;
+            } catch (err) {
+              ptrStatus = 'idle';
+              syncRefreshUI();
+            }
+          }, 600);
+        }
+
+        runRefreshAction = runRefresh;
+
+        refreshBtn.addEventListener('pointerdown', (e) => {
+          if (!e.isPrimary || e.button !== 0 || ptrStatus === 'busy') return;
+          ptrStartY = e.clientY;
+          ptrMoved = false;
+          try {
+            refreshBtn.setPointerCapture(e.pointerId);
+          } catch (err) {}
+        });
+
+        refreshBtn.addEventListener('pointermove', (e) => {
+          if (!e.isPrimary || ptrStartY === null) return;
+          const d = Math.max(0, e.clientY - ptrStartY);
+          if (Math.abs(e.clientY - ptrStartY) > 4) ptrMoved = true;
+          ptrPull = Math.min(54, d * 0.65);
+          syncRefreshUI();
+        });
+
+        refreshBtn.addEventListener('pointerup', (e) => {
+          if (!e.isPrimary || ptrStartY === null) return;
+          const distance = e.clientY - ptrStartY;
+          endRefreshDrag();
+          if (distance >= 48) {
+            ptrMoved = true;
+            runRefresh();
+          }
+        });
+
+        refreshBtn.addEventListener('lostpointercapture', endRefreshDrag);
+        refreshBtn.addEventListener('pointercancel', endRefreshDrag);
+
+        refreshBtn.addEventListener('click', (e) => {
+          if (!e.detail || !ptrMoved) {
+            runRefresh();
+          }
+        });
+      }
+
+      /* =========================================
+         7. Full-Website Dock Search
+         ========================================= */
+      const SEARCH_SVG =
+        '<g><path d="M3.46 3.46 8.12 8.12" fill="none" stroke="#977AFF" stroke-width="5.05" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-1.98" cy="-1.98" r="8.87" fill="#977AFF"/><g opacity=".48"><circle cx="-1.98" cy="-1.98" r="5.4" fill="white"/></g><path d="M-5-2.2Q-4.8-4.5-2.38-5" fill="none" stroke="white" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>';
+      const CLOSE_SVG =
+        '<g><path d="M-6-6L6 6M-6 6L6-6" fill="none" stroke="#18191d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>';
 
       const siteSearchIndex = [
         {
-          id: 'sec-home',
           category: 'Section',
           title: 'Home — SHAIK SAIDA VALI',
           snippet: 'Student Portfolio landing page for Shaik Saida Vali.',
@@ -2319,7 +1814,6 @@
           action: () => setActiveSection('home'),
         },
         {
-          id: 'sec-profile',
           category: 'Section',
           title: 'Profile',
           snippet: 'Ready for your student profile.',
@@ -2327,7 +1821,6 @@
           action: () => setActiveSection('profile'),
         },
         {
-          id: 'sec-email',
           category: 'Section',
           title: 'Email',
           snippet: 'Ready for your contact details.',
@@ -2335,7 +1828,6 @@
           action: () => setActiveSection('email'),
         },
         {
-          id: 'sec-tag',
           category: 'Section',
           title: 'Tag',
           snippet: 'Ready for your skills and project tags.',
@@ -2343,7 +1835,6 @@
           action: () => setActiveSection('tag'),
         },
         {
-          id: 'sec-links',
           category: 'Section',
           title: 'Links',
           snippet: 'Ready for your social and project links.',
@@ -2351,7 +1842,6 @@
           action: () => setActiveSection('links'),
         },
         {
-          id: 'sec-folder',
           category: 'Section',
           title: 'Folder',
           snippet: 'Ready for your documents and project folders.',
@@ -2359,7 +1849,6 @@
           action: () => setActiveSection('folder'),
         },
         {
-          id: 'card-linkedin',
           category: 'Profile Card',
           title: '@Shaik Saida Vali — LinkedIn',
           snippet: 'Connect With Me · https://www.linkedin.com/in/shaiksaidavali/',
@@ -2369,7 +1858,6 @@
           },
         },
         ...mbMessages.map((msg, i) => ({
-          id: 'msg-' + i,
           category: 'Message ' + (i + 1),
           title: 'Message Branch #' + (i + 1),
           snippet: msg,
@@ -2379,23 +1867,19 @@
           },
         })),
         {
-          id: 'act-sidebar',
           category: 'Action',
           title: 'Toggle Sidebar',
-          snippet: 'Open the collapsible glassmorphic navigation drawer.',
+          snippet: 'Open the collapsible frosted glass navigation sidebar.',
           keywords: 'sidebar menu navigation drawer open toggle',
           action: () => setSidebar(true),
         },
         {
-          id: 'act-refresh',
           category: 'Action',
           title: 'Pull to Refresh',
           snippet: 'Refresh website · https://urstrulysaida.github.io/Testing/',
           keywords: 'refresh reload pull to refresh testing github io',
           action: () => {
-            if (typeof window.__portfolioRunRefresh === 'function') {
-              window.__portfolioRunRefresh();
-            }
+            if (typeof runRefreshAction === 'function') runRefreshAction();
           },
         },
       ];
@@ -2419,22 +1903,12 @@
         return safeText.replace(re, '<mark class="search-highlight">$1</mark>');
       }
 
-      let cmdOpen = false;
-      let cmdQuery = '';
-      let cmdCursor = 0;
-
       function getSearchMatches(q) {
         const trimmed = q.trim().toLowerCase();
-        if (!trimmed) return siteSearchIndex.slice(0, 4);
+        if (!trimmed) return [];
         return siteSearchIndex.filter((item) => {
           const haystack = (
-            item.title +
-            ' ' +
-            item.snippet +
-            ' ' +
-            item.category +
-            ' ' +
-            item.keywords
+            item.title + ' ' + item.snippet + ' ' + item.category + ' ' + item.keywords
           ).toLowerCase();
           return haystack.includes(trimmed);
         });
@@ -2458,7 +1932,7 @@
         }
       }
 
-      function renderSearchStage(q, matches) {
+      function renderSearchStage(q) {
         if (!searchStage || !searchResultsGrid || !searchEmpty) return;
         const trimmed = q.trim();
 
@@ -2467,7 +1941,8 @@
           return;
         }
 
-        // Hide Home & Canvas stages so ONLY matching searched data appears
+        const matches = getSearchMatches(trimmed);
+
         if (stageTimer) clearTimeout(stageTimer);
         if (homeStage) homeStage.classList.add('hidden', 'opacity-0');
         if (canvasStage) canvasStage.classList.add('hidden', 'opacity-0');
@@ -2496,186 +1971,96 @@
           const card = document.createElement('button');
           card.type = 'button';
           card.className =
-            'glass-surface border rounded-2xl p-4 text-left hover:bg-white/90 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer flex flex-col gap-1.5';
+            'glass-surface rounded-2xl p-4 text-left hover:bg-white/95 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer flex flex-col gap-1.5';
           card.innerHTML =
-            '<span class="inline-flex w-fit items-center rounded-full bg-violet-100/80 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-violet-700">' +
+            '<span class="inline-flex w-fit items-center rounded-full bg-[#e2f2ff] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#067ad9]">' +
             escapeHtml(item.category) +
             '</span>' +
-            '<span class="text-sm font-semibold text-slate-800">' +
+            '<span class="text-sm font-semibold text-[#18191d]">' +
             highlightMatch(item.title, trimmed) +
             '</span>' +
-            '<span class="text-xs text-slate-500 font-light leading-relaxed">' +
+            '<span class="text-xs text-[#646b75] leading-relaxed">' +
             highlightMatch(item.snippet, trimmed) +
             '</span>';
-          card.addEventListener('click', () => pickCommandItem(item));
+          card.addEventListener('click', () => {
+            closeDockSearch();
+            if (typeof item.action === 'function') item.action();
+          });
           searchResultsGrid.appendChild(card);
         });
       }
 
-      function renderCommandListbox(matches) {
-        if (!cmdListbox || !cmdInput) return;
-        const top = matches.slice(0, 4);
-        const activeIdx = top.length ? Math.max(0, Math.min(cmdCursor, top.length - 1)) : -1;
-        cmdCursor = activeIdx >= 0 ? activeIdx : 0;
-
-        cmdListbox.innerHTML = '';
-        cmdListbox.setAttribute('aria-hidden', String(!cmdOpen));
-
-        if (!top.length) {
-          const empty = document.createElement('small');
-          empty.textContent = 'No matches';
-          cmdListbox.appendChild(empty);
-          cmdInput.removeAttribute('aria-activedescendant');
-          return;
+      function setDockSearchOpen(open) {
+        if (!glassDock || !glassDockSearchBtn || !glassDockSearchInput) return;
+        glassDock.classList.toggle('open', open);
+        glassDockSearchBtn.setAttribute('aria-expanded', String(open));
+        if (dockSearchIcon) {
+          dockSearchIcon.innerHTML = open ? CLOSE_SVG : SEARCH_SVG;
         }
-
-        top.forEach((item, i) => {
-          const opt = document.createElement('button');
-          opt.type = 'button';
-          opt.setAttribute('role', 'option');
-          opt.id = 'cmd-opt-' + i;
-          opt.setAttribute('aria-selected', String(i === activeIdx));
-          opt.tabIndex = -1;
-          opt.innerHTML = '<span class="cut">' + escapeHtml(item.title) + '</span>';
-          opt.addEventListener('mousedown', (e) => e.preventDefault());
-          opt.addEventListener('pointermove', () => {
-            if (cmdCursor !== i) {
-              cmdCursor = i;
-              renderCommandListbox(matches);
-            }
-          });
-          opt.addEventListener('click', () => pickCommandItem(item));
-          cmdListbox.appendChild(opt);
-        });
-
-        if (cmdOpen && activeIdx >= 0) {
-          cmdInput.setAttribute('aria-activedescendant', 'cmd-opt-' + activeIdx);
+        if (open) {
+          glassDockSearchInput.focus();
         } else {
-          cmdInput.removeAttribute('aria-activedescendant');
+          glassDockSearchInput.value = '';
+          glassDockSearchInput.blur();
+          exitSearchStage();
         }
       }
 
-      function setCommandOpen(open) {
-        if (!cmdShell || !cmdInput || !cmdToggleBtn || !cmdTogglePop) return;
-        const changed = cmdOpen !== open;
-        cmdOpen = open;
-        cmdShell.setAttribute('data-open', String(open));
-        cmdInput.setAttribute('aria-expanded', String(open));
-        cmdToggleBtn.setAttribute('aria-label', open ? 'Close search' : 'Open search');
-
-        if (changed) {
-          cmdTogglePop.innerHTML = open ? CLOSE_ICON_SVG : RETURN_ICON_SVG;
-          cmdTogglePop.classList.remove('pop');
-          void cmdTogglePop.offsetWidth;
-          cmdTogglePop.classList.add('pop');
-        }
-
-        const matches = getSearchMatches(cmdQuery);
-        renderCommandListbox(matches);
+      function closeDockSearch() {
+        setDockSearchOpen(false);
       }
 
-      function closeCommandSearch() {
-        cmdQuery = '';
-        cmdCursor = 0;
-        if (cmdInput) {
-          cmdInput.value = '';
-          cmdInput.blur();
-        }
-        setCommandOpen(false);
-        exitSearchStage();
-      }
-
-      function pickCommandItem(item) {
-        cmdQuery = '';
-        cmdCursor = 0;
-        if (cmdInput) {
-          cmdInput.value = '';
-          cmdInput.placeholder = item.title;
-          cmdInput.blur();
-        }
-        setCommandOpen(false);
-        exitSearchStage();
-        if (item && typeof item.action === 'function') {
-          item.action();
-        }
-      }
-
-      if (cmdShell && cmdInput && cmdToggleBtn) {
-        cmdInput.addEventListener('focus', () => {
-          setCommandOpen(true);
+      if (glassDockSearchBtn && glassDockSearchInput) {
+        glassDockSearchBtn.addEventListener('click', () => {
+          popIcon(glassDockSearchBtn);
+          const next = !glassDock.classList.contains('open');
+          setDockSearchOpen(next);
         });
 
-        cmdInput.addEventListener('input', (e) => {
-          cmdQuery = e.target.value;
-          cmdCursor = 0;
-          setCommandOpen(true);
-          const matches = getSearchMatches(cmdQuery);
-          renderCommandListbox(matches);
-          renderSearchStage(cmdQuery, matches);
+        glassDockSearchInput.addEventListener('input', (e) => {
+          renderSearchStage(e.target.value);
         });
 
-        cmdInput.addEventListener('keydown', (e) => {
-          const matches = getSearchMatches(cmdQuery);
-          const top = matches.slice(0, 4);
-
+        glassDockSearchInput.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             e.preventDefault();
-            closeCommandSearch();
-            return;
-          }
-          if (e.key === 'Enter' && top[cmdCursor]) {
-            e.preventDefault();
-            pickCommandItem(top[cmdCursor]);
-            return;
-          }
-          if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && top.length) {
-            e.preventDefault();
-            cmdCursor = (cmdCursor + (e.key === 'ArrowUp' ? -1 : 1) + top.length) % top.length;
-            renderCommandListbox(matches);
+            closeDockSearch();
           }
         });
+      }
 
-        cmdToggleBtn.addEventListener('mousedown', (e) => e.preventDefault());
-        cmdToggleBtn.addEventListener('click', () => {
-          if (cmdOpen || cmdQuery.trim()) {
-            closeCommandSearch();
-          } else {
-            cmdInput.focus();
-          }
-        });
-
-        cmdShell.addEventListener('focusout', (e) => {
-          if (!cmdShell.contains(e.relatedTarget) && !cmdQuery.trim()) {
-            setCommandOpen(false);
-          }
-        });
-
-        if (searchClearBtn) {
-          searchClearBtn.addEventListener('click', closeCommandSearch);
-        }
-
-        // Initial listbox population
-        renderCommandListbox(getSearchMatches(''));
+      if (searchClearBtn) {
+        searchClearBtn.addEventListener('click', closeDockSearch);
       }
 
       /* =========================================
-         7. Global Keyboard Shortcuts (Ctrl/Cmd+K & Escape)
+         8. Global Shortcuts & Initialization
          ========================================= */
       document.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
-          if (cmdInput) cmdInput.focus();
+          setDockSearchOpen(true);
           return;
         }
         if (e.key === 'Escape') {
-          if (cmdOpen || cmdQuery.trim()) {
-            closeCommandSearch();
+          if (glassDock && glassDock.classList.contains('open')) {
+            closeDockSearch();
             return;
           }
-          if (crumbOpen) setCrumbOpen(false);
-          if (sidebarOpen) setSidebar(false);
+          if (sidebarOpen) {
+            setSidebar(false);
+          }
         }
       });
+
+      function syncAllIndicators() {
+        updateDockIndicator(activeSection);
+        if (sidebarOpen) updateSidebarIndicator(activeSection);
+      }
+
+      requestAnimationFrame(syncAllIndicators);
+      window.addEventListener('load', syncAllIndicators);
+      window.addEventListener('resize', syncAllIndicators);
     })();
   </script>
 </body>
