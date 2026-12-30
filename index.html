@@ -473,9 +473,17 @@
     #glass-dock .track {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       isolation: isolate;
       gap: 0;
+      overflow-x: auto;
+      max-width: calc(100vw - 24px);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    #glass-dock .track::-webkit-scrollbar {
+      display: none;
     }
 
     #glass-dock .track::before {
@@ -507,8 +515,9 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      width: 56px;
-      padding: 7px 6px;
+      flex: none;
+      min-width: 58px;
+      padding: 7px 8px;
       border-radius: 30px;
       font-size: 10px;
       font-weight: 560;
@@ -520,7 +529,7 @@
       transition: .32s var(--e);
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 960px) {
       #glass-dock {
         flex-wrap: wrap;
         row-gap: 8px;
@@ -533,9 +542,9 @@
         bottom: 16px;
       }
       #glass-dock .track button {
-        width: 44px;
-        padding: 6px 3px;
-        font-size: 9px;
+        min-width: 52px;
+        padding: 6px 6px;
+        font-size: 9.5px;
       }
     }
 
@@ -783,16 +792,16 @@
       transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
     }
 
-    @media (max-width: 1120px) {
+    @media (max-width: 1320px) {
       .glass-message-branch {
         bottom: 92px;
         right: 16px;
       }
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 960px) {
       .glass-message-branch {
-        bottom: 140px;
+        bottom: 144px;
       }
     }
 
@@ -1041,7 +1050,7 @@
       >
         <p class="text-base font-medium text-[var(--ink)] mb-1">No matches found</p>
         <p class="text-sm text-[var(--muted)]">
-          Try searching for Profile, Email, Tag, Links, Folder, Dark Mode, LinkedIn, or Messages.
+          Try searching for Profile, Skills, Projects, Certificates, Experience, Email, Tag, Links, Folder, Dark Mode, or LinkedIn.
         </p>
       </div>
     </section>
@@ -1049,27 +1058,7 @@
 
   <!-- 4. Bottom-Center: Unified Glass Floating Dock -->
   <nav id="glass-dock" aria-label="Glass Floating Dock">
-    <!-- Slide-Up Frosted Glass Search Bar -->
-    <div class="dock-search-bar">
-      <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
-        <g>
-          <path d="M3.46 3.46 8.12 8.12" fill="none" stroke="#977AFF" stroke-width="5.05" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="-1.98" cy="-1.98" r="8.87" fill="#977AFF"/>
-          <g opacity=".48">
-            <circle cx="-1.98" cy="-1.98" r="5.4" fill="white"/>
-          </g>
-          <path d="M-5-2.2Q-4.8-4.5-2.38-5" fill="none" stroke="white" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </svg>
-      <input
-        id="glass-dock-search-input"
-        type="search"
-        placeholder="Search portfolio..."
-        aria-label="Search portfolio"
-      />
-    </div>
-
-    <!-- 4.1 Glass Nav Pill (6 Sections + Sliding Active Pill) -->
+    <!-- 4.1 Glass Nav Pill (10 Sections + Sliding Active Pill) -->
     <div class="pill track" id="glass-dock-nav">
       <button type="button" data-dock-link="home" aria-pressed="true">
         <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
@@ -1089,6 +1078,49 @@
           </g>
         </svg>
         Profile
+      </button>
+
+      <button type="button" data-dock-link="skills" aria-pressed="false">
+        <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+          <g>
+            <path fill="#FF4769" d="M0-10.3C1.4-10.3 2.3-5.6 3.5-4.7C4.7-3.8 9.6-4.2 10.1-2.8C10.5-1.5 6.4 1.1 6 2.5C5.5 3.9 7.5 8.3 6.3 9.2C5.1 10.1 1.4 7 0 7C-1.4 7-5.1 10.1-6.3 9.2C-7.5 8.3-5.5 3.9-6 2.5C-6.4 1.1-10.5-1.5-10.1-2.8C-9.6-4.2-4.7-3.8-3.5-4.7C-2.3-5.6-1.4-10.3 0-10.3Z"/>
+            <circle cx="0" cy="-0.4" r="2.6" fill="white" opacity="0.88"/>
+          </g>
+        </svg>
+        Skills
+      </button>
+
+      <button type="button" data-dock-link="projects" aria-pressed="false">
+        <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+          <g>
+            <rect x="-10.5" y="-9" width="21" height="18" rx="5.2" fill="#7C6CFF"/>
+            <path d="M-4.6-2.4L-7.4 0.5L-4.6 3.4M4.6-2.4L7.4 0.5L4.6 3.4M1.1-3.4L-1.1 4.4" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        Projects
+      </button>
+
+      <button type="button" data-dock-link="certificates" aria-pressed="false">
+        <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+          <g>
+            <path fill="#C93B9B" d="M-4.8 3.2L-6.2 10.6L-1.6 8.3L0 10.4L1.6 8.3L6.2 10.6L4.8 3.2Z"/>
+            <circle cx="0" cy="-2.6" r="7.4" fill="#E855B8"/>
+            <path d="M-3-2.6L-0.8-0.4L3.2-4.6" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        Certificates
+      </button>
+
+      <button type="button" data-dock-link="experience" aria-pressed="false">
+        <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+          <g>
+            <path d="M-4.2-6.2V-8.1Q-4.2-10-2.2-10H2.2Q4.2-10 4.2-8.1V-6.2" fill="none" stroke="#00B8D9" stroke-width="2.3" stroke-linecap="round"/>
+            <rect x="-10.4" y="-6.2" width="20.8" height="15.2" rx="4.6" fill="#00B8D9"/>
+            <path d="M-10.2-0.4Q0 2.8 10.2-0.4" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+            <rect x="-2.2" y="-1.2" width="4.4" height="3.2" rx="1.4" fill="white"/>
+          </g>
+        </svg>
+        Experience
       </button>
 
       <button type="button" data-dock-link="email" aria-pressed="false">
@@ -1137,6 +1169,16 @@
           </g>
         </svg>
         Folder
+      </button>
+
+      <button type="button" data-dock-link="skills" aria-pressed="false">
+        <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
+          <g>
+            <path fill="#FF4769" d="M-1.5-10.2C-.4-11.3 1.3-10.6 1.5-9.1L2.2-3.4C2.4-2.4 3.2-1.6 4.2-1.4L9.9-.7C11.4-.5 12.1 1.2 11 2.3L6.8 6.1C6 6.8 5.7 7.9 5.9 8.9L7.1 10.2C7.4 11.7 5.9 12.8 4.6 12.1L0 9.6C-.9 9.1-2 9.1-2.9 9.6L-7.5 12.1C-8.8 12.8-10.3 11.7-10 10.2L-8.8 8.9C-8.6 7.9-8.9 6.8-9.7 6.1L-11.4 2.3C-12.5 1.2-11.8-.5-10.3-.7L-4.6-1.4C-3.6-1.6-2.8-2.4-2.6-3.4Z" transform="scale(0.86) translate(0.7, -0.6)"/>
+            <circle cx="-1.2" cy="-1.2" r="2.6" fill="white" opacity="0.45"/>
+          </g>
+        </svg>
+        Skills
       </button>
     </div>
 
@@ -1243,6 +1285,26 @@
           subtitle: 'Ready for your student profile.',
           icon: '<svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible"><g><circle cx="0" cy="-5.69" r="5.22" fill="#977AFF"/><path fill="#977AFF" d="M-9.56 7.33C-9.56 2.98-4.69 1.19 0 1.19S9.56 2.98 9.56 7.33Q9.56 10.37 5.84 10.37H-5.84Q-9.56 10.37-9.56 7.33Z"/></g></svg>',
         },
+        skills: {
+          title: 'Skills',
+          subtitle: 'Ready for your technical and creative skills.',
+          icon: '<svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible"><g><path fill="#FF4769" d="M0-10.3C1.4-10.3 2.3-5.6 3.5-4.7C4.7-3.8 9.6-4.2 10.1-2.8C10.5-1.5 6.4 1.1 6 2.5C5.5 3.9 7.5 8.3 6.3 9.2C5.1 10.1 1.4 7 0 7C-1.4 7-5.1 10.1-6.3 9.2C-7.5 8.3-5.5 3.9-6 2.5C-6.4 1.1-10.5-1.5-10.1-2.8C-9.6-4.2-4.7-3.8-3.5-4.7C-2.3-5.6-1.4-10.3 0-10.3Z"/><circle cx="0" cy="-0.4" r="2.6" fill="white" opacity="0.88"/></g></svg>',
+        },
+        projects: {
+          title: 'Projects',
+          subtitle: 'Ready for your featured projects and case studies.',
+          icon: '<svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible"><g><rect x="-10.5" y="-9" width="21" height="18" rx="5.2" fill="#7C6CFF"/><path d="M-4.6-2.4L-7.4 0.5L-4.6 3.4M4.6-2.4L7.4 0.5L4.6 3.4M1.1-3.4L-1.1 4.4" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>',
+        },
+        certificates: {
+          title: 'Certificates',
+          subtitle: 'Ready for your certifications and achievements.',
+          icon: '<svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible"><g><path fill="#C93B9B" d="M-4.8 3.2L-6.2 10.6L-1.6 8.3L0 10.4L1.6 8.3L6.2 10.6L4.8 3.2Z"/><circle cx="0" cy="-2.6" r="7.4" fill="#E855B8"/><path d="M-3-2.6L-0.8-0.4L3.2-4.6" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>',
+        },
+        experience: {
+          title: 'Experience',
+          subtitle: 'Ready for your internships, roles, and experience.',
+          icon: '<svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible"><g><path d="M-4.2-6.2V-8.1Q-4.2-10-2.2-10H2.2Q4.2-10 4.2-8.1V-6.2" fill="none" stroke="#00B8D9" stroke-width="2.3" stroke-linecap="round"/><rect x="-10.4" y="-6.2" width="20.8" height="15.2" rx="4.6" fill="#00B8D9"/><path d="M-10.2-0.4Q0 2.8 10.2-0.4" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/><rect x="-2.2" y="-1.2" width="4.4" height="3.2" rx="1.4" fill="white"/></g></svg>',
+        },
         email: {
           title: 'Email',
           subtitle: 'Ready for your contact details.',
@@ -1262,6 +1324,11 @@
           title: 'Folder',
           subtitle: 'Ready for your documents and project folders.',
           icon: '<svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible"><g><path fill="#FFC544" d="M-10.43 5V-5.64Q-10.43-9-7.05-9H-3.8Q-2.15-9-.9-7.52L.22-6.35H6.9Q10.43-6.35 10.43-2.9V5Q10.43 8.75 6.6 8.75H-6.6Q-10.43 8.75-10.43 5"/><g><rect x="-8.68" y="-4.83" width="17.36" height="11.4" rx="2.41" fill="#FFFFFF"/><path d="M-5.3-1.4H3.3M-5.3 1.4H-.7" fill="none" stroke="#FFC544" stroke-width="1.27" stroke-linecap="round" stroke-linejoin="round"/></g><path fill="#FFC544" d="M-10.76 0Q-10.94-2.86-7.46-2.86H7.46Q10.94-2.86 10.76 0L10.39 5.02Q10.13 8.9 6.3 8.9H-6.3Q-10.13 8.9-10.39 5.02Z"/><g opacity=".48"><path d="M-7.7-1.5H7.7" fill="none" stroke="white" stroke-width="1.39" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>',
+        },
+        skills: {
+          title: 'Skills',
+          subtitle: 'Ready for your technical and creative skills.',
+          icon: '<svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible"><g><path fill="#FF4769" d="M-1.5-10.2C-.4-11.3 1.3-10.6 1.5-9.1L2.2-3.4C2.4-2.4 3.2-1.6 4.2-1.4L9.9-.7C11.4-.5 12.1 1.2 11 2.3L6.8 6.1C6 6.8 5.7 7.9 5.9 8.9L7.1 10.2C7.4 11.7 5.9 12.8 4.6 12.1L0 9.6C-.9 9.1-2 9.1-2.9 9.6L-7.5 12.1C-8.8 12.8-10.3 11.7-10 10.2L-8.8 8.9C-8.6 7.9-8.9 6.8-9.7 6.1L-11.4 2.3C-12.5 1.2-11.8-.5-10.3-.7L-4.6-1.4C-3.6-1.6-2.8-2.4-2.6-3.4Z" transform="scale(0.86) translate(0.7, -0.6)"/><circle cx="-1.2" cy="-1.2" r="2.6" fill="white" opacity="0.45"/></g></svg>',
         },
       };
 
@@ -1309,6 +1376,10 @@
         glassDockNav.style.setProperty('--y', activeTab.offsetTop + 'px');
         glassDockNav.style.setProperty('--w', activeTab.offsetWidth + 'px');
         glassDockNav.style.setProperty('--h', activeTab.offsetHeight + 'px');
+
+        if (typeof activeTab.scrollIntoView === 'function') {
+          activeTab.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+        }
       }
 
       function setActiveSection(key) {
@@ -1676,6 +1747,34 @@
         },
         {
           category: 'Section',
+          title: 'Skills',
+          snippet: 'Ready for your technical and creative skills.',
+          keywords: 'skills tech stack languages tools abilities strengths',
+          action: () => setActiveSection('skills'),
+        },
+        {
+          category: 'Section',
+          title: 'Projects',
+          snippet: 'Ready for your featured projects and case studies.',
+          keywords: 'projects portfolio builds apps websites code work',
+          action: () => setActiveSection('projects'),
+        },
+        {
+          category: 'Section',
+          title: 'Certificates',
+          snippet: 'Ready for your certifications and achievements.',
+          keywords: 'certificates certifications awards badges credentials courses',
+          action: () => setActiveSection('certificates'),
+        },
+        {
+          category: 'Section',
+          title: 'Experience',
+          snippet: 'Ready for your internships, roles, and experience.',
+          keywords: 'experience internships work career jobs timeline roles',
+          action: () => setActiveSection('experience'),
+        },
+        {
+          category: 'Section',
           title: 'Email',
           snippet: 'Ready for your contact details.',
           keywords: 'email mail contact message inbox reach out',
@@ -1701,6 +1800,13 @@
           snippet: 'Ready for your documents and project folders.',
           keywords: 'folder files documents projects resume archive',
           action: () => setActiveSection('folder'),
+        },
+        {
+          category: 'Section',
+          title: 'Skills',
+          snippet: 'Ready for your technical and creative skills.',
+          keywords: 'skills tech tools programming languages abilities expertise',
+          action: () => setActiveSection('skills'),
         },
         {
           category: 'Profile Card',
