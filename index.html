@@ -141,195 +141,6 @@
     }
 
     /* =========================================
-       2. Top-Left: Glass Sidebar Navigation
-       ========================================= */
-    .glass-sidebar-shell {
-      position: fixed;
-      top: 16px;
-      left: 16px;
-      z-index: 50;
-    }
-
-    #sidebar-open-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 46px;
-      height: 46px;
-      padding: 0;
-      border-radius: 16px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: var(--s);
-      border: 1px solid var(--glass-border);
-      color: var(--ink);
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-      transition: transform .32s var(--e), opacity .22s ease, background-color .22s ease, border-color .35s ease;
-    }
-
-    #sidebar-open-btn:hover {
-      background: var(--glass-bg-strong);
-    }
-
-    #sidebar-open-btn:hover .jelly-svg {
-      transform: scale(1.08) rotate(-4deg);
-    }
-
-    #sidebar-open-btn:active {
-      transform: scale(.94);
-    }
-
-    #sidebar-open-btn:focus-visible {
-      outline: 2px dashed var(--accent);
-      outline-offset: 3px;
-    }
-
-    #sidebar-open-btn svg {
-      width: 24px;
-      height: 24px;
-      flex: none;
-    }
-
-    .glass-sidebar-shell[data-open="true"] #sidebar-open-btn {
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(0.9);
-    }
-
-    .glass-sidebar-card {
-      position: absolute;
-      top: 0;
-      left: 0;
-      display: flex;
-      align-items: stretch;
-      gap: 10px;
-      width: 270px;
-      max-width: calc(100vw - 32px);
-      padding: 10px;
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: var(--s);
-      border: 1px solid var(--glass-border);
-      border-radius: 21px;
-      color: var(--ink);
-      transform-origin: top left;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: scale(0.92) translateY(-6px);
-      transition: transform .38s var(--e), opacity .24s ease, visibility .24s ease, background-color .35s ease, border-color .35s ease;
-    }
-
-    .glass-sidebar-shell[data-open="true"] .glass-sidebar-card {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: scale(1) translateY(0);
-    }
-
-    .glass-sidebar-card > div {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .glass-sidebar-card .track {
-      position: relative;
-      isolation: isolate;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .glass-sidebar-card .track::before {
-      content: '';
-      position: absolute;
-      z-index: -1;
-      background: var(--accent-soft);
-      border-radius: 12px;
-      left: var(--x, 0px);
-      top: var(--y, 0px);
-      width: var(--w, 0px);
-      height: var(--h, 0px);
-      transition: .42s var(--e);
-    }
-
-    .glass-sidebar-card button {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 10px;
-      width: 100%;
-      padding: 7px 10px;
-      border: 0;
-      border-radius: 12px;
-      background: none;
-      font: inherit;
-      font-size: 14px;
-      font-weight: 550;
-      color: inherit;
-      white-space: nowrap;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-      transition: .32s var(--e);
-    }
-
-    .glass-sidebar-card button:hover {
-      background-color: var(--hover-tint);
-    }
-
-    .glass-sidebar-card button:hover .jelly-svg {
-      transform: scale(1.1) rotate(-4deg);
-    }
-
-    .glass-sidebar-card button:active {
-      scale: .94;
-    }
-
-    .glass-sidebar-card button:focus-visible {
-      outline: 2px dashed var(--accent);
-      outline-offset: 2px;
-    }
-
-    .glass-sidebar-card button[aria-pressed="true"] {
-      color: var(--accent);
-    }
-
-    .glass-sidebar-card button[aria-pressed="true"]:hover {
-      background-color: transparent;
-    }
-
-    .glass-sidebar-card button svg {
-      width: 18px;
-      height: 18px;
-      flex: none;
-    }
-
-    .glass-sidebar-card #sidebar-close-btn svg {
-      width: 22px;
-      height: 22px;
-    }
-
-    .glass-sidebar-card .lines {
-      border-left: 1px solid var(--divider);
-      padding: 9px;
-      flex: 0 0 92px;
-    }
-
-    .glass-sidebar-card .lines i {
-      display: block;
-      background: var(--skeleton-bar);
-      height: 7px;
-      border-radius: 5px;
-      margin-bottom: 10px;
-      transition: width .45s var(--e), background-color .35s ease;
-    }
-
-    /* =========================================
        3. Top-Right: Theme Switch & Profile Hover Card
        ========================================= */
     .top-right-controls {
@@ -1107,119 +918,6 @@
     <div class="ambient-blob ambient-blob-3 absolute -bottom-28 left-1/3 w-[24rem] h-[24rem] rounded-full bg-emerald-200/20 blur-3xl"></div>
   </div>
 
-  <!-- 1. Top-Left: Glass Sidebar Navigation -->
-  <div id="glass-sidebar-shell" class="glass-sidebar-shell" data-open="false">
-    <button
-      id="sidebar-open-btn"
-      type="button"
-      aria-label="Open sidebar"
-      aria-expanded="false"
-      title="Toggle Sidebar"
-    >
-      <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
-        <g>
-          <rect x="-11" y="-9.25" width="22" height="18.5" rx="5.1" fill="#977AFF"/>
-          <rect x="-8.4" y="-6.65" width="5" height="13.3" rx="2.2" fill="white"/>
-          <rect x="-1" y="-6.65" width="9.4" height="13.3" rx="2.35" fill="white"/>
-        </g>
-      </svg>
-    </button>
-
-    <aside class="glass-sidebar-card" aria-label="Sidebar Navigation">
-      <div class="track" id="glass-nav">
-        <button type="button" id="sidebar-close-btn" aria-label="Collapse sidebar">
-          <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
-            <g>
-              <rect x="-11" y="-9.25" width="22" height="18.5" rx="5.1" fill="#977AFF"/>
-              <rect x="-8.4" y="-6.65" width="5" height="13.3" rx="2.2" fill="white"/>
-              <rect x="-1" y="-6.65" width="9.4" height="13.3" rx="2.35" fill="white"/>
-            </g>
-          </svg>
-        </button>
-
-        <button type="button" class="sidebar-link" data-sidebar-link="home" aria-pressed="true">
-          <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
-            <g>
-              <path fill="#339CFF" d="M-10-1.12C-10-4.18-8.76-5.17-6.44-6.97L-3.77-9Q0-11.92 3.77-9L6.44-6.97C8.76-5.17 10-4.18 10-1.12V3.53Q10 9.64 4.2 9.64H-4.2Q-10 9.64-10 3.53Z"/>
-              <path fill="white" d="M-3.42 10V5.54C-3.42.8 3.42.8 3.42 5.54V10Z"/>
-            </g>
-          </svg>
-          Home
-        </button>
-
-        <button type="button" class="sidebar-link" data-sidebar-link="profile" aria-pressed="false">
-          <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
-            <g>
-              <circle cx="0" cy="-5.69" r="5.22" fill="#977AFF"/>
-              <path fill="#977AFF" d="M-9.56 7.33C-9.56 2.98-4.69 1.19 0 1.19S9.56 2.98 9.56 7.33Q9.56 10.37 5.84 10.37H-5.84Q-9.56 10.37-9.56 7.33Z"/>
-            </g>
-          </svg>
-          Profile
-        </button>
-
-        <button type="button" class="sidebar-link" data-sidebar-link="email" aria-pressed="false">
-          <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
-            <g fill="#22CA91">
-              <path d="M0-8.38C9.39-8.38 10.98-7.42 10.98 0S9.39 8.38 0 8.38S-10.98 7.42-10.98 0S-9.39-8.38 0-8.38Z"/>
-              <path d="M-7-3.55C-1.18 1.69 1.18 1.69 7-3.55" stroke="white" stroke-width="2.08" stroke-linecap="round" fill="none"/>
-            </g>
-          </svg>
-          Email
-        </button>
-
-        <button type="button" class="sidebar-link" data-sidebar-link="tag" aria-pressed="false">
-          <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
-            <g>
-              <path fill="#FF602D" d="M-10-5Q-10-10-5-10H-.82Q1-10 2.4-8.6L9.25-1.74Q11.68.68 9.08 3.28L3.28 9.08Q.68 11.68-1.74 9.25L-8.6 2.4Q-10 1-10-.82Z"/>
-              <circle cx="-4.37" cy="-4.37" r="2.24" fill="white"/>
-            </g>
-          </svg>
-          Tag
-        </button>
-
-        <button type="button" class="sidebar-link" data-sidebar-link="links" aria-pressed="false">
-          <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
-            <g>
-              <g transform="rotate(41)">
-                <path d="M-6.12 3.05V-4.41A6.12 6.12 0 0 1 6.12-4.41V5.89A4.5 4.5 0 0 1-2.88 5.89V-4.56A2.85 2.85 0 0 1 2.82-4.56V4.44" stroke="#48B5FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              </g>
-            </g>
-          </svg>
-          Links
-        </button>
-
-        <button type="button" class="sidebar-link" data-sidebar-link="folder" aria-pressed="false">
-          <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
-            <g>
-              <path fill="#FFC544" d="M-10.43 5V-5.64Q-10.43-9-7.05-9H-3.8Q-2.15-9-.9-7.52L.22-6.35H6.9Q10.43-6.35 10.43-2.9V5Q10.43 8.75 6.6 8.75H-6.6Q-10.43 8.75-10.43 5"/>
-              <g>
-                <rect x="-8.68" y="-4.83" width="17.36" height="11.4" rx="2.41" fill="#FFFFFF"/>
-                <path d="M-5.3-1.4H3.3M-5.3 1.4H-.7" fill="none" stroke="#FFC544" stroke-width="1.27" stroke-linecap="round" stroke-linejoin="round"/>
-              </g>
-              <path fill="#FFC544" d="M-10.76 0Q-10.94-2.86-7.46-2.86H7.46Q10.94-2.86 10.76 0L10.39 5.02Q10.13 8.9 6.3 8.9H-6.3Q-10.13 8.9-10.39 5.02Z"/>
-              <g opacity=".48">
-                <path d="M-7.7-1.5H7.7" fill="none" stroke="white" stroke-width="1.39" stroke-linecap="round" stroke-linejoin="round"/>
-              </g>
-            </g>
-          </svg>
-          Folder
-        </button>
-      </div>
-
-      <div class="lines" id="glass-lines" aria-hidden="true">
-        <i style="width: 82%"></i>
-        <i style="width: 56%"></i>
-        <i style="width: 70%"></i>
-      </div>
-    </aside>
-  </div>
-
-  <!-- Sidebar Backdrop -->
-  <div
-    id="sidebar-backdrop"
-    class="fixed inset-0 z-40 bg-slate-900/10 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300"
-  ></div>
-
   <!-- 2. Top-Right: Theme Toggle Switch + Glass Profile Hover Card -->
   <div class="top-right-controls">
     <!-- Light / Dark Mode Pill Toggle Switch -->
@@ -1567,28 +1265,9 @@
         },
       };
 
-      const sidebarLineWidths = {
-        home: ['82%', '56%', '70%'],
-        profile: ['92%', '64%', '78%'],
-        email: ['68%', '90%', '50%'],
-        tag: ['76%', '58%', '88%'],
-        links: ['94%', '74%', '60%'],
-        folder: ['88%', '62%', '84%'],
-      };
-
       /* =========================================
          2. DOM References & State
          ========================================= */
-      const glassSidebarShell = document.getElementById('glass-sidebar-shell');
-      const sidebarOpenBtn = document.getElementById('sidebar-open-btn');
-      const sidebarCloseBtn = document.getElementById('sidebar-close-btn');
-      const sidebarBackdrop = document.getElementById('sidebar-backdrop');
-      const glassNav = document.getElementById('glass-nav');
-      const sidebarLinks = glassNav
-        ? Array.from(glassNav.querySelectorAll('button[data-sidebar-link]'))
-        : [];
-      const glassBars = Array.from(document.querySelectorAll('#glass-lines i'));
-
       const glassDock = document.getElementById('glass-dock');
       const glassDockNav = document.getElementById('glass-dock-nav');
       const glassDockTabs = glassDockNav
@@ -1611,34 +1290,11 @@
       const searchClearBtn = document.getElementById('search-clear-btn');
 
       let activeSection = 'home';
-      let sidebarOpen = false;
-      let sidebarCloseTimer = null;
       let stageTimer = null;
 
       /* =========================================
-         3. Sliding Pill Synchronization
+         3. Dock Pill Synchronization
          ========================================= */
-      function updateSidebarIndicator(key) {
-        if (!glassNav) return;
-        const activeBtn =
-          sidebarLinks.find((b) => b.dataset.sidebarLink === key) || sidebarLinks[0];
-        if (!activeBtn) return;
-
-        sidebarLinks.forEach((b) =>
-          b.setAttribute('aria-pressed', String(b === activeBtn))
-        );
-
-        glassNav.style.setProperty('--x', activeBtn.offsetLeft + 'px');
-        glassNav.style.setProperty('--y', activeBtn.offsetTop + 'px');
-        glassNav.style.setProperty('--w', activeBtn.offsetWidth + 'px');
-        glassNav.style.setProperty('--h', activeBtn.offsetHeight + 'px');
-
-        const w = sidebarLineWidths[key] || sidebarLineWidths.home;
-        glassBars.forEach((bar, i) => {
-          if (w[i]) bar.style.width = w[i];
-        });
-      }
-
       function updateDockIndicator(key) {
         if (!glassDockNav) return;
         const activeTab =
@@ -1653,26 +1309,6 @@
         glassDockNav.style.setProperty('--y', activeTab.offsetTop + 'px');
         glassDockNav.style.setProperty('--w', activeTab.offsetWidth + 'px');
         glassDockNav.style.setProperty('--h', activeTab.offsetHeight + 'px');
-      }
-
-      function setSidebar(open) {
-        clearTimeout(sidebarCloseTimer);
-        sidebarOpen = open;
-        if (glassSidebarShell) {
-          glassSidebarShell.setAttribute('data-open', String(open));
-        }
-        if (sidebarOpenBtn) {
-          sidebarOpenBtn.setAttribute('aria-expanded', String(open));
-        }
-        if (sidebarBackdrop) {
-          sidebarBackdrop.classList.toggle('opacity-0', !open);
-          sidebarBackdrop.classList.toggle('pointer-events-none', !open);
-          sidebarBackdrop.classList.toggle('opacity-100', open);
-          sidebarBackdrop.classList.toggle('pointer-events-auto', open);
-        }
-        if (open) {
-          requestAnimationFrame(() => updateSidebarIndicator(activeSection));
-        }
       }
 
       function setActiveSection(key) {
@@ -1710,38 +1346,7 @@
         }
 
         updateDockIndicator(key);
-        updateSidebarIndicator(key);
       }
-
-      if (sidebarOpenBtn) {
-        sidebarOpenBtn.addEventListener('click', () => {
-          popIcon(sidebarOpenBtn);
-          setSidebar(true);
-        });
-      }
-      if (sidebarCloseBtn) {
-        sidebarCloseBtn.addEventListener('click', () => {
-          popIcon(sidebarCloseBtn);
-          setSidebar(false);
-        });
-      }
-      if (sidebarBackdrop) {
-        sidebarBackdrop.addEventListener('click', () => {
-          if (sidebarOpen) setSidebar(false);
-        });
-      }
-
-      sidebarLinks.forEach((link) => {
-        link.addEventListener('click', () => {
-          popIcon(link);
-          closeDockSearch();
-          setActiveSection(link.dataset.sidebarLink);
-          clearTimeout(sidebarCloseTimer);
-          sidebarCloseTimer = setTimeout(() => {
-            if (sidebarOpen) setSidebar(false);
-          }, 240);
-        });
-      });
 
       glassDockTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
@@ -2117,13 +1722,6 @@
         })),
         {
           category: 'Action',
-          title: 'Toggle Sidebar',
-          snippet: 'Open the collapsible frosted glass navigation sidebar.',
-          keywords: 'sidebar menu navigation drawer open toggle',
-          action: () => setSidebar(true),
-        },
-        {
-          category: 'Action',
           title: 'Pull to Refresh',
           snippet: 'Refresh website · https://urstrulysaida.github.io/Testing/',
           keywords: 'refresh reload pull to refresh testing github io',
@@ -2301,17 +1899,12 @@
         if (e.key === 'Escape') {
           if (glassDock && glassDock.classList.contains('open')) {
             closeDockSearch();
-            return;
-          }
-          if (sidebarOpen) {
-            setSidebar(false);
           }
         }
       });
 
       function syncAllIndicators() {
         updateDockIndicator(activeSection);
-        if (sidebarOpen) updateSidebarIndicator(activeSection);
       }
 
       requestAnimationFrame(syncAllIndicators);
