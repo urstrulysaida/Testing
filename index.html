@@ -176,6 +176,125 @@
     }
 
     /* =========================================
+       2. Top-Left: Scrolling Portfolio Name Pill
+       ========================================= */
+    .top-left-brand {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      height: 46px;
+      width: 240px;
+      max-width: calc(100vw - 260px);
+      padding: 0 14px;
+      border-radius: 99px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--s);
+      color: var(--ink);
+      cursor: pointer;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: transform .32s var(--e), background-color .22s ease, border-color .35s ease, box-shadow .35s ease;
+    }
+
+    .top-left-brand:hover {
+      background: var(--glass-bg-strong);
+    }
+
+    .top-left-brand:active {
+      transform: scale(.96);
+    }
+
+    .top-left-brand:focus-visible {
+      outline: 2px dashed var(--accent);
+      outline-offset: 3px;
+    }
+
+    .brand-marquee {
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    }
+
+    .brand-marquee-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      will-change: transform;
+      animation: brandScroll 14s linear infinite;
+    }
+
+    .top-left-brand:hover .brand-marquee-track,
+    .top-left-brand:focus-visible .brand-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .brand-marquee-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding-right: 12px;
+      white-space: nowrap;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+    }
+
+    .brand-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: none;
+    }
+
+    @keyframes brandScroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top-left-brand {
+        width: 170px;
+        max-width: calc(100vw - 230px);
+        padding: 0 11px;
+      }
+      .brand-marquee-group {
+        font-size: 11.5px;
+        letter-spacing: 0.13em;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .top-left-brand {
+        width: 124px;
+        max-width: calc(100vw - 216px);
+      }
+    }
+
+    /* =========================================
        3. Top-Right: Theme Switch & Profile Hover Card
        ========================================= */
     .top-right-controls {
@@ -978,6 +1097,32 @@
     <div class="home-bg-overlay"></div>
   </div>
 
+  <!-- 1. Top-Left: Scrolling Portfolio Name Pill -->
+  <button
+    id="top-left-brand"
+    type="button"
+    class="top-left-brand"
+    aria-label="Shaik Saida Vali — Student Portfolio (Go to Home)"
+    title="Back to Home"
+  >
+    <span class="brand-marquee" aria-hidden="true">
+      <span class="brand-marquee-track">
+        <span class="brand-marquee-group">
+          <span>SHAIK SAIDA VALI</span>
+          <span class="brand-dot"></span>
+          <span class="brand-sub">STUDENT PORTFOLIO</span>
+          <span class="brand-dot"></span>
+        </span>
+        <span class="brand-marquee-group">
+          <span>SHAIK SAIDA VALI</span>
+          <span class="brand-dot"></span>
+          <span class="brand-sub">STUDENT PORTFOLIO</span>
+          <span class="brand-dot"></span>
+        </span>
+      </span>
+    </span>
+  </button>
+
   <!-- 2. Top-Right: Theme Toggle Switch + Glass Profile Hover Card -->
   <div class="top-right-controls">
     <!-- Light / Dark Mode Pill Toggle Switch -->
@@ -1392,6 +1537,7 @@
       const searchResultsGrid = document.getElementById('search-results-grid');
       const searchEmpty = document.getElementById('search-empty');
       const searchClearBtn = document.getElementById('search-clear-btn');
+      const topLeftBrandBtn = document.getElementById('top-left-brand');
 
       let activeSection = 'home';
       let stageTimer = null;
@@ -1469,6 +1615,13 @@
           setActiveSection(tab.dataset.dockLink);
         });
       });
+
+      if (topLeftBrandBtn) {
+        topLeftBrandBtn.addEventListener('click', () => {
+          closeDockSearch();
+          setActiveSection('home');
+        });
+      }
 
       /* =========================================
          4. Top-Right Glass Profile Hover Card
