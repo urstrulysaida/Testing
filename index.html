@@ -37,10 +37,11 @@
       --glass-bg: rgba(255, 255, 255, 0.78);
       --glass-bg-strong: rgba(255, 255, 255, 0.92);
       --glass-border: #ffffff;
+      --dock-track-bg: rgba(255, 255, 255, 0.82);
       --dock-active-bg: #ffffff;
-      --hover-tint: #1117220a;
+      --dock-active-ink: #141518;
+      --hover-tint: rgba(17, 23, 34, 0.05);
       --divider: #eeeeee;
-      --skeleton-bar: #f1f2f4;
       --s: 0 9px 22px #2226300c, 0 2px 5px #2023310b, inset 0 1px 2px white;
       --e: cubic-bezier(.22, .8, .2, 1);
       --give: cubic-bezier(.2, 1.48, .33, 1);
@@ -54,13 +55,14 @@
       --muted: #94a3b8;
       --accent: #4dabff;
       --accent-soft: rgba(56, 163, 255, 0.18);
-      --glass-bg: rgba(22, 27, 42, 0.76);
-      --glass-bg-strong: rgba(26, 32, 50, 0.92);
+      --glass-bg: rgba(22, 27, 42, 0.78);
+      --glass-bg-strong: rgba(26, 32, 50, 0.94);
       --glass-border: rgba(255, 255, 255, 0.12);
-      --dock-active-bg: rgba(255, 255, 255, 0.14);
+      --dock-track-bg: rgba(28, 29, 34, 0.92);
+      --dock-active-bg: #f4f4f6;
+      --dock-active-ink: #141518;
       --hover-tint: rgba(255, 255, 255, 0.08);
       --divider: rgba(255, 255, 255, 0.1);
-      --skeleton-bar: rgba(255, 255, 255, 0.12);
       --s: 0 12px 30px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.08);
     }
 
@@ -145,7 +147,7 @@
       background: radial-gradient(circle at center, rgba(11, 14, 23, 0.48) 0%, rgba(11, 14, 23, 0.72) 100%);
     }
 
-    /* Monochrome chevrons & close icons only (never overrides colorful Jelly SVGs) */
+    /* Monochrome chevrons & close icons only */
     .chevron-svg {
       stroke: currentColor;
       stroke-width: 2.2;
@@ -267,12 +269,8 @@
     }
 
     @keyframes brandScroll {
-      0% {
-        transform: translateX(0);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
     @media (max-width: 640px) {
@@ -466,7 +464,6 @@
       transition: opacity .2s ease, transform .36s var(--give), visibility .2s ease, background-color .35s ease, border-color .35s ease;
     }
 
-    /* Upward hover bridge so cursor can move smoothly from pill to popover */
     .glass-hover-card .popover::before {
       content: '';
       position: absolute;
@@ -601,7 +598,7 @@
     }
 
     /* =========================================
-       5. Bottom-Center: Unified Glass Floating Dock
+       5. Bottom-Center: Sliding Pill Tab Bar Dock
        ========================================= */
     #glass-dock {
       position: fixed;
@@ -624,8 +621,8 @@
       -webkit-backdrop-filter: blur(16px);
       box-shadow: var(--s);
       border: 1px solid var(--glass-border);
-      border-radius: 40px;
-      padding: 4px;
+      border-radius: 999px;
+      padding: 5px;
       transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
@@ -634,7 +631,8 @@
       align-items: center;
       justify-content: flex-start;
       isolation: isolate;
-      gap: 0;
+      gap: 4px;
+      background: var(--dock-track-bg);
       overflow-x: auto;
       max-width: calc(100vw - 24px);
       scrollbar-width: none;
@@ -645,18 +643,24 @@
       display: none;
     }
 
+    /* High-contrast gliding active pill indicator */
     #glass-dock .track::before {
       content: '';
       position: absolute;
       z-index: -1;
       background: var(--dock-active-bg);
-      box-shadow: var(--s);
-      border-radius: 30px;
-      left: var(--x, 0px);
-      top: var(--y, 0px);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      left: var(--x, 5px);
+      top: var(--y, 5px);
       width: var(--w, 0px);
-      height: var(--h, 0px);
-      transition: .42s var(--e), background-color 0.35s ease;
+      height: var(--h, 40px);
+      transition:
+        left .42s var(--e),
+        top .42s var(--e),
+        width .42s var(--e),
+        height .42s var(--e),
+        background-color 0.35s ease;
     }
 
     #glass-dock button,
@@ -668,24 +672,52 @@
       min-width: 0;
     }
 
+    /* Sliding Pill Tab Item: compact icon-only when inactive, expands horizontally when active */
     #glass-dock .track button {
-      display: flex;
-      flex-direction: column;
+      display: inline-flex;
+      flex-direction: row;
       align-items: center;
       justify-content: center;
-      gap: 4px;
       flex: none;
-      min-width: 58px;
-      padding: 7px 8px;
-      border-radius: 30px;
-      font-size: 10px;
-      font-weight: 560;
-      line-height: 1.1;
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1;
       white-space: nowrap;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
-      transition: .32s var(--e);
+      transition: padding .36s var(--e), background-color .22s ease, color .22s ease, transform .28s var(--e);
+    }
+
+    #glass-dock .track button svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+    }
+
+    #glass-dock .track button .tab-label {
+      display: inline-block;
+      max-width: 0;
+      opacity: 0;
+      margin-left: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: max-width .38s var(--e), opacity .24s ease, margin-left .36s var(--e);
+    }
+
+    #glass-dock .track button[aria-pressed="true"] {
+      padding: 0 16px;
+      color: var(--dock-active-ink);
+    }
+
+    #glass-dock .track button[aria-pressed="true"] .tab-label {
+      max-width: 112px;
+      opacity: 1;
+      margin-left: 8px;
     }
 
     @media (max-width: 960px) {
@@ -701,16 +733,17 @@
         bottom: 16px;
       }
       #glass-dock .track button {
-        min-width: 52px;
-        padding: 6px 6px;
-        font-size: 9.5px;
+        height: 36px;
+        padding: 0 9px;
+        font-size: 12.5px;
       }
-    }
-
-    #glass-dock .track button svg {
-      width: 20px;
-      height: 20px;
-      flex: none;
+      #glass-dock .track button[aria-pressed="true"] {
+        padding: 0 13px;
+      }
+      #glass-dock .track button svg {
+        width: 18px;
+        height: 18px;
+      }
     }
 
     #glass-dock button:hover {
@@ -718,20 +751,16 @@
     }
 
     #glass-dock button:hover .jelly-svg {
-      transform: scale(1.12) translateY(-1px);
+      transform: scale(1.1) translateY(-1px);
     }
 
     #glass-dock button:active {
-      scale: .94;
+      transform: scale(.94);
     }
 
     #glass-dock button:focus-visible {
       outline: 2px dashed var(--accent);
       outline-offset: 2px;
-    }
-
-    #glass-dock .track button[aria-pressed="true"] {
-      color: var(--accent);
     }
 
     #glass-dock .track button[aria-pressed="true"]:hover {
@@ -744,8 +773,8 @@
       align-items: center;
       justify-content: center;
       flex: none;
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       padding: 0;
       border-radius: 50%;
       cursor: pointer;
@@ -756,8 +785,8 @@
 
     @media (max-width: 540px) {
       #glass-dock .dock-circle-btn {
-        width: 42px;
-        height: 42px;
+        width: 44px;
+        height: 44px;
       }
     }
 
@@ -767,11 +796,11 @@
     }
 
     #glass-dock.open #glass-dock-search {
-      color: var(--accent);
+      color: var(--dock-active-ink);
       background: var(--dock-active-bg);
     }
 
-    /* Slide-Up Frosted Glass Search Bar (with purple Jelly Search SVG inside) */
+    /* Slide-Up Frosted Glass Search Bar */
     #glass-dock .dock-search-bar {
       position: absolute;
       bottom: calc(100% + 10px);
@@ -817,13 +846,13 @@
       transform: translate(-50%, 0) scale(1);
     }
 
-    /* Glass Pull-to-Refresh Pill Button (Icon + "Pull to refresh" Label) */
+    /* Glass Pull-to-Refresh Pill Button */
     #glass-dock #glass-dock-refresh {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 9px;
-      height: 48px;
+      height: 50px;
       padding: 0 18px 0 13px;
       border-radius: 99px;
       flex: none;
@@ -842,7 +871,7 @@
 
     @media (max-width: 540px) {
       #glass-dock #glass-dock-refresh {
-        height: 42px;
+        height: 44px;
         padding: 0 14px 0 11px;
         font-size: 13px;
         gap: 7px;
@@ -1252,8 +1281,8 @@
     </section>
   </main>
 
-  <!-- 4. Bottom-Center: Unified Glass Floating Dock -->
-  <nav id="glass-dock" aria-label="Glass Floating Dock">
+  <!-- 4. Bottom-Center: Sliding Pill Tab Bar Dock -->
+  <nav id="glass-dock" aria-label="Sliding Pill Tab Bar">
     <!-- Slide-Up Full-Website Frosted Glass Search Bar -->
     <div class="dock-search-bar" role="search">
       <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
@@ -1275,49 +1304,49 @@
       />
     </div>
 
-    <!-- 4.1 Glass Nav Pill (10 Sections + Sliding Active Pill) -->
+    <!-- 4.1 Sliding Pill Tab Bar (Icon-only inactive tabs, expanding pill active tab) -->
     <div class="pill track" id="glass-dock-nav">
-      <button type="button" data-dock-link="home" aria-pressed="true">
+      <button type="button" data-dock-link="home" aria-pressed="true" aria-label="Home" title="Home">
         <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
           <g>
             <path fill="#339CFF" d="M-10-1.12C-10-4.18-8.76-5.17-6.44-6.97L-3.77-9Q0-11.92 3.77-9L6.44-6.97C8.76-5.17 10-4.18 10-1.12V3.53Q10 9.64 4.2 9.64H-4.2Q-10 9.64-10 3.53Z"/>
             <path fill="white" d="M-3.42 10V5.54C-3.42.8 3.42.8 3.42 5.54V10Z"/>
           </g>
         </svg>
-        Home
+        <span class="tab-label">Home</span>
       </button>
 
-      <button type="button" data-dock-link="profile" aria-pressed="false">
+      <button type="button" data-dock-link="profile" aria-pressed="false" aria-label="Profile" title="Profile">
         <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
           <g>
             <circle cx="0" cy="-5.69" r="5.22" fill="#977AFF"/>
             <path fill="#977AFF" d="M-9.56 7.33C-9.56 2.98-4.69 1.19 0 1.19S9.56 2.98 9.56 7.33Q9.56 10.37 5.84 10.37H-5.84Q-9.56 10.37-9.56 7.33Z"/>
           </g>
         </svg>
-        Profile
+        <span class="tab-label">Profile</span>
       </button>
 
-      <button type="button" data-dock-link="skills" aria-pressed="false">
+      <button type="button" data-dock-link="skills" aria-pressed="false" aria-label="Skills" title="Skills">
         <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
           <g>
             <path fill="#FF4769" d="M0-10.3C1.4-10.3 2.3-5.6 3.5-4.7C4.7-3.8 9.6-4.2 10.1-2.8C10.5-1.5 6.4 1.1 6 2.5C5.5 3.9 7.5 8.3 6.3 9.2C5.1 10.1 1.4 7 0 7C-1.4 7-5.1 10.1-6.3 9.2C-7.5 8.3-5.5 3.9-6 2.5C-6.4 1.1-10.5-1.5-10.1-2.8C-9.6-4.2-4.7-3.8-3.5-4.7C-2.3-5.6-1.4-10.3 0-10.3Z"/>
             <circle cx="0" cy="-0.4" r="2.6" fill="white" opacity="0.88"/>
           </g>
         </svg>
-        Skills
+        <span class="tab-label">Skills</span>
       </button>
 
-      <button type="button" data-dock-link="projects" aria-pressed="false">
+      <button type="button" data-dock-link="projects" aria-pressed="false" aria-label="Projects" title="Projects">
         <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
           <g>
             <rect x="-10.5" y="-9" width="21" height="18" rx="5.2" fill="#7C6CFF"/>
             <path d="M-4.6-2.4L-7.4 0.5L-4.6 3.4M4.6-2.4L7.4 0.5L4.6 3.4M1.1-3.4L-1.1 4.4" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </g>
         </svg>
-        Projects
+        <span class="tab-label">Projects</span>
       </button>
 
-      <button type="button" data-dock-link="certificates" aria-pressed="false">
+      <button type="button" data-dock-link="certificates" aria-pressed="false" aria-label="Certificates" title="Certificates">
         <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
           <g>
             <path fill="#C93B9B" d="M-4.8 3.2L-6.2 10.6L-1.6 8.3L0 10.4L1.6 8.3L6.2 10.6L4.8 3.2Z"/>
@@ -1325,10 +1354,10 @@
             <path d="M-3-2.6L-0.8-0.4L3.2-4.6" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           </g>
         </svg>
-        Certificates
+        <span class="tab-label">Certificates</span>
       </button>
 
-      <button type="button" data-dock-link="experience" aria-pressed="false">
+      <button type="button" data-dock-link="experience" aria-pressed="false" aria-label="Experience" title="Experience">
         <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
           <g>
             <path d="M-4.2-6.2V-8.1Q-4.2-10-2.2-10H2.2Q4.2-10 4.2-8.1V-6.2" fill="none" stroke="#00B8D9" stroke-width="2.3" stroke-linecap="round"/>
@@ -1337,30 +1366,30 @@
             <rect x="-2.2" y="-1.2" width="4.4" height="3.2" rx="1.4" fill="white"/>
           </g>
         </svg>
-        Experience
+        <span class="tab-label">Experience</span>
       </button>
 
-      <button type="button" data-dock-link="email" aria-pressed="false">
+      <button type="button" data-dock-link="email" aria-pressed="false" aria-label="Email" title="Email">
         <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
           <g fill="#22CA91">
             <path d="M0-8.38C9.39-8.38 10.98-7.42 10.98 0S9.39 8.38 0 8.38S-10.98 7.42-10.98 0S-9.39-8.38 0-8.38Z"/>
             <path d="M-7-3.55C-1.18 1.69 1.18 1.69 7-3.55" stroke="white" stroke-width="2.08" stroke-linecap="round" fill="none"/>
           </g>
         </svg>
-        Email
+        <span class="tab-label">Email</span>
       </button>
 
-      <button type="button" data-dock-link="tag" aria-pressed="false">
+      <button type="button" data-dock-link="tag" aria-pressed="false" aria-label="Tag" title="Tag">
         <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
           <g>
             <path fill="#FF602D" d="M-10-5Q-10-10-5-10H-.82Q1-10 2.4-8.6L9.25-1.74Q11.68.68 9.08 3.28L3.28 9.08Q.68 11.68-1.74 9.25L-8.6 2.4Q-10 1-10-.82Z"/>
             <circle cx="-4.37" cy="-4.37" r="2.24" fill="white"/>
           </g>
         </svg>
-        Tag
+        <span class="tab-label">Tag</span>
       </button>
 
-      <button type="button" data-dock-link="links" aria-pressed="false">
+      <button type="button" data-dock-link="links" aria-pressed="false" aria-label="Links" title="Links">
         <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
           <g>
             <g transform="rotate(41)">
@@ -1368,10 +1397,10 @@
             </g>
           </g>
         </svg>
-        Links
+        <span class="tab-label">Links</span>
       </button>
 
-      <button type="button" data-dock-link="folder" aria-pressed="false">
+      <button type="button" data-dock-link="folder" aria-pressed="false" aria-label="Folder" title="Folder">
         <svg class="jelly-svg" viewBox="-12 -12 24 24" style="overflow:visible" aria-hidden="true">
           <g>
             <path fill="#FFC544" d="M-10.43 5V-5.64Q-10.43-9-7.05-9H-3.8Q-2.15-9-.9-7.52L.22-6.35H6.9Q10.43-6.35 10.43-2.9V5Q10.43 8.75 6.6 8.75H-6.6Q-10.43 8.75-10.43 5"/>
@@ -1385,7 +1414,7 @@
             </g>
           </g>
         </svg>
-        Folder
+        <span class="tab-label">Folder</span>
       </button>
     </div>
 
@@ -1562,6 +1591,7 @@
 
       let activeSection = 'home';
       let stageTimer = null;
+      let pillSyncTimer = null;
 
       function setHomeBgVisible(visible) {
         if (!homeBgLayer) return;
@@ -1569,8 +1599,16 @@
       }
 
       /* =========================================
-         3. Dock Pill Synchronization
+         3. Sliding Pill Tab Bar Synchronization
          ========================================= */
+      function measureActivePill(activeTab) {
+        if (!glassDockNav || !activeTab) return;
+        glassDockNav.style.setProperty('--x', activeTab.offsetLeft + 'px');
+        glassDockNav.style.setProperty('--y', activeTab.offsetTop + 'px');
+        glassDockNav.style.setProperty('--w', activeTab.offsetWidth + 'px');
+        glassDockNav.style.setProperty('--h', activeTab.offsetHeight + 'px');
+      }
+
       function updateDockIndicator(key) {
         if (!glassDockNav) return;
         const activeTab =
@@ -1581,14 +1619,26 @@
           b.setAttribute('aria-pressed', String(b === activeTab))
         );
 
-        glassDockNav.style.setProperty('--x', activeTab.offsetLeft + 'px');
-        glassDockNav.style.setProperty('--y', activeTab.offsetTop + 'px');
-        glassDockNav.style.setProperty('--w', activeTab.offsetWidth + 'px');
-        glassDockNav.style.setProperty('--h', activeTab.offsetHeight + 'px');
+        /* Measure immediately and keep tracking while the tab label expands */
+        void activeTab.offsetWidth;
+        measureActivePill(activeTab);
+
+        if (pillSyncTimer) clearTimeout(pillSyncTimer);
+        requestAnimationFrame(() => measureActivePill(activeTab));
+        pillSyncTimer = setTimeout(() => measureActivePill(activeTab), 390);
 
         if (typeof activeTab.scrollIntoView === 'function') {
           activeTab.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
         }
+      }
+
+      /* Keep sliding pill perfectly aligned as tabs transition or resize */
+      if (typeof ResizeObserver !== 'undefined' && glassDockNav) {
+        const dockResizeObserver = new ResizeObserver(() => {
+          const activeTab = glassDockTabs.find((b) => b.dataset.dockLink === activeSection);
+          if (activeTab) measureActivePill(activeTab);
+        });
+        glassDockTabs.forEach((tab) => dockResizeObserver.observe(tab));
       }
 
       function setActiveSection(key) {
